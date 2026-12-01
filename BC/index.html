@@ -142,6 +142,16 @@ p{margin:8px 0 13px}
  .scale-label{font-size:8px}
  .rating-card{padding:11px}
 }
+
+.resume-details{margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line)}
+.resume-details summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:650;list-style:none;display:inline-flex;align-items:center;gap:6px;outline:none}
+.resume-details summary::-webkit-details-marker{display:none}
+.resume-details summary::before{content:'＋';color:var(--blue);font-weight:800}
+.resume-details[open] summary::before{content:'−'}
+.resume-fields{padding:8px 0 0;display:grid;gap:6px}
+.resume-fields .field-label{margin:8px 0 3px}
+.resume-fields .subject-input{height:40px;font-size:14px}
+.resume-fields input[type=file]{font-size:12px;max-width:100%}
 </style>
 </head>
 <body>
@@ -299,8 +309,11 @@ async function readExcelRows(buffer){
   }
   matrix.push(cells);
  }
- const headerRow=matrix.findIndex(r=>Object.values(r).some(v=>String(v).trim()==='顺序'));
- if(headerRow<0)throw new Error('Excel 中找不到「顺序」表头。');
+ const headerRow=matrix.findIndex(r=>{
+  const values=Object.values(r).map(v=>String(v??'').trim());
+  return values.includes('播放文件')&&values.includes('时延水平');
+ });
+ if(headerRow<0)throw new Error('Excel 中找不到同时包含「播放文件」和「时延水平」的表头行。');
  const headerCells=matrix[headerRow];
  const maxCol=Math.max(...Object.keys(headerCells).map(Number));
  const headers=Array.from({length:maxCol+1},(_,i)=>String(headerCells[i]??'').trim());
@@ -308,11 +321,46 @@ async function readExcelRows(buffer){
  const rows=[];
  for(const cells of matrix.slice(headerRow+1)){
   const obj={};headers.forEach((h,i)=>{if(h)obj[h]=cells[i]??'';});
-  if(String(obj['顺序']??'').trim()!==''&&String(obj['播放文件']??'').trim()!=='')rows.push(obj);
+  if(String(obj['播放文件']??'').trim()!=='')rows.push(obj);
  }
  return {headers,rows};
 }
 
+function shuffleArray(source){
+ const out=source.slice();
+ for(let i=out.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [out[i],out[j]]=[out[j],out[i]];
+ }
+ return out;
+}
+function createPresentationOrder(items){
+ const negative=[],happy=[],surprise=[],ordinary=[];
+ for(const item of items){
+  const scene=[item['场景类型'],item['大类场景类型'],item['目标事件']].filter(Boolean).join(' ');
+  if(/悲伤|愤怒|厌恶|恐惧/.test(scene))negative.push(item);
+  else if(/快乐/.test(scene))happy.push(item);
+  else if(/惊讶/.test(scene))surprise.push(item);
+  else ordinary.push(item);
+ }
+ // Each emotion category is one indivisible block. Negative emotions are mixed together.
+ const units=[];
+ if(negative.length)units.push(shuffleArray(negative));
+ if(happy.length)units.push(shuffleArray(happy));
+ if(surprise.length)units.push(shuffleArray(surprise));
+ // Ordinary trials remain individual units and can be interspersed anywhere.
+ shuffleArray(ordinary).forEach(item=>units.push([item]));
+ return shuffleArray(units).flat();
+}
+function restorePresentationOrder(items,order){
+ if(!Array.isArray(order)||order.length!==items.length)
+  throw new Error('进度备份中的呈现顺序不完整，无法安全恢复。请使用同一份完整进度备份。');
+ const byName=new Map(items.map(item=>[item.audioEntryName,item]));
+ const restored=order.map(name=>byName.get(name));
+ if(restored.some(x=>!x)||new Set(order).size!==items.length)
+  throw new Error('进度备份中的录音顺序与当前 ZIP 不匹配，无法恢复。');
+ return restored;
+}
 async function loadLocalPackage(file,subject){
  if(!file||!/\.zip$/i.test(file.name))throw new Error('请选择 ZIP 格式的实验材料包。');
  const zip=await JSZip.loadAsync(file,{checkCRC32:false});
@@ -323,10 +371,22 @@ async function loadLocalPackage(file,subject){
  if(!excel)throw new Error('压缩包中未能唯一识别呈现顺序 Excel。请确认 ZIP 中包含呈现顺序工作簿。');
  const {headers,rows}=await readExcelRows(await excel.async('uint8array'));
  if(!rows.length)throw new Error('Excel 中没有读取到有效试次。');
- const ordered=rows.map(r=>({...r,顺序:Number(r['顺序']),时延水平:delayValue(r['时延水平']),播放文件:baseName(r['播放文件'])}))
-  .sort((a,b)=>a.顺序-b.顺序);
- if(ordered.some((r,i)=>!Number.isFinite(r.顺序)||r.顺序!==i+1))throw new Error('Excel「顺序」必须从 1 开始连续编号，且不能缺题。');
- if(ordered.some(r=>!DELAY_SET.includes(r.时延水平)))throw new Error('发现不属于八档时延的试次，请检查 Excel「时延水平」。');
+
+ const sourceRows=rows.map((r,i)=>({
+  ...r,
+  ...(String(r['顺序']??'').trim()!==''&&Number.isFinite(Number(r['顺序']))?{顺序:Number(r['顺序'])}:{}),
+  时延水平:delayValue(r['时延水平']),
+  播放文件:baseName(r['播放文件']),
+  __sourceRow:i+1
+ }));
+ if(sourceRows.some(r=>!DELAY_SET.includes(r.时延水平)))
+  throw new Error('发现不属于八档时延的试次，请检查 Excel「时延水平」。');
+
+ // Retain legacy workbook row order when a complete optional 顺序 column exists.
+ // The column is no longer required and is never used as the participant's actual order.
+ const ordered=sourceRows.slice();
+ if(headers.includes('顺序')&&ordered.every(r=>Number.isFinite(r.顺序)))
+  ordered.sort((a,b)=>a.顺序-b.顺序);
 
  const wavEntries=entries.filter(f=>/\.wav$/i.test(f.name));
  const byName=new Map();
@@ -337,7 +397,7 @@ async function loadLocalPackage(file,subject){
  }
  const items=ordered.map(r=>{
   const f=byName.get(r['播放文件'].toLowerCase());
-  if(!f)throw new Error(`第 ${r.顺序} 题找不到对应音频：${r['播放文件']}`);
+  if(!f)throw new Error(`Excel 第 ${r.__sourceRow} 行找不到对应音频：${r['播放文件']}`);
   return {...r,audioEntryName:f.name,groupKey:contentGroupKey(r['播放文件']),isPAD:r['时延水平']===-200};
  });
  const groups=new Map();
@@ -351,14 +411,17 @@ async function loadLocalPackage(file,subject){
  if(badGroups.length)throw new Error(`同一内容的八档时延配对检查未通过（${badGroups.length} 组）。请先核对材料，不建议开始实验。`);
  const padCount=items.filter(x=>x.isPAD).length;
  if(padCount!==groups.size)throw new Error(`PAD 试次数应与内容组数一致，但目前 ${padCount} 题 / ${groups.size} 组。`);
- const signature=hashText(items.map(x=>`${x.顺序}|${x.播放文件}|${x.时延水平}`).join('\n'));
+
+ // Keep the legacy signature for existing packages with a numeric 顺序 column.
+ // For workbooks without it, the Excel row order provides a stable package signature.
+ const signature=hashText(items.map(x=>`${Number.isFinite(x.顺序)?x.顺序:''}|${x.播放文件}|${x.时延水平}`).join('\n'));
  uploadedZip={zip,byName,fileName:file.name};
  return {subject,items,headers,excelName:excel.name,packageName:file.name,groupCount:groups.size,padCount,signature};
 }
-
 function newAttempt(){
  return {id:`${state.subject}-${Date.now()}`,subject:state.subject,packageSignature:state.manifest.signature,
   packageName:state.manifest.packageName,startedAt:new Date().toISOString(),currentIndex:0,
+  presentationOrder:state.manifest.items.map(x=>x.audioEntryName),
   responses:[],selectionEvents:[],qualityLog:[],draftAnswers:{},draftSelectionEvents:[],
   completed:false,consentAt:'',lastSavedAt:new Date().toISOString()};
 }
@@ -394,12 +457,16 @@ function renderLogin(error=''){
     <label class="field-label">实验材料 ZIP</label>
     <div id="dropZone" class="zip-drop" tabindex="0" role="button"><div style="font-size:28px">📦</div><b>点击选择或拖入 ZIP 压缩包</b><span class="hint">不需要提前解压；压缩包文件名不作限制</span><div id="pickedName" class="hint"></div></div>
     <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
-    <label class="field-label" for="backupFile">如需继续上次进度，可选上传备份文件</label>
-    <input id="backupFile" type="file" accept=".json,application/json">
-    <div class="hint">如果仍在原设备和浏览器中，也会自动检查是否有未完成记录。</div>
-    <label class="field-label" for="startQuestion">恢复时从第几题开始（可选）</label>
-    <input id="startQuestion" class="subject-input" type="number" min="1" step="1" placeholder="留空则自动从备份进度继续">
-    <div class="hint">上传备份文件后，可填写备份中显示的下一题题号；留空则自动恢复。</div>
+    <details class="resume-details">
+     <summary>中断后需要继续？展开恢复进度（可选）</summary>
+     <div class="resume-fields">
+      <label class="field-label" for="backupFile">进度备份文件（JSON）</label>
+      <input id="backupFile" type="file" accept=".json,application/json">
+      <label class="field-label" for="startQuestion">从第几题继续（可选核对）</label>
+      <input id="startQuestion" class="subject-input" type="number" min="1" step="1" placeholder="留空则按备份自动恢复">
+      <div class="hint">恢复时请同时上传原实验 ZIP 和进度备份；不填写题号也可以自动恢复。原设备浏览器中已有记录时，系统也会自动提示是否继续。</div>
+     </div>
+    </details>
     <div class="error-line">${esc(error)}</div>
     <button class="btn primary full" type="submit">读取实验材料</button>
    </form>
@@ -445,7 +512,19 @@ async function beginLoad(subject,file,backupFile,startQuestion){
     }
    }catch(e){}
   }
+  const baseItems=state.manifest.items.slice();
+  let presentationItems;
+  if(restored&&Array.isArray(restored.presentationOrder)&&restored.presentationOrder.length){
+   presentationItems=restorePresentationOrder(baseItems,restored.presentationOrder);
+  }else if(restored&&Number(restored.currentIndex)>0){
+   // Older backups did not store random order; retain their original source order to avoid misaligning completed answers.
+   presentationItems=baseItems;
+  }else{
+   presentationItems=createPresentationOrder(baseItems);
+  }
+  state.manifest.items=presentationItems;
   state.attempt=restored||newAttempt();
+  state.attempt.presentationOrder=presentationItems.map(x=>x.audioEntryName);
   state.attempt.subject=subject;state.attempt.packageSignature=state.manifest.signature;
   if(!Array.isArray(state.attempt.responses))state.attempt.responses=[];
   if(!Array.isArray(state.attempt.selectionEvents))state.attempt.selectionEvents=[];
@@ -625,11 +704,12 @@ function submitQuestion(){
  const previous=state.attempt.responses.slice(-1)[0];
  const sameRun=previous&&previous.corePattern===corePattern?(previous.sameCoreRun||1)+1:1;
  const flags=[];
- if(elapsed!==null&&elapsed<FAST_ITEM_SECONDS){flags.push('单题评分时间过短');state.attempt.qualityLog.push({order:item.顺序,indicator:'单题评分时间',detail:`${elapsed.toFixed(2)} 秒（阈值 < ${FAST_ITEM_SECONDS} 秒）`});}
- if(rapidCount){flags.push('存在快速连续点击');state.attempt.qualityLog.push({order:item.顺序,indicator:'单项选择间隔',detail:`${rapidCount} 次间隔小于 ${RAPID_INTERVAL_MS} ms`});}
- if(sameRun>=SAME_PATTERN_RUN&&sameRun===SAME_PATTERN_RUN){flags.push('连续相同评分组合');state.attempt.qualityLog.push({order:item.顺序,indicator:'连续相同评分组合',detail:`R12/R5/R3 连续 ${sameRun} 题组合相同`});}
+ const presentationNo=state.attempt.currentIndex+1;
+ if(elapsed!==null&&elapsed<FAST_ITEM_SECONDS){flags.push('单题评分时间过短');state.attempt.qualityLog.push({order:presentationNo,indicator:'单题评分时间',detail:`${elapsed.toFixed(2)} 秒（阈值 < ${FAST_ITEM_SECONDS} 秒）`});}
+ if(rapidCount){flags.push('存在快速连续点击');state.attempt.qualityLog.push({order:presentationNo,indicator:'单项选择间隔',detail:`${rapidCount} 次间隔小于 ${RAPID_INTERVAL_MS} ms`});}
+ if(sameRun>=SAME_PATTERN_RUN&&sameRun===SAME_PATTERN_RUN){flags.push('连续相同评分组合');state.attempt.qualityLog.push({order:presentationNo,indicator:'连续相同评分组合',detail:`R12/R5/R3 连续 ${sameRun} 题组合相同`});}
  const response={
-  ...item,...scores,被试编号:state.subject,内容组编号:item.groupKey,
+  ...item,...scores,呈现顺序:presentationNo,被试编号:state.subject,内容组编号:item.groupKey,
   是否PAD题:item.isPAD?'是':'否',完整播放:state.playedToEnd?'是':'否',
   播放次数:state.playCount,首次播放开始时间:state.firstPlayStartedAt,首次播放结束时间:state.firstPlayEndedAt,
   评分开放时间:state.ratingOpenedAt,评分提交时间:new Date(now).toISOString(),
@@ -675,9 +755,9 @@ function qcSummary(){
  const fixed=dominantScoreStats();
  return [
   {indicator:'完整播放',threshold:'每题至少完整播放一次',count:notPlayed,detail:notPlayed?`未完整播放 ${notPlayed} 题`:'所有已提交题目均完整播放'},
-  {indicator:'单题评分时间',threshold:`少于 ${FAST_ITEM_SECONDS} 秒标记`,count:fast.length,detail:fast.map(r=>`第${r.顺序}题 ${r.单题评分秒数}s`).join('；')||'无'},
+  {indicator:'单题评分时间',threshold:`少于 ${FAST_ITEM_SECONDS} 秒标记`,count:fast.length,detail:fast.map(r=>`第${r.呈现顺序??r.顺序}题 ${r.单题评分秒数}s`).join('；')||'无'},
   {indicator:'单项选择间隔',threshold:`少于 ${RAPID_INTERVAL_MS} ms 标记`,count:rapid.length,detail:rapid.map(e=>`第${e.order}题 ${e.scale} ${Math.round(e.intervalMs)}ms`).join('；')||'无'},
-  {indicator:'连续相同评分组合',threshold:`R12/R5/R3 连续 ${SAME_PATTERN_RUN} 题相同标记`,count:repeated.length,detail:repeated.map(r=>`第${r.顺序}题（连续${r.sameCoreRun}题）`).join('；')||'无'},
+  {indicator:'连续相同评分组合',threshold:`R12/R5/R3 连续 ${SAME_PATTERN_RUN} 题相同标记`,count:repeated.length,detail:repeated.map(r=>`第${r.呈现顺序??r.顺序}题（连续${r.sameCoreRun}题）`).join('；')||'无'},
   {indicator:'极端固定作答',threshold:`同一分值占全部评分 ≥ ${Math.round(FIXED_SCORE_RATIO*100)}% 标记`,count:fixed.ratio>=FIXED_SCORE_RATIO?1:0,detail:fixed.total?`最常用分值=${fixed.score}；${fixed.count}/${fixed.total}（${(fixed.ratio*100).toFixed(1)}%）`:'尚无评分数据'}
  ];
 }
@@ -708,35 +788,44 @@ async function makeXlsx(sheets,filename){
 }
 function buildResultSheets(partial=false){
  const responses=state.attempt.responses;
- const trialHeaders=['被试编号','顺序','场景类型','大类场景类型','认知负荷水平','时延水平','播放文件','时长','内容组编号','是否PAD题','完整播放','播放次数','首次播放开始时间','首次播放结束时间','评分开放时间','评分提交时间','单题评分秒数','R12','R5','R3','R8','R9','R10','快速点击次数','连续相同评分组合题数','质检标记'];
- const trialRows=responses.map(r=>trialHeaders.map(h=>{
-  if(h==='被试编号')return state.subject;
-  if(h==='内容组编号')return r.内容组编号;
-  if(h==='是否PAD题')return r.是否PAD题;
-  if(h==='完整播放')return r.完整播放;
-  if(h==='播放次数')return r.播放次数;
-  if(h==='首次播放开始时间')return r.首次播放开始时间;
-  if(h==='首次播放结束时间')return r.首次播放结束时间;
-  if(h==='评分开放时间')return r.评分开放时间;
-  if(h==='评分提交时间')return r.评分提交时间;
-  if(h==='单题评分秒数')return r.单题评分秒数;
-  if(h==='快速点击次数')return r.快速点击次数;
-  if(h==='连续相同评分组合题数')return r.sameCoreRun;
-  if(h==='质检标记')return r.质检标记;
-  return r[h]??'';
- }));
- if(partial&&state.attempt.currentIndex<state.manifest.items.length){
-  const item=currentItem(),draft=state.currentAnswers||{},row={...item,...draft};
-  trialRows.push(trialHeaders.map(h=>h==='被试编号'?state.subject:h==='内容组编号'?item.groupKey:h==='是否PAD题'?(item.isPAD?'是':'否'):h==='完整播放'?(state.playedToEnd?'是':'否'):h==='播放次数'?state.playCount:h==='质检标记'?'当前题未提交':row[h]??''));
+ const sourceHeaders=(state.manifest.headers||[]).filter(h=>h&&h!=='呈现顺序');
+ const extraHeaders=[
+  '呈现顺序','被试编号','内容组编号','是否PAD题','完整播放','播放次数',
+  '首次播放开始时间','首次播放结束时间','评分开放时间','评分提交时间',
+  '单题评分秒数','R12','R5','R3','R8','R9','R10','评分选择间隔ms',
+  '快速点击次数','连续相同评分组合题数','质检标记'
+ ];
+ const trialHeaders=[...sourceHeaders,...extraHeaders.filter(h=>!sourceHeaders.includes(h))];
+ function makeTrialRow(item,values,presentationNo){
+  const merged={...item,...values};
+  merged.呈现顺序=presentationNo;
+  merged.被试编号=state.subject;
+  merged.内容组编号=item.groupKey??values.内容组编号??'';
+  merged.是否PAD题=item.isPAD?'是':'否';
+  merged.连续相同评分组合题数=values.sameCoreRun??'';
+  return trialHeaders.map(h=>merged[h]??'');
  }
- const padHeaders=['被试编号','内容组编号','对应试次顺序','场景类型','时延水平','播放文件','R8 愉悦度','R9 唤醒度','R10 支配度'];
- const padRows=responses.filter(r=>r.是否PAD题==='是').map(r=>[state.subject,r.内容组编号,r.顺序,r.场景类型,r.时延水平,r.播放文件,r.R8??'',r.R9??'',r.R10??'']);
+ const trialRows=responses.map(r=>makeTrialRow(r,r,r.呈现顺序??''));
+ if(partial&&state.attempt.currentIndex<state.manifest.items.length){
+  const item=currentItem(),draft={
+   ...(state.currentAnswers||{}),
+   完整播放:state.playedToEnd?'是':'否',
+   播放次数:state.playCount,
+   首次播放开始时间:state.firstPlayStartedAt,
+   首次播放结束时间:state.firstPlayEndedAt,
+   评分开放时间:state.ratingOpenedAt,
+   质检标记:'当前题未提交'
+  };
+  trialRows.push(makeTrialRow(item,draft,state.attempt.currentIndex+1));
+ }
+ const padHeaders=['被试编号','内容组编号','对应呈现顺序','场景类型','时延水平','播放文件','R8 愉悦度','R9 唤醒度','R10 支配度'];
+ const padRows=responses.filter(r=>r.是否PAD题==='是').map(r=>[state.subject,r.内容组编号,r.呈现顺序??'',r.场景类型,r.时延水平,r.播放文件,r.R8??'',r.R9??'',r.R10??'']);
  const qc=qcSummary();
  const qcHeaders=['质检指标','判定阈值/规则','标记数量','详情'];
  const qcRows=qc.map(x=>[x.indicator,x.threshold,x.count,x.detail]);
- const detailHeaders=['试次顺序','质检指标','详情'];
+ const detailHeaders=['呈现顺序','质检指标','详情'];
  const detailRows=state.attempt.qualityLog.map(x=>[x.order,x.indicator,x.detail]);
- const selectionHeaders=['被试编号','试次顺序','评分项目','选择分值','选择时间','与上一次选择间隔(ms)','是否快速点击'];
+ const selectionHeaders=['被试编号','呈现顺序','评分项目','选择分值','选择时间','与上一次选择间隔(ms)','是否快速点击'];
  const selectionRows=state.attempt.selectionEvents.map(e=>[state.subject,e.order,e.scale,e.value,e.timestamp,e.intervalMs??'',Number(e.intervalMs)<RAPID_INTERVAL_MS?'是':'否']);
  const infoHeaders=['项目','记录'];
  const infoRows=[
@@ -744,6 +833,8 @@ function buildResultSheets(partial=false){
   ['开始时间',state.attempt.startedAt],['导出时间',new Date().toISOString()],['完成时间',state.attempt.completedAt||''],
   ['总试次数',state.manifest.items.length],['内容组数',state.manifest.groupCount],['PAD 评分次数',state.manifest.padCount],
   ['已提交题数',responses.length],['是否完成',state.attempt.completed?'是':'否'],
+  ['随机呈现规则','负面情绪（悲伤、愤怒、厌恶、恐惧）整体成块且内部随机；快乐、惊讶各自成块且内部随机；三个情绪模块与其他普通试次随机穿插'],
+  ['呈现顺序记录','Trial_Ratings 中的「呈现顺序」为实际播放顺序；原 Excel 的其他列均保留'],
   ['PAD 规则','每组内容仅在 -200 ms 版本评价一次 R8、R9、R10'],
   ['计分方向','全部按原始方向计分，不进行反向计分'],
   ['质检说明','质检仅作研究人员复核，不自动删除或判定被试无效']
