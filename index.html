@@ -2,34 +2,152 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<meta name="theme-color" content="#f7f8f2">
-<meta name="description" content="人机交互体验实验">
-<title>人机交互体验实验</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EAF2F8">
+<meta name="description" content="BC 反馈性回应时机体验实验">
+<title>BC 反馈性回应时机体验实验</title>
 <style>
-:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#30392d;background:#f7f8f3;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-width:320px;background:linear-gradient(180deg,#fbfcf8 0%,#f4f6ee 100%)}button,input{font:inherit}.shell{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:24px 0 42px}.shell.narrow{width:min(620px,calc(100% - 32px));padding-top:7vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.brand.compact{margin:0}.brand-mark{width:42px;height:42px;border-radius:15px;background:#e4ebd6;color:#718b50;display:grid;place-items:center;font-weight:800;font-size:22px}.brand-title{font-size:17px;font-weight:750;letter-spacing:.02em}.brand-sub{font-size:11px;color:#8a9382;margin-top:3px;letter-spacing:.04em}.panel{background:#fff;border:1px solid #e6eadf;border-radius:22px;padding:30px;box-shadow:0 12px 36px #43522a0a}.login-panel h1,.guide-panel h1,.ready-panel h1{font-size:clamp(25px,4vw,34px);margin:8px 0 12px;letter-spacing:-.03em}.muted{color:#798272;line-height:1.75}.eyebrow{text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.12em;color:#87966f}.field-label{display:block;font-weight:700;margin:26px 0 8px}.subject-input{width:100%;height:56px;border:1px solid #dce4d1;border-radius:13px;padding:0 16px;font-size:20px;letter-spacing:.08em;outline:none;background:#fbfcf8}.subject-input:focus{border-color:#9cb477;box-shadow:0 0 0 4px #dce8ce80}.hint,.tiny{font-size:12px;color:#92998b}.error-line{min-height:24px;color:#b54c43;font-size:13px;padding-top:6px}.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:750;cursor:pointer;transition:.18s ease}.btn:disabled{opacity:.42;cursor:not-allowed}.btn.primary{background:#8fa96a;color:#fff;box-shadow:0 5px 14px #8fa96a30}.btn.primary:not(:disabled):hover{background:#7f995b;transform:translateY(-1px)}.btn.secondary{background:#eff3e8;color:#667b4c}.btn.small{padding:9px 13px;font-size:13px}.btn.full{width:100%;margin-top:12px}.footnote,.privacy-note{text-align:center;color:#969d8d;font-size:12px;margin-top:20px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.load-pill,.question-progress{display:flex;align-items:center;gap:8px;border:1px solid #e2e8d9;border-radius:99px;padding:9px 14px;background:#fff;color:#738064;font-size:12px;white-space:nowrap}.load-pill b{color:#647d49}.pulse{width:8px;height:8px;border-radius:50%;background:#9bb878;box-shadow:0 0 0 4px #e7efdc}.progress-card{background:#fff;border:1px solid #e6eadf;border-radius:16px;padding:16px 18px;margin-bottom:22px}.progress-head,.progress-foot{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#77816e}.progress-head b{color:#718a52}.progress-track{height:8px;background:#e9eee2;border-radius:99px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;background:linear-gradient(90deg,#a7bf82,#819f5c);border-radius:99px;transition:width .2s}.guide-layout{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:start}.guide-side{padding:20px 8px}.guide-count{font-size:54px;font-weight:800;color:#819d5e;line-height:1.2;margin-top:15px}.guide-count small{font-size:18px;color:#aab39e}.guide-dots{display:flex;gap:6px;margin:15px 0}.guide-dots span{height:5px;flex:1;border-radius:9px;background:#e3e8dc}.guide-dots span.active{background:#9bb477}.guide-panel{min-height:480px;display:flex;flex-direction:column}.guide-copy{font-size:15px;line-height:1.95;color:#4f5848;flex:1}.guide-copy p{margin:14px 0}.guide-copy b{color:#35422d}.guide-copy ul{padding-left:20px}.guide-list li{margin:10px 0}.callout{padding:14px 16px;border-radius:13px;background:#f2f6eb;border-left:4px solid #a6bc83;margin:15px 0;line-height:1.8}.callout.red{background:#fff4f1;border-left-color:#d36b5f;color:#70453f}.guide-actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.ready-panel{text-align:center;padding:38px 30px}.ready-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#edf3e4;color:#7e9b58;font-size:30px;font-weight:800}.ready-panel .progress-track{margin:25px 0 9px}.ready-panel .callout{text-align:left}.spinner{width:42px;height:42px;border:4px solid #e6eddd;border-top-color:#8fa96a;border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 20px}@keyframes spin{to{transform:rotate(360deg)}}.question-progress{font-size:14px}.question-progress b{font-size:18px;color:#6f8c4d}.question-meta{background:#eef3e6;border-radius:15px;padding:15px 18px;margin-bottom:16px}.meta-title{font-size:11px;color:#87956f;font-weight:800;margin-bottom:9px}.meta-chips{display:flex;flex-wrap:wrap;gap:7px}.meta-chips span{background:#fff;border:1px solid #e0e8d6;color:#667451;padding:6px 10px;border-radius:99px;font-size:12px}.audio-panel{display:grid;grid-template-columns:1fr;gap:16px;padding:22px 24px}.audio-panel h2{margin:5px 0;font-size:23px}.audio-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.play-button{border:0;border-radius:13px;background:#839e60;color:#fff;padding:13px 20px;font-weight:800;cursor:pointer}.play-button span{margin-right:6px}.audio-progress{margin-top:0}.audio-progress .progress-track{margin:0 0 8px}.rating-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 2px 12px}.rating-head h2{font-size:21px;margin:5px 0}.lock-note{font-size:12px;background:#fff2df;color:#967039;padding:8px 11px;border-radius:9px}.lock-note.unlocked{background:#edf4e4;color:#6f884f}.ratings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rating-card{background:#fff;border:1px solid #e6eadf;border-radius:16px;padding:17px 16px;min-width:0}.rating-title{display:flex;gap:9px;align-items:flex-start;line-height:1.55;font-size:14px;min-height:44px}.rating-code{background:#edf3e5;color:#718b51;font-weight:850;border-radius:7px;padding:3px 7px;font-size:12px;flex-shrink:0}.scale-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:13px}.scale-option{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;min-width:0}.rating-input{position:absolute;opacity:0;pointer-events:none}.scale-number{width:27px;height:27px;border:1px solid #dfe6d6;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#647052;background:#fbfcf9}.rating-input:checked+.scale-number{background:#8fa96a;color:#fff;border-color:#8fa96a;box-shadow:0 0 0 3px #e5eddc}.rating-input:disabled+.scale-number{opacity:.48}.scale-label{font-size:9px;line-height:1.25;color:#929987;text-align:center;word-break:break-all;min-height:24px}.rating-input:checked~.scale-label{color:#607849;font-weight:700}.bottom-actions{position:sticky;bottom:0;background:#f7f8f3ed;backdrop-filter:blur(10px);padding:13px 0 calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.summary-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:25px 0}.summary-stats div{background:#f3f6ed;border-radius:12px;padding:13px 5px;display:flex;flex-direction:column;gap:4px}.summary-stats b{font-size:23px;color:#789454}.summary-stats span{font-size:11px;color:#87917b}.toast{position:fixed;z-index:99;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:min(560px,calc(100% - 28px));padding:13px 18px;border-radius:13px;background:#34402e;color:#fff;box-shadow:0 12px 30px #25301d35;font-size:14px;line-height:1.6;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.warning{background:#8b6b36}.toast.error{background:#9a5149}
-@media(max-width:760px){.shell{width:calc(100% - 22px);padding-top:15px}.shell.narrow{width:calc(100% - 24px);padding-top:6vh}.panel{padding:22px 18px;border-radius:18px}.topbar{align-items:flex-start}.brand-title{font-size:15px}.brand-sub{font-size:10px}.load-pill{padding:8px 10px;font-size:10px;gap:5px}.guide-layout{grid-template-columns:1fr;gap:4px}.guide-side{display:flex;align-items:center;gap:12px;padding:8px 4px}.guide-count{font-size:25px;margin:0}.guide-count small{font-size:12px}.guide-dots{flex:1;margin:0}.guide-side .tiny{display:none}.guide-panel{min-height:0}.guide-copy{font-size:14px}.guide-actions{margin-top:18px}.rating-head{align-items:flex-start;flex-direction:column}.ratings-grid{grid-template-columns:1fr}.rating-card{padding:14px 12px}.rating-title{min-height:0}.scale-row{gap:2px}.scale-number{width:30px;height:30px}.scale-label{font-size:10px;min-height:22px;word-break:normal}.audio-panel{padding:18px 15px}.question-meta{padding:13px}.question-progress{padding:8px 10px}.bottom-actions{margin-left:-2px;margin-right:-2px}.btn{padding:12px 15px}}
-@media(max-width:380px){.scale-label{font-size:9px}.scale-number{width:27px;height:27px}.meta-chips span{font-size:10px}.load-pill{font-size:9px}}
-
-/* Confirmed pre-start exit-risk acknowledgement */
-.exit-risk{font-size:13px;line-height:1.75;text-align:left}
-.risk-check{display:flex;align-items:flex-start;gap:9px;margin:15px 0 4px;padding:12px 13px;background:#f3f6ed;border:1px solid #e1e9d7;border-radius:12px;font-size:13px;line-height:1.65;color:#4f5d43;cursor:pointer}
-.risk-check input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:#8fa96a}
-.toast{top:14px;bottom:auto;padding:8px 12px;border-radius:10px;font-size:12px;line-height:1.45;transform:translate(-50%,-10px)}
-.toast.show{transform:translate(-50%,0)}
-
-.zip-drop{border:2px dashed #c2d1a9;border-radius:15px;text-align:center;padding:25px 14px;margin:10px 0 15px;background:#f5f8ed;cursor:pointer;line-height:2}
-.zip-drop.dragover{background:#e8f2d9;border-color:#789052}
-
-.action-group{display:flex;align-items:center;gap:9px;flex-shrink:0}
-@media(max-width:520px){.bottom-actions{gap:8px}.action-group{gap:7px}.action-group .btn{padding:9px 11px;font-size:12px}}
-
+:root{
+  --bg:#EAF2F8;--panel:#fff;--blue:#426D87;--blue2:#83AFC7;--blue3:#D2E3EF;
+  --ink:#29485D;--muted:#6D8798;--line:#DCE8F0;--soft:#F3F7FA;
+  --red:#B94B4B;--redbg:#FFF1F0;--green:#477D68;--greenbg:#EDF7F1;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--bg);font-synthesis:none;text-rendering:optimizeLegibility
+}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;background:linear-gradient(180deg,#F4F8FB 0%,#EAF2F8 100%);line-height:1.6}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.48;cursor:not-allowed}
+.shell{width:min(960px,calc(100% - 32px));margin:0 auto;padding:24px 0 42px}
+.shell.narrow{width:min(660px,calc(100% - 28px));padding-top:6vh}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;box-shadow:0 5px 14px #426D8728}
+.brand-title{font-size:17px;font-weight:750;letter-spacing:.02em;color:var(--ink)}
+.brand-sub{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 10px 32px #29485D0B}
+.login-panel h1,.panel h1{font-size:27px;line-height:1.25;margin:7px 0 12px;color:var(--ink)}
+h2{font-size:21px;line-height:1.35;margin:5px 0 10px}
+p{margin:8px 0 13px}
+.muted,.hint{color:var(--muted)}
+.muted{font-size:14px}
+.hint{font-size:12px;line-height:1.55}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--blue);text-transform:uppercase}
+.field-label{display:block;font-size:13px;font-weight:700;margin:18px 0 7px}
+.subject-input{width:100%;height:48px;border:1px solid #C9D9E4;border-radius:12px;padding:0 14px;font-size:17px;color:var(--ink);outline:none}
+.subject-input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #83AFC722}
+.zip-drop{border:2px dashed #B8CDDC;border-radius:15px;text-align:center;padding:23px 14px;margin:9px 0 13px;background:#F7FAFC;cursor:pointer;line-height:1.9}
+.zip-drop.dragover{background:#EAF2F8;border-color:var(--blue)}
+.zip-drop b{display:block;color:var(--blue)}
+.error-line{color:var(--red);font-size:13px;min-height:20px;margin:6px 0}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14px;transition:.15s}
+.btn.primary{background:var(--blue);color:white;box-shadow:0 5px 13px #426D8726}
+.btn.primary:hover:not(:disabled){background:#355D76}
+.btn.secondary{background:#EAF2F8;color:var(--blue);border:1px solid #D2E3EF}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--line)}
+.btn.full{width:100%}
+.btn.small{padding:9px 13px;font-size:12px}
+.footnote{text-align:center;color:var(--muted);font-size:12px;margin-top:15px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.brand.compact{margin:0}
+.brand.compact .brand-mark{width:38px;height:38px;border-radius:12px;font-size:18px}
+.brand.compact .brand-title{font-size:15px}
+.subject-pill,.load-pill,.question-progress{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);white-space:nowrap}
+.progress-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin-bottom:17px}
+.progress-head,.progress-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.progress-head b{color:var(--blue)}
+.progress-track{height:7px;background:#E8F0F5;border-radius:99px;overflow:hidden;margin:9px 0}
+.progress-fill{height:100%;background:var(--blue2);border-radius:99px;transition:width .2s}
+.guide-layout{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:stretch}
+.guide-side{background:#E2EDF4;border:1px solid #D5E4ED;border-radius:18px;padding:20px;height:max-content}
+.guide-count{font-size:43px;font-weight:750;color:var(--blue);line-height:1.2;margin:15px 0}
+.guide-count small{font-size:15px;color:var(--muted)}
+.guide-dots{display:flex;gap:6px;margin:14px 0}
+.guide-dots span{height:5px;flex:1;border-radius:9px;background:#C7D9E5}
+.guide-dots span.active{background:var(--blue)}
+.guide-panel{min-height:400px;display:flex;flex-direction:column}
+.guide-panel h1{font-size:25px}
+.guide-copy{font-size:15px;line-height:1.9;flex:1}
+.guide-copy ul{padding-left:21px}
+.guide-copy li{margin:8px 0}
+.callout{padding:13px 15px;background:var(--soft);border:1px solid var(--line);border-radius:12px;margin:13px 0;font-size:14px}
+.callout.red{background:var(--redbg);border:1px solid #F0D2CF;color:#8D3434}
+.callout.green{background:var(--greenbg);border:1px solid #D8EBDD;color:#3D705C}
+.guide-actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.privacy-note{text-align:center;color:var(--muted);font-size:11px;margin-top:14px}
+.consent-list{padding-left:20px;font-size:14px;line-height:1.85}
+.consent-check{display:flex;align-items:flex-start;gap:10px;background:#F3F7FA;border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;font-size:13px;cursor:pointer}
+.consent-check input{width:18px;height:18px;accent-color:var(--blue);flex:0 0 auto;margin:2px 0 0}
+.ready-icon{width:54px;height:54px;border-radius:18px;background:#EAF2F8;color:var(--blue);display:grid;place-items:center;font-size:27px;font-weight:800;margin-bottom:14px}
+.summary-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
+.summary-stats>div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.summary-stats b{display:block;font-size:22px;color:var(--blue)}
+.summary-stats span{font-size:11px;color:var(--muted)}
+.audio-panel{padding:20px 22px;margin-bottom:15px}
+.audio-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.audio-controls{display:flex;gap:8px;align-items:center}
+.audio-progress{margin-top:13px}
+.audio-progress .progress-foot{font-variant-numeric:tabular-nums}
+.rating-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 12px}
+.rating-head h2{margin:3px 0;font-size:20px}
+.lock-note{font-size:12px;color:#8A6B3D;background:#FFF7E8;border:1px solid #F1E2C4;border-radius:10px;padding:8px 11px}
+.lock-note.unlocked{color:var(--green);background:var(--greenbg);border-color:#D8EBDD}
+.ratings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rating-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}
+.rating-title{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.55;min-height:48px}
+.rating-code{background:#EAF2F8;color:var(--blue);font-weight:800;font-size:11px;padding:4px 7px;border-radius:7px;flex:0 0 auto}
+.scale-anchors{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:var(--muted);margin:9px 0 7px}
+.scale-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.scale-option{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:0}
+.scale-option input{position:absolute;opacity:0;pointer-events:none}
+.scale-number{width:31px;height:31px;border-radius:9px;background:#F1F6F9;border:1px solid #E1EBF1;display:grid;place-items:center;color:#4F7187;font-size:13px;font-weight:700}
+.scale-option input:checked+.scale-number{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 3px 8px #426D8730}
+.scale-option input:disabled+.scale-number{opacity:.45}
+.scale-label{font-size:9px;line-height:1.25;color:#8296A4;text-align:center;word-break:break-word;min-height:23px}
+.scale-option input:checked~.scale-label{color:var(--blue);font-weight:700}
+.bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.action-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tiny{font-size:11px}
+.toast{position:fixed;z-index:20;left:50%;top:16px;transform:translate(-50%,-12px);opacity:0;pointer-events:none;max-width:calc(100% - 28px);background:#29485D;color:#fff;padding:10px 15px;border-radius:12px;font-size:13px;box-shadow:0 8px 25px #0002;transition:.18s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.error{background:#9D3F3F}
+.toast.warning{background:#946A32}
+.spinner{width:34px;height:34px;border:3px solid #DCE8F0;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:5px 0 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .shell{width:calc(100% - 22px);padding-top:13px}
+ .guide-layout{grid-template-columns:1fr;gap:10px}
+ .guide-side{padding:12px 15px;display:flex;align-items:center;gap:12px}
+ .guide-count{font-size:25px;margin:0}
+ .guide-dots{flex:1;margin:0}
+ .guide-side .muted{display:none}
+ .guide-panel{min-height:unset;padding:21px 18px}
+ .guide-panel h1{font-size:22px}
+ .ratings-grid{grid-template-columns:1fr}
+ .rating-card{padding:14px}
+ .rating-title{min-height:unset}
+ .scale-number{width:min(36px,8vw);height:min(36px,8vw)}
+ .scale-label{font-size:9px}
+ .topbar{align-items:flex-start}
+ .audio-head{flex-direction:column}
+ .bottom-actions{align-items:flex-start;flex-direction:column}
+ .action-group{width:100%;justify-content:stretch}
+ .action-group .btn{flex:1}
+ .panel{padding:22px 18px}
+}
+@media(max-width:380px){
+ .brand-title{font-size:14px}
+ .scale-row{gap:2px}
+ .scale-number{width:27px;height:29px}
+ .scale-label{font-size:8px}
+ .rating-card{padding:11px}
+}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<div id="toast" class="toast" aria-live="polite"></div>
+<div id="app"></div><div id="toast" class="toast" aria-live="polite"></div>
 <script>
+
 /*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -43,500 +161,624 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 */
 
 !function(e){if("object"==typeof exports&&"undefined"!=typeof module)module.exports=e();else if("function"==typeof define&&define.amd)define([],e);else{("undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:this).JSZip=e()}}(function(){return function s(a,o,h){function u(r,e){if(!o[r]){if(!a[r]){var t="function"==typeof require&&require;if(!e&&t)return t(r,!0);if(l)return l(r,!0);var n=new Error("Cannot find module '"+r+"'");throw n.code="MODULE_NOT_FOUND",n}var i=o[r]={exports:{}};a[r][0].call(i.exports,function(e){var t=a[r][1][e];return u(t||e)},i,i.exports,s,a,o,h)}return o[r].exports}for(var l="function"==typeof require&&require,e=0;e<h.length;e++)u(h[e]);return u}({1:[function(e,t,r){"use strict";var d=e("./utils"),c=e("./support"),p="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";r.encode=function(e){for(var t,r,n,i,s,a,o,h=[],u=0,l=e.length,f=l,c="string"!==d.getTypeOf(e);u<e.length;)f=l-u,n=c?(t=e[u++],r=u<l?e[u++]:0,u<l?e[u++]:0):(t=e.charCodeAt(u++),r=u<l?e.charCodeAt(u++):0,u<l?e.charCodeAt(u++):0),i=t>>2,s=(3&t)<<4|r>>4,a=1<f?(15&r)<<2|n>>6:64,o=2<f?63&n:64,h.push(p.charAt(i)+p.charAt(s)+p.charAt(a)+p.charAt(o));return h.join("")},r.decode=function(e){var t,r,n,i,s,a,o=0,h=0,u="data:";if(e.substr(0,u.length)===u)throw new Error("Invalid base64 input, it looks like a data url.");var l,f=3*(e=e.replace(/[^A-Za-z0-9+/=]/g,"")).length/4;if(e.charAt(e.length-1)===p.charAt(64)&&f--,e.charAt(e.length-2)===p.charAt(64)&&f--,f%1!=0)throw new Error("Invalid base64 input, bad content length.");for(l=c.uint8array?new Uint8Array(0|f):new Array(0|f);o<e.length;)t=p.indexOf(e.charAt(o++))<<2|(i=p.indexOf(e.charAt(o++)))>>4,r=(15&i)<<4|(s=p.indexOf(e.charAt(o++)))>>2,n=(3&s)<<6|(a=p.indexOf(e.charAt(o++))),l[h++]=t,64!==s&&(l[h++]=r),64!==a&&(l[h++]=n);return l}},{"./support":30,"./utils":32}],2:[function(e,t,r){"use strict";var n=e("./external"),i=e("./stream/DataWorker"),s=e("./stream/Crc32Probe"),a=e("./stream/DataLengthProbe");function o(e,t,r,n,i){this.compressedSize=e,this.uncompressedSize=t,this.crc32=r,this.compression=n,this.compressedContent=i}o.prototype={getContentWorker:function(){var e=new i(n.Promise.resolve(this.compressedContent)).pipe(this.compression.uncompressWorker()).pipe(new a("data_length")),t=this;return e.on("end",function(){if(this.streamInfo.data_length!==t.uncompressedSize)throw new Error("Bug : uncompressed data size mismatch")}),e},getCompressedWorker:function(){return new i(n.Promise.resolve(this.compressedContent)).withStreamInfo("compressedSize",this.compressedSize).withStreamInfo("uncompressedSize",this.uncompressedSize).withStreamInfo("crc32",this.crc32).withStreamInfo("compression",this.compression)}},o.createWorkerFrom=function(e,t,r){return e.pipe(new s).pipe(new a("uncompressedSize")).pipe(t.compressWorker(r)).pipe(new a("compressedSize")).withStreamInfo("compression",t)},t.exports=o},{"./external":6,"./stream/Crc32Probe":25,"./stream/DataLengthProbe":26,"./stream/DataWorker":27}],3:[function(e,t,r){"use strict";var n=e("./stream/GenericWorker");r.STORE={magic:"\0\0",compressWorker:function(){return new n("STORE compression")},uncompressWorker:function(){return new n("STORE decompression")}},r.DEFLATE=e("./flate")},{"./flate":7,"./stream/GenericWorker":28}],4:[function(e,t,r){"use strict";var n=e("./utils");var o=function(){for(var e,t=[],r=0;r<256;r++){e=r;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[r]=e}return t}();t.exports=function(e,t){return void 0!==e&&e.length?"string"!==n.getTypeOf(e)?function(e,t,r,n){var i=o,s=n+r;e^=-1;for(var a=n;a<s;a++)e=e>>>8^i[255&(e^t[a])];return-1^e}(0|t,e,e.length,0):function(e,t,r,n){var i=o,s=n+r;e^=-1;for(var a=n;a<s;a++)e=e>>>8^i[255&(e^t.charCodeAt(a))];return-1^e}(0|t,e,e.length,0):0}},{"./utils":32}],5:[function(e,t,r){"use strict";r.base64=!1,r.binary=!1,r.dir=!1,r.createFolders=!0,r.date=null,r.compression=null,r.compressionOptions=null,r.comment=null,r.unixPermissions=null,r.dosPermissions=null},{}],6:[function(e,t,r){"use strict";var n=null;n="undefined"!=typeof Promise?Promise:e("lie"),t.exports={Promise:n}},{lie:37}],7:[function(e,t,r){"use strict";var n="undefined"!=typeof Uint8Array&&"undefined"!=typeof Uint16Array&&"undefined"!=typeof Uint32Array,i=e("pako"),s=e("./utils"),a=e("./stream/GenericWorker"),o=n?"uint8array":"array";function h(e,t){a.call(this,"FlateWorker/"+e),this._pako=null,this._pakoAction=e,this._pakoOptions=t,this.meta={}}r.magic="\b\0",s.inherits(h,a),h.prototype.processChunk=function(e){this.meta=e.meta,null===this._pako&&this._createPako(),this._pako.push(s.transformTo(o,e.data),!1)},h.prototype.flush=function(){a.prototype.flush.call(this),null===this._pako&&this._createPako(),this._pako.push([],!0)},h.prototype.cleanUp=function(){a.prototype.cleanUp.call(this),this._pako=null},h.prototype._createPako=function(){this._pako=new i[this._pakoAction]({raw:!0,level:this._pakoOptions.level||-1});var t=this;this._pako.onData=function(e){t.push({data:e,meta:t.meta})}},r.compressWorker=function(e){return new h("Deflate",e)},r.uncompressWorker=function(){return new h("Inflate",{})}},{"./stream/GenericWorker":28,"./utils":32,pako:38}],8:[function(e,t,r){"use strict";function A(e,t){var r,n="";for(r=0;r<t;r++)n+=String.fromCharCode(255&e),e>>>=8;return n}function n(e,t,r,n,i,s){var a,o,h=e.file,u=e.compression,l=s!==O.utf8encode,f=I.transformTo("string",s(h.name)),c=I.transformTo("string",O.utf8encode(h.name)),d=h.comment,p=I.transformTo("string",s(d)),m=I.transformTo("string",O.utf8encode(d)),_=c.length!==h.name.length,g=m.length!==d.length,b="",v="",y="",w=h.dir,k=h.date,x={crc32:0,compressedSize:0,uncompressedSize:0};t&&!r||(x.crc32=e.crc32,x.compressedSize=e.compressedSize,x.uncompressedSize=e.uncompressedSize);var S=0;t&&(S|=8),l||!_&&!g||(S|=2048);var z=0,C=0;w&&(z|=16),"UNIX"===i?(C=798,z|=function(e,t){var r=e;return e||(r=t?16893:33204),(65535&r)<<16}(h.unixPermissions,w)):(C=20,z|=function(e){return 63&(e||0)}(h.dosPermissions)),a=k.getUTCHours(),a<<=6,a|=k.getUTCMinutes(),a<<=5,a|=k.getUTCSeconds()/2,o=k.getUTCFullYear()-1980,o<<=4,o|=k.getUTCMonth()+1,o<<=5,o|=k.getUTCDate(),_&&(v=A(1,1)+A(B(f),4)+c,b+="up"+A(v.length,2)+v),g&&(y=A(1,1)+A(B(p),4)+m,b+="uc"+A(y.length,2)+y);var E="";return E+="\n\0",E+=A(S,2),E+=u.magic,E+=A(a,2),E+=A(o,2),E+=A(x.crc32,4),E+=A(x.compressedSize,4),E+=A(x.uncompressedSize,4),E+=A(f.length,2),E+=A(b.length,2),{fileRecord:R.LOCAL_FILE_HEADER+E+f+b,dirRecord:R.CENTRAL_FILE_HEADER+A(C,2)+E+A(p.length,2)+"\0\0\0\0"+A(z,4)+A(n,4)+f+b+p}}var I=e("../utils"),i=e("../stream/GenericWorker"),O=e("../utf8"),B=e("../crc32"),R=e("../signature");function s(e,t,r,n){i.call(this,"ZipFileWorker"),this.bytesWritten=0,this.zipComment=t,this.zipPlatform=r,this.encodeFileName=n,this.streamFiles=e,this.accumulate=!1,this.contentBuffer=[],this.dirRecords=[],this.currentSourceOffset=0,this.entriesCount=0,this.currentFile=null,this._sources=[]}I.inherits(s,i),s.prototype.push=function(e){var t=e.meta.percent||0,r=this.entriesCount,n=this._sources.length;this.accumulate?this.contentBuffer.push(e):(this.bytesWritten+=e.data.length,i.prototype.push.call(this,{data:e.data,meta:{currentFile:this.currentFile,percent:r?(t+100*(r-n-1))/r:100}}))},s.prototype.openedSource=function(e){this.currentSourceOffset=this.bytesWritten,this.currentFile=e.file.name;var t=this.streamFiles&&!e.file.dir;if(t){var r=n(e,t,!1,this.currentSourceOffset,this.zipPlatform,this.encodeFileName);this.push({data:r.fileRecord,meta:{percent:0}})}else this.accumulate=!0},s.prototype.closedSource=function(e){this.accumulate=!1;var t=this.streamFiles&&!e.file.dir,r=n(e,t,!0,this.currentSourceOffset,this.zipPlatform,this.encodeFileName);if(this.dirRecords.push(r.dirRecord),t)this.push({data:function(e){return R.DATA_DESCRIPTOR+A(e.crc32,4)+A(e.compressedSize,4)+A(e.uncompressedSize,4)}(e),meta:{percent:100}});else for(this.push({data:r.fileRecord,meta:{percent:0}});this.contentBuffer.length;)this.push(this.contentBuffer.shift());this.currentFile=null},s.prototype.flush=function(){for(var e=this.bytesWritten,t=0;t<this.dirRecords.length;t++)this.push({data:this.dirRecords[t],meta:{percent:100}});var r=this.bytesWritten-e,n=function(e,t,r,n,i){var s=I.transformTo("string",i(n));return R.CENTRAL_DIRECTORY_END+"\0\0\0\0"+A(e,2)+A(e,2)+A(t,4)+A(r,4)+A(s.length,2)+s}(this.dirRecords.length,r,e,this.zipComment,this.encodeFileName);this.push({data:n,meta:{percent:100}})},s.prototype.prepareNextSource=function(){this.previous=this._sources.shift(),this.openedSource(this.previous.streamInfo),this.isPaused?this.previous.pause():this.previous.resume()},s.prototype.registerPrevious=function(e){this._sources.push(e);var t=this;return e.on("data",function(e){t.processChunk(e)}),e.on("end",function(){t.closedSource(t.previous.streamInfo),t._sources.length?t.prepareNextSource():t.end()}),e.on("error",function(e){t.error(e)}),this},s.prototype.resume=function(){return!!i.prototype.resume.call(this)&&(!this.previous&&this._sources.length?(this.prepareNextSource(),!0):this.previous||this._sources.length||this.generatedError?void 0:(this.end(),!0))},s.prototype.error=function(e){var t=this._sources;if(!i.prototype.error.call(this,e))return!1;for(var r=0;r<t.length;r++)try{t[r].error(e)}catch(e){}return!0},s.prototype.lock=function(){i.prototype.lock.call(this);for(var e=this._sources,t=0;t<e.length;t++)e[t].lock()},t.exports=s},{"../crc32":4,"../signature":23,"../stream/GenericWorker":28,"../utf8":31,"../utils":32}],9:[function(e,t,r){"use strict";var u=e("../compressions"),n=e("./ZipFileWorker");r.generateWorker=function(e,a,t){var o=new n(a.streamFiles,t,a.platform,a.encodeFileName),h=0;try{e.forEach(function(e,t){h++;var r=function(e,t){var r=e||t,n=u[r];if(!n)throw new Error(r+" is not a valid compression method !");return n}(t.options.compression,a.compression),n=t.options.compressionOptions||a.compressionOptions||{},i=t.dir,s=t.date;t._compressWorker(r,n).withStreamInfo("file",{name:e,dir:i,date:s,comment:t.comment||"",unixPermissions:t.unixPermissions,dosPermissions:t.dosPermissions}).pipe(o)}),o.entriesCount=h}catch(e){o.error(e)}return o}},{"../compressions":3,"./ZipFileWorker":8}],10:[function(e,t,r){"use strict";function n(){if(!(this instanceof n))return new n;if(arguments.length)throw new Error("The constructor with parameters has been removed in JSZip 3.0, please check the upgrade guide.");this.files=Object.create(null),this.comment=null,this.root="",this.clone=function(){var e=new n;for(var t in this)"function"!=typeof this[t]&&(e[t]=this[t]);return e}}(n.prototype=e("./object")).loadAsync=e("./load"),n.support=e("./support"),n.defaults=e("./defaults"),n.version="3.10.1",n.loadAsync=function(e,t){return(new n).loadAsync(e,t)},n.external=e("./external"),t.exports=n},{"./defaults":5,"./external":6,"./load":11,"./object":15,"./support":30}],11:[function(e,t,r){"use strict";var u=e("./utils"),i=e("./external"),n=e("./utf8"),s=e("./zipEntries"),a=e("./stream/Crc32Probe"),l=e("./nodejsUtils");function f(n){return new i.Promise(function(e,t){var r=n.decompressed.getContentWorker().pipe(new a);r.on("error",function(e){t(e)}).on("end",function(){r.streamInfo.crc32!==n.decompressed.crc32?t(new Error("Corrupted zip : CRC32 mismatch")):e()}).resume()})}t.exports=function(e,o){var h=this;return o=u.extend(o||{},{base64:!1,checkCRC32:!1,optimizedBinaryString:!1,createFolders:!1,decodeFileName:n.utf8decode}),l.isNode&&l.isStream(e)?i.Promise.reject(new Error("JSZip can't accept a stream when loading a zip file.")):u.prepareContent("the loaded zip file",e,!0,o.optimizedBinaryString,o.base64).then(function(e){var t=new s(o);return t.load(e),t}).then(function(e){var t=[i.Promise.resolve(e)],r=e.files;if(o.checkCRC32)for(var n=0;n<r.length;n++)t.push(f(r[n]));return i.Promise.all(t)}).then(function(e){for(var t=e.shift(),r=t.files,n=0;n<r.length;n++){var i=r[n],s=i.fileNameStr,a=u.resolve(i.fileNameStr);h.file(a,i.decompressed,{binary:!0,optimizedBinaryString:!0,date:i.date,dir:i.dir,comment:i.fileCommentStr.length?i.fileCommentStr:null,unixPermissions:i.unixPermissions,dosPermissions:i.dosPermissions,createFolders:o.createFolders}),i.dir||(h.file(a).unsafeOriginalName=s)}return t.zipComment.length&&(h.comment=t.zipComment),h})}},{"./external":6,"./nodejsUtils":14,"./stream/Crc32Probe":25,"./utf8":31,"./utils":32,"./zipEntries":33}],12:[function(e,t,r){"use strict";var n=e("../utils"),i=e("../stream/GenericWorker");function s(e,t){i.call(this,"Nodejs stream input adapter for "+e),this._upstreamEnded=!1,this._bindStream(t)}n.inherits(s,i),s.prototype._bindStream=function(e){var t=this;(this._stream=e).pause(),e.on("data",function(e){t.push({data:e,meta:{percent:0}})}).on("error",function(e){t.isPaused?this.generatedError=e:t.error(e)}).on("end",function(){t.isPaused?t._upstreamEnded=!0:t.end()})},s.prototype.pause=function(){return!!i.prototype.pause.call(this)&&(this._stream.pause(),!0)},s.prototype.resume=function(){return!!i.prototype.resume.call(this)&&(this._upstreamEnded?this.end():this._stream.resume(),!0)},t.exports=s},{"../stream/GenericWorker":28,"../utils":32}],13:[function(e,t,r){"use strict";var i=e("readable-stream").Readable;function n(e,t,r){i.call(this,t),this._helper=e;var n=this;e.on("data",function(e,t){n.push(e)||n._helper.pause(),r&&r(t)}).on("error",function(e){n.emit("error",e)}).on("end",function(){n.push(null)})}e("../utils").inherits(n,i),n.prototype._read=function(){this._helper.resume()},t.exports=n},{"../utils":32,"readable-stream":16}],14:[function(e,t,r){"use strict";t.exports={isNode:"undefined"!=typeof Buffer,newBufferFrom:function(e,t){if(Buffer.from&&Buffer.from!==Uint8Array.from)return Buffer.from(e,t);if("number"==typeof e)throw new Error('The "data" argument must not be a number');return new Buffer(e,t)},allocBuffer:function(e){if(Buffer.alloc)return Buffer.alloc(e);var t=new Buffer(e);return t.fill(0),t},isBuffer:function(e){return Buffer.isBuffer(e)},isStream:function(e){return e&&"function"==typeof e.on&&"function"==typeof e.pause&&"function"==typeof e.resume}}},{}],15:[function(e,t,r){"use strict";function s(e,t,r){var n,i=u.getTypeOf(t),s=u.extend(r||{},f);s.date=s.date||new Date,null!==s.compression&&(s.compression=s.compression.toUpperCase()),"string"==typeof s.unixPermissions&&(s.unixPermissions=parseInt(s.unixPermissions,8)),s.unixPermissions&&16384&s.unixPermissions&&(s.dir=!0),s.dosPermissions&&16&s.dosPermissions&&(s.dir=!0),s.dir&&(e=g(e)),s.createFolders&&(n=_(e))&&b.call(this,n,!0);var a="string"===i&&!1===s.binary&&!1===s.base64;r&&void 0!==r.binary||(s.binary=!a),(t instanceof c&&0===t.uncompressedSize||s.dir||!t||0===t.length)&&(s.base64=!1,s.binary=!0,t="",s.compression="STORE",i="string");var o=null;o=t instanceof c||t instanceof l?t:p.isNode&&p.isStream(t)?new m(e,t):u.prepareContent(e,t,s.binary,s.optimizedBinaryString,s.base64);var h=new d(e,o,s);this.files[e]=h}var i=e("./utf8"),u=e("./utils"),l=e("./stream/GenericWorker"),a=e("./stream/StreamHelper"),f=e("./defaults"),c=e("./compressedObject"),d=e("./zipObject"),o=e("./generate"),p=e("./nodejsUtils"),m=e("./nodejs/NodejsStreamInputAdapter"),_=function(e){"/"===e.slice(-1)&&(e=e.substring(0,e.length-1));var t=e.lastIndexOf("/");return 0<t?e.substring(0,t):""},g=function(e){return"/"!==e.slice(-1)&&(e+="/"),e},b=function(e,t){return t=void 0!==t?t:f.createFolders,e=g(e),this.files[e]||s.call(this,e,null,{dir:!0,createFolders:t}),this.files[e]};function h(e){return"[object RegExp]"===Object.prototype.toString.call(e)}var n={load:function(){throw new Error("This method has been removed in JSZip 3.0, please check the upgrade guide.")},forEach:function(e){var t,r,n;for(t in this.files)n=this.files[t],(r=t.slice(this.root.length,t.length))&&t.slice(0,this.root.length)===this.root&&e(r,n)},filter:function(r){var n=[];return this.forEach(function(e,t){r(e,t)&&n.push(t)}),n},file:function(e,t,r){if(1!==arguments.length)return e=this.root+e,s.call(this,e,t,r),this;if(h(e)){var n=e;return this.filter(function(e,t){return!t.dir&&n.test(e)})}var i=this.files[this.root+e];return i&&!i.dir?i:null},folder:function(r){if(!r)return this;if(h(r))return this.filter(function(e,t){return t.dir&&r.test(e)});var e=this.root+r,t=b.call(this,e),n=this.clone();return n.root=t.name,n},remove:function(r){r=this.root+r;var e=this.files[r];if(e||("/"!==r.slice(-1)&&(r+="/"),e=this.files[r]),e&&!e.dir)delete this.files[r];else for(var t=this.filter(function(e,t){return t.name.slice(0,r.length)===r}),n=0;n<t.length;n++)delete this.files[t[n].name];return this},generate:function(){throw new Error("This method has been removed in JSZip 3.0, please check the upgrade guide.")},generateInternalStream:function(e){var t,r={};try{if((r=u.extend(e||{},{streamFiles:!1,compression:"STORE",compressionOptions:null,type:"",platform:"DOS",comment:null,mimeType:"application/zip",encodeFileName:i.utf8encode})).type=r.type.toLowerCase(),r.compression=r.compression.toUpperCase(),"binarystring"===r.type&&(r.type="string"),!r.type)throw new Error("No output type specified.");u.checkSupport(r.type),"darwin"!==r.platform&&"freebsd"!==r.platform&&"linux"!==r.platform&&"sunos"!==r.platform||(r.platform="UNIX"),"win32"===r.platform&&(r.platform="DOS");var n=r.comment||this.comment||"";t=o.generateWorker(this,r,n)}catch(e){(t=new l("error")).error(e)}return new a(t,r.type||"string",r.mimeType)},generateAsync:function(e,t){return this.generateInternalStream(e).accumulate(t)},generateNodeStream:function(e,t){return(e=e||{}).type||(e.type="nodebuffer"),this.generateInternalStream(e).toNodejsStream(t)}};t.exports=n},{"./compressedObject":2,"./defaults":5,"./generate":9,"./nodejs/NodejsStreamInputAdapter":12,"./nodejsUtils":14,"./stream/GenericWorker":28,"./stream/StreamHelper":29,"./utf8":31,"./utils":32,"./zipObject":35}],16:[function(e,t,r){"use strict";t.exports=e("stream")},{stream:void 0}],17:[function(e,t,r){"use strict";var n=e("./DataReader");function i(e){n.call(this,e);for(var t=0;t<this.data.length;t++)e[t]=255&e[t]}e("../utils").inherits(i,n),i.prototype.byteAt=function(e){return this.data[this.zero+e]},i.prototype.lastIndexOfSignature=function(e){for(var t=e.charCodeAt(0),r=e.charCodeAt(1),n=e.charCodeAt(2),i=e.charCodeAt(3),s=this.length-4;0<=s;--s)if(this.data[s]===t&&this.data[s+1]===r&&this.data[s+2]===n&&this.data[s+3]===i)return s-this.zero;return-1},i.prototype.readAndCheckSignature=function(e){var t=e.charCodeAt(0),r=e.charCodeAt(1),n=e.charCodeAt(2),i=e.charCodeAt(3),s=this.readData(4);return t===s[0]&&r===s[1]&&n===s[2]&&i===s[3]},i.prototype.readData=function(e){if(this.checkOffset(e),0===e)return[];var t=this.data.slice(this.zero+this.index,this.zero+this.index+e);return this.index+=e,t},t.exports=i},{"../utils":32,"./DataReader":18}],18:[function(e,t,r){"use strict";var n=e("../utils");function i(e){this.data=e,this.length=e.length,this.index=0,this.zero=0}i.prototype={checkOffset:function(e){this.checkIndex(this.index+e)},checkIndex:function(e){if(this.length<this.zero+e||e<0)throw new Error("End of data reached (data length = "+this.length+", asked index = "+e+"). Corrupted zip ?")},setIndex:function(e){this.checkIndex(e),this.index=e},skip:function(e){this.setIndex(this.index+e)},byteAt:function(){},readInt:function(e){var t,r=0;for(this.checkOffset(e),t=this.index+e-1;t>=this.index;t--)r=(r<<8)+this.byteAt(t);return this.index+=e,r},readString:function(e){return n.transformTo("string",this.readData(e))},readData:function(){},lastIndexOfSignature:function(){},readAndCheckSignature:function(){},readDate:function(){var e=this.readInt(4);return new Date(Date.UTC(1980+(e>>25&127),(e>>21&15)-1,e>>16&31,e>>11&31,e>>5&63,(31&e)<<1))}},t.exports=i},{"../utils":32}],19:[function(e,t,r){"use strict";var n=e("./Uint8ArrayReader");function i(e){n.call(this,e)}e("../utils").inherits(i,n),i.prototype.readData=function(e){this.checkOffset(e);var t=this.data.slice(this.zero+this.index,this.zero+this.index+e);return this.index+=e,t},t.exports=i},{"../utils":32,"./Uint8ArrayReader":21}],20:[function(e,t,r){"use strict";var n=e("./DataReader");function i(e){n.call(this,e)}e("../utils").inherits(i,n),i.prototype.byteAt=function(e){return this.data.charCodeAt(this.zero+e)},i.prototype.lastIndexOfSignature=function(e){return this.data.lastIndexOf(e)-this.zero},i.prototype.readAndCheckSignature=function(e){return e===this.readData(4)},i.prototype.readData=function(e){this.checkOffset(e);var t=this.data.slice(this.zero+this.index,this.zero+this.index+e);return this.index+=e,t},t.exports=i},{"../utils":32,"./DataReader":18}],21:[function(e,t,r){"use strict";var n=e("./ArrayReader");function i(e){n.call(this,e)}e("../utils").inherits(i,n),i.prototype.readData=function(e){if(this.checkOffset(e),0===e)return new Uint8Array(0);var t=this.data.subarray(this.zero+this.index,this.zero+this.index+e);return this.index+=e,t},t.exports=i},{"../utils":32,"./ArrayReader":17}],22:[function(e,t,r){"use strict";var n=e("../utils"),i=e("../support"),s=e("./ArrayReader"),a=e("./StringReader"),o=e("./NodeBufferReader"),h=e("./Uint8ArrayReader");t.exports=function(e){var t=n.getTypeOf(e);return n.checkSupport(t),"string"!==t||i.uint8array?"nodebuffer"===t?new o(e):i.uint8array?new h(n.transformTo("uint8array",e)):new s(n.transformTo("array",e)):new a(e)}},{"../support":30,"../utils":32,"./ArrayReader":17,"./NodeBufferReader":19,"./StringReader":20,"./Uint8ArrayReader":21}],23:[function(e,t,r){"use strict";r.LOCAL_FILE_HEADER="PK",r.CENTRAL_FILE_HEADER="PK",r.CENTRAL_DIRECTORY_END="PK",r.ZIP64_CENTRAL_DIRECTORY_LOCATOR="PK",r.ZIP64_CENTRAL_DIRECTORY_END="PK",r.DATA_DESCRIPTOR="PK\b"},{}],24:[function(e,t,r){"use strict";var n=e("./GenericWorker"),i=e("../utils");function s(e){n.call(this,"ConvertWorker to "+e),this.destType=e}i.inherits(s,n),s.prototype.processChunk=function(e){this.push({data:i.transformTo(this.destType,e.data),meta:e.meta})},t.exports=s},{"../utils":32,"./GenericWorker":28}],25:[function(e,t,r){"use strict";var n=e("./GenericWorker"),i=e("../crc32");function s(){n.call(this,"Crc32Probe"),this.withStreamInfo("crc32",0)}e("../utils").inherits(s,n),s.prototype.processChunk=function(e){this.streamInfo.crc32=i(e.data,this.streamInfo.crc32||0),this.push(e)},t.exports=s},{"../crc32":4,"../utils":32,"./GenericWorker":28}],26:[function(e,t,r){"use strict";var n=e("../utils"),i=e("./GenericWorker");function s(e){i.call(this,"DataLengthProbe for "+e),this.propName=e,this.withStreamInfo(e,0)}n.inherits(s,i),s.prototype.processChunk=function(e){if(e){var t=this.streamInfo[this.propName]||0;this.streamInfo[this.propName]=t+e.data.length}i.prototype.processChunk.call(this,e)},t.exports=s},{"../utils":32,"./GenericWorker":28}],27:[function(e,t,r){"use strict";var n=e("../utils"),i=e("./GenericWorker");function s(e){i.call(this,"DataWorker");var t=this;this.dataIsReady=!1,this.index=0,this.max=0,this.data=null,this.type="",this._tickScheduled=!1,e.then(function(e){t.dataIsReady=!0,t.data=e,t.max=e&&e.length||0,t.type=n.getTypeOf(e),t.isPaused||t._tickAndRepeat()},function(e){t.error(e)})}n.inherits(s,i),s.prototype.cleanUp=function(){i.prototype.cleanUp.call(this),this.data=null},s.prototype.resume=function(){return!!i.prototype.resume.call(this)&&(!this._tickScheduled&&this.dataIsReady&&(this._tickScheduled=!0,n.delay(this._tickAndRepeat,[],this)),!0)},s.prototype._tickAndRepeat=function(){this._tickScheduled=!1,this.isPaused||this.isFinished||(this._tick(),this.isFinished||(n.delay(this._tickAndRepeat,[],this),this._tickScheduled=!0))},s.prototype._tick=function(){if(this.isPaused||this.isFinished)return!1;var e=null,t=Math.min(this.max,this.index+16384);if(this.index>=this.max)return this.end();switch(this.type){case"string":e=this.data.substring(this.index,t);break;case"uint8array":e=this.data.subarray(this.index,t);break;case"array":case"nodebuffer":e=this.data.slice(this.index,t)}return this.index=t,this.push({data:e,meta:{percent:this.max?this.index/this.max*100:0}})},t.exports=s},{"../utils":32,"./GenericWorker":28}],28:[function(e,t,r){"use strict";function n(e){this.name=e||"default",this.streamInfo={},this.generatedError=null,this.extraStreamInfo={},this.isPaused=!0,this.isFinished=!1,this.isLocked=!1,this._listeners={data:[],end:[],error:[]},this.previous=null}n.prototype={push:function(e){this.emit("data",e)},end:function(){if(this.isFinished)return!1;this.flush();try{this.emit("end"),this.cleanUp(),this.isFinished=!0}catch(e){this.emit("error",e)}return!0},error:function(e){return!this.isFinished&&(this.isPaused?this.generatedError=e:(this.isFinished=!0,this.emit("error",e),this.previous&&this.previous.error(e),this.cleanUp()),!0)},on:function(e,t){return this._listeners[e].push(t),this},cleanUp:function(){this.streamInfo=this.generatedError=this.extraStreamInfo=null,this._listeners=[]},emit:function(e,t){if(this._listeners[e])for(var r=0;r<this._listeners[e].length;r++)this._listeners[e][r].call(this,t)},pipe:function(e){return e.registerPrevious(this)},registerPrevious:function(e){if(this.isLocked)throw new Error("The stream '"+this+"' has already been used.");this.streamInfo=e.streamInfo,this.mergeStreamInfo(),this.previous=e;var t=this;return e.on("data",function(e){t.processChunk(e)}),e.on("end",function(){t.end()}),e.on("error",function(e){t.error(e)}),this},pause:function(){return!this.isPaused&&!this.isFinished&&(this.isPaused=!0,this.previous&&this.previous.pause(),!0)},resume:function(){if(!this.isPaused||this.isFinished)return!1;var e=this.isPaused=!1;return this.generatedError&&(this.error(this.generatedError),e=!0),this.previous&&this.previous.resume(),!e},flush:function(){},processChunk:function(e){this.push(e)},withStreamInfo:function(e,t){return this.extraStreamInfo[e]=t,this.mergeStreamInfo(),this},mergeStreamInfo:function(){for(var e in this.extraStreamInfo)Object.prototype.hasOwnProperty.call(this.extraStreamInfo,e)&&(this.streamInfo[e]=this.extraStreamInfo[e])},lock:function(){if(this.isLocked)throw new Error("The stream '"+this+"' has already been used.");this.isLocked=!0,this.previous&&this.previous.lock()},toString:function(){var e="Worker "+this.name;return this.previous?this.previous+" -> "+e:e}},t.exports=n},{}],29:[function(e,t,r){"use strict";var h=e("../utils"),i=e("./ConvertWorker"),s=e("./GenericWorker"),u=e("../base64"),n=e("../support"),a=e("../external"),o=null;if(n.nodestream)try{o=e("../nodejs/NodejsStreamOutputAdapter")}catch(e){}function l(e,o){return new a.Promise(function(t,r){var n=[],i=e._internalType,s=e._outputType,a=e._mimeType;e.on("data",function(e,t){n.push(e),o&&o(t)}).on("error",function(e){n=[],r(e)}).on("end",function(){try{var e=function(e,t,r){switch(e){case"blob":return h.newBlob(h.transformTo("arraybuffer",t),r);case"base64":return u.encode(t);default:return h.transformTo(e,t)}}(s,function(e,t){var r,n=0,i=null,s=0;for(r=0;r<t.length;r++)s+=t[r].length;switch(e){case"string":return t.join("");case"array":return Array.prototype.concat.apply([],t);case"uint8array":for(i=new Uint8Array(s),r=0;r<t.length;r++)i.set(t[r],n),n+=t[r].length;return i;case"nodebuffer":return Buffer.concat(t);default:throw new Error("concat : unsupported type '"+e+"'")}}(i,n),a);t(e)}catch(e){r(e)}n=[]}).resume()})}function f(e,t,r){var n=t;switch(t){case"blob":case"arraybuffer":n="uint8array";break;case"base64":n="string"}try{this._internalType=n,this._outputType=t,this._mimeType=r,h.checkSupport(n),this._worker=e.pipe(new i(n)),e.lock()}catch(e){this._worker=new s("error"),this._worker.error(e)}}f.prototype={accumulate:function(e){return l(this,e)},on:function(e,t){var r=this;return"data"===e?this._worker.on(e,function(e){t.call(r,e.data,e.meta)}):this._worker.on(e,function(){h.delay(t,arguments,r)}),this},resume:function(){return h.delay(this._worker.resume,[],this._worker),this},pause:function(){return this._worker.pause(),this},toNodejsStream:function(e){if(h.checkSupport("nodestream"),"nodebuffer"!==this._outputType)throw new Error(this._outputType+" is not supported by this method");return new o(this,{objectMode:"nodebuffer"!==this._outputType},e)}},t.exports=f},{"../base64":1,"../external":6,"../nodejs/NodejsStreamOutputAdapter":13,"../support":30,"../utils":32,"./ConvertWorker":24,"./GenericWorker":28}],30:[function(e,t,r){"use strict";if(r.base64=!0,r.array=!0,r.string=!0,r.arraybuffer="undefined"!=typeof ArrayBuffer&&"undefined"!=typeof Uint8Array,r.nodebuffer="undefined"!=typeof Buffer,r.uint8array="undefined"!=typeof Uint8Array,"undefined"==typeof ArrayBuffer)r.blob=!1;else{var n=new ArrayBuffer(0);try{r.blob=0===new Blob([n],{type:"application/zip"}).size}catch(e){try{var i=new(self.BlobBuilder||self.WebKitBlobBuilder||self.MozBlobBuilder||self.MSBlobBuilder);i.append(n),r.blob=0===i.getBlob("application/zip").size}catch(e){r.blob=!1}}}try{r.nodestream=!!e("readable-stream").Readable}catch(e){r.nodestream=!1}},{"readable-stream":16}],31:[function(e,t,s){"use strict";for(var o=e("./utils"),h=e("./support"),r=e("./nodejsUtils"),n=e("./stream/GenericWorker"),u=new Array(256),i=0;i<256;i++)u[i]=252<=i?6:248<=i?5:240<=i?4:224<=i?3:192<=i?2:1;u[254]=u[254]=1;function a(){n.call(this,"utf-8 decode"),this.leftOver=null}function l(){n.call(this,"utf-8 encode")}s.utf8encode=function(e){return h.nodebuffer?r.newBufferFrom(e,"utf-8"):function(e){var t,r,n,i,s,a=e.length,o=0;for(i=0;i<a;i++)55296==(64512&(r=e.charCodeAt(i)))&&i+1<a&&56320==(64512&(n=e.charCodeAt(i+1)))&&(r=65536+(r-55296<<10)+(n-56320),i++),o+=r<128?1:r<2048?2:r<65536?3:4;for(t=h.uint8array?new Uint8Array(o):new Array(o),i=s=0;s<o;i++)55296==(64512&(r=e.charCodeAt(i)))&&i+1<a&&56320==(64512&(n=e.charCodeAt(i+1)))&&(r=65536+(r-55296<<10)+(n-56320),i++),r<128?t[s++]=r:(r<2048?t[s++]=192|r>>>6:(r<65536?t[s++]=224|r>>>12:(t[s++]=240|r>>>18,t[s++]=128|r>>>12&63),t[s++]=128|r>>>6&63),t[s++]=128|63&r);return t}(e)},s.utf8decode=function(e){return h.nodebuffer?o.transformTo("nodebuffer",e).toString("utf-8"):function(e){var t,r,n,i,s=e.length,a=new Array(2*s);for(t=r=0;t<s;)if((n=e[t++])<128)a[r++]=n;else if(4<(i=u[n]))a[r++]=65533,t+=i-1;else{for(n&=2===i?31:3===i?15:7;1<i&&t<s;)n=n<<6|63&e[t++],i--;1<i?a[r++]=65533:n<65536?a[r++]=n:(n-=65536,a[r++]=55296|n>>10&1023,a[r++]=56320|1023&n)}return a.length!==r&&(a.subarray?a=a.subarray(0,r):a.length=r),o.applyFromCharCode(a)}(e=o.transformTo(h.uint8array?"uint8array":"array",e))},o.inherits(a,n),a.prototype.processChunk=function(e){var t=o.transformTo(h.uint8array?"uint8array":"array",e.data);if(this.leftOver&&this.leftOver.length){if(h.uint8array){var r=t;(t=new Uint8Array(r.length+this.leftOver.length)).set(this.leftOver,0),t.set(r,this.leftOver.length)}else t=this.leftOver.concat(t);this.leftOver=null}var n=function(e,t){var r;for((t=t||e.length)>e.length&&(t=e.length),r=t-1;0<=r&&128==(192&e[r]);)r--;return r<0?t:0===r?t:r+u[e[r]]>t?r:t}(t),i=t;n!==t.length&&(h.uint8array?(i=t.subarray(0,n),this.leftOver=t.subarray(n,t.length)):(i=t.slice(0,n),this.leftOver=t.slice(n,t.length))),this.push({data:s.utf8decode(i),meta:e.meta})},a.prototype.flush=function(){this.leftOver&&this.leftOver.length&&(this.push({data:s.utf8decode(this.leftOver),meta:{}}),this.leftOver=null)},s.Utf8DecodeWorker=a,o.inherits(l,n),l.prototype.processChunk=function(e){this.push({data:s.utf8encode(e.data),meta:e.meta})},s.Utf8EncodeWorker=l},{"./nodejsUtils":14,"./stream/GenericWorker":28,"./support":30,"./utils":32}],32:[function(e,t,a){"use strict";var o=e("./support"),h=e("./base64"),r=e("./nodejsUtils"),u=e("./external");function n(e){return e}function l(e,t){for(var r=0;r<e.length;++r)t[r]=255&e.charCodeAt(r);return t}e("setimmediate"),a.newBlob=function(t,r){a.checkSupport("blob");try{return new Blob([t],{type:r})}catch(e){try{var n=new(self.BlobBuilder||self.WebKitBlobBuilder||self.MozBlobBuilder||self.MSBlobBuilder);return n.append(t),n.getBlob(r)}catch(e){throw new Error("Bug : can't construct the Blob.")}}};var i={stringifyByChunk:function(e,t,r){var n=[],i=0,s=e.length;if(s<=r)return String.fromCharCode.apply(null,e);for(;i<s;)"array"===t||"nodebuffer"===t?n.push(String.fromCharCode.apply(null,e.slice(i,Math.min(i+r,s)))):n.push(String.fromCharCode.apply(null,e.subarray(i,Math.min(i+r,s)))),i+=r;return n.join("")},stringifyByChar:function(e){for(var t="",r=0;r<e.length;r++)t+=String.fromCharCode(e[r]);return t},applyCanBeUsed:{uint8array:function(){try{return o.uint8array&&1===String.fromCharCode.apply(null,new Uint8Array(1)).length}catch(e){return!1}}(),nodebuffer:function(){try{return o.nodebuffer&&1===String.fromCharCode.apply(null,r.allocBuffer(1)).length}catch(e){return!1}}()}};function s(e){var t=65536,r=a.getTypeOf(e),n=!0;if("uint8array"===r?n=i.applyCanBeUsed.uint8array:"nodebuffer"===r&&(n=i.applyCanBeUsed.nodebuffer),n)for(;1<t;)try{return i.stringifyByChunk(e,r,t)}catch(e){t=Math.floor(t/2)}return i.stringifyByChar(e)}function f(e,t){for(var r=0;r<e.length;r++)t[r]=e[r];return t}a.applyFromCharCode=s;var c={};c.string={string:n,array:function(e){return l(e,new Array(e.length))},arraybuffer:function(e){return c.string.uint8array(e).buffer},uint8array:function(e){return l(e,new Uint8Array(e.length))},nodebuffer:function(e){return l(e,r.allocBuffer(e.length))}},c.array={string:s,array:n,arraybuffer:function(e){return new Uint8Array(e).buffer},uint8array:function(e){return new Uint8Array(e)},nodebuffer:function(e){return r.newBufferFrom(e)}},c.arraybuffer={string:function(e){return s(new Uint8Array(e))},array:function(e){return f(new Uint8Array(e),new Array(e.byteLength))},arraybuffer:n,uint8array:function(e){return new Uint8Array(e)},nodebuffer:function(e){return r.newBufferFrom(new Uint8Array(e))}},c.uint8array={string:s,array:function(e){return f(e,new Array(e.length))},arraybuffer:function(e){return e.buffer},uint8array:n,nodebuffer:function(e){return r.newBufferFrom(e)}},c.nodebuffer={string:s,array:function(e){return f(e,new Array(e.length))},arraybuffer:function(e){return c.nodebuffer.uint8array(e).buffer},uint8array:function(e){return f(e,new Uint8Array(e.length))},nodebuffer:n},a.transformTo=function(e,t){if(t=t||"",!e)return t;a.checkSupport(e);var r=a.getTypeOf(t);return c[r][e](t)},a.resolve=function(e){for(var t=e.split("/"),r=[],n=0;n<t.length;n++){var i=t[n];"."===i||""===i&&0!==n&&n!==t.length-1||(".."===i?r.pop():r.push(i))}return r.join("/")},a.getTypeOf=function(e){return"string"==typeof e?"string":"[object Array]"===Object.prototype.toString.call(e)?"array":o.nodebuffer&&r.isBuffer(e)?"nodebuffer":o.uint8array&&e instanceof Uint8Array?"uint8array":o.arraybuffer&&e instanceof ArrayBuffer?"arraybuffer":void 0},a.checkSupport=function(e){if(!o[e.toLowerCase()])throw new Error(e+" is not supported by this platform")},a.MAX_VALUE_16BITS=65535,a.MAX_VALUE_32BITS=-1,a.pretty=function(e){var t,r,n="";for(r=0;r<(e||"").length;r++)n+="\\x"+((t=e.charCodeAt(r))<16?"0":"")+t.toString(16).toUpperCase();return n},a.delay=function(e,t,r){setImmediate(function(){e.apply(r||null,t||[])})},a.inherits=function(e,t){function r(){}r.prototype=t.prototype,e.prototype=new r},a.extend=function(){var e,t,r={};for(e=0;e<arguments.length;e++)for(t in arguments[e])Object.prototype.hasOwnProperty.call(arguments[e],t)&&void 0===r[t]&&(r[t]=arguments[e][t]);return r},a.prepareContent=function(r,e,n,i,s){return u.Promise.resolve(e).then(function(n){return o.blob&&(n instanceof Blob||-1!==["[object File]","[object Blob]"].indexOf(Object.prototype.toString.call(n)))&&"undefined"!=typeof FileReader?new u.Promise(function(t,r){var e=new FileReader;e.onload=function(e){t(e.target.result)},e.onerror=function(e){r(e.target.error)},e.readAsArrayBuffer(n)}):n}).then(function(e){var t=a.getTypeOf(e);return t?("arraybuffer"===t?e=a.transformTo("uint8array",e):"string"===t&&(s?e=h.decode(e):n&&!0!==i&&(e=function(e){return l(e,o.uint8array?new Uint8Array(e.length):new Array(e.length))}(e))),e):u.Promise.reject(new Error("Can't read the data of '"+r+"'. Is it in a supported JavaScript type (String, Blob, ArrayBuffer, etc) ?"))})}},{"./base64":1,"./external":6,"./nodejsUtils":14,"./support":30,setimmediate:54}],33:[function(e,t,r){"use strict";var n=e("./reader/readerFor"),i=e("./utils"),s=e("./signature"),a=e("./zipEntry"),o=e("./support");function h(e){this.files=[],this.loadOptions=e}h.prototype={checkSignature:function(e){if(!this.reader.readAndCheckSignature(e)){this.reader.index-=4;var t=this.reader.readString(4);throw new Error("Corrupted zip or bug: unexpected signature ("+i.pretty(t)+", expected "+i.pretty(e)+")")}},isSignature:function(e,t){var r=this.reader.index;this.reader.setIndex(e);var n=this.reader.readString(4)===t;return this.reader.setIndex(r),n},readBlockEndOfCentral:function(){this.diskNumber=this.reader.readInt(2),this.diskWithCentralDirStart=this.reader.readInt(2),this.centralDirRecordsOnThisDisk=this.reader.readInt(2),this.centralDirRecords=this.reader.readInt(2),this.centralDirSize=this.reader.readInt(4),this.centralDirOffset=this.reader.readInt(4),this.zipCommentLength=this.reader.readInt(2);var e=this.reader.readData(this.zipCommentLength),t=o.uint8array?"uint8array":"array",r=i.transformTo(t,e);this.zipComment=this.loadOptions.decodeFileName(r)},readBlockZip64EndOfCentral:function(){this.zip64EndOfCentralSize=this.reader.readInt(8),this.reader.skip(4),this.diskNumber=this.reader.readInt(4),this.diskWithCentralDirStart=this.reader.readInt(4),this.centralDirRecordsOnThisDisk=this.reader.readInt(8),this.centralDirRecords=this.reader.readInt(8),this.centralDirSize=this.reader.readInt(8),this.centralDirOffset=this.reader.readInt(8),this.zip64ExtensibleData={};for(var e,t,r,n=this.zip64EndOfCentralSize-44;0<n;)e=this.reader.readInt(2),t=this.reader.readInt(4),r=this.reader.readData(t),this.zip64ExtensibleData[e]={id:e,length:t,value:r}},readBlockZip64EndOfCentralLocator:function(){if(this.diskWithZip64CentralDirStart=this.reader.readInt(4),this.relativeOffsetEndOfZip64CentralDir=this.reader.readInt(8),this.disksCount=this.reader.readInt(4),1<this.disksCount)throw new Error("Multi-volumes zip are not supported")},readLocalFiles:function(){var e,t;for(e=0;e<this.files.length;e++)t=this.files[e],this.reader.setIndex(t.localHeaderOffset),this.checkSignature(s.LOCAL_FILE_HEADER),t.readLocalPart(this.reader),t.handleUTF8(),t.processAttributes()},readCentralDir:function(){var e;for(this.reader.setIndex(this.centralDirOffset);this.reader.readAndCheckSignature(s.CENTRAL_FILE_HEADER);)(e=new a({zip64:this.zip64},this.loadOptions)).readCentralPart(this.reader),this.files.push(e);if(this.centralDirRecords!==this.files.length&&0!==this.centralDirRecords&&0===this.files.length)throw new Error("Corrupted zip or bug: expected "+this.centralDirRecords+" records in central dir, got "+this.files.length)},readEndOfCentral:function(){var e=this.reader.lastIndexOfSignature(s.CENTRAL_DIRECTORY_END);if(e<0)throw!this.isSignature(0,s.LOCAL_FILE_HEADER)?new Error("Can't find end of central directory : is this a zip file ? If it is, see https://stuk.github.io/jszip/documentation/howto/read_zip.html"):new Error("Corrupted zip: can't find end of central directory");this.reader.setIndex(e);var t=e;if(this.checkSignature(s.CENTRAL_DIRECTORY_END),this.readBlockEndOfCentral(),this.diskNumber===i.MAX_VALUE_16BITS||this.diskWithCentralDirStart===i.MAX_VALUE_16BITS||this.centralDirRecordsOnThisDisk===i.MAX_VALUE_16BITS||this.centralDirRecords===i.MAX_VALUE_16BITS||this.centralDirSize===i.MAX_VALUE_32BITS||this.centralDirOffset===i.MAX_VALUE_32BITS){if(this.zip64=!0,(e=this.reader.lastIndexOfSignature(s.ZIP64_CENTRAL_DIRECTORY_LOCATOR))<0)throw new Error("Corrupted zip: can't find the ZIP64 end of central directory locator");if(this.reader.setIndex(e),this.checkSignature(s.ZIP64_CENTRAL_DIRECTORY_LOCATOR),this.readBlockZip64EndOfCentralLocator(),!this.isSignature(this.relativeOffsetEndOfZip64CentralDir,s.ZIP64_CENTRAL_DIRECTORY_END)&&(this.relativeOffsetEndOfZip64CentralDir=this.reader.lastIndexOfSignature(s.ZIP64_CENTRAL_DIRECTORY_END),this.relativeOffsetEndOfZip64CentralDir<0))throw new Error("Corrupted zip: can't find the ZIP64 end of central directory");this.reader.setIndex(this.relativeOffsetEndOfZip64CentralDir),this.checkSignature(s.ZIP64_CENTRAL_DIRECTORY_END),this.readBlockZip64EndOfCentral()}var r=this.centralDirOffset+this.centralDirSize;this.zip64&&(r+=20,r+=12+this.zip64EndOfCentralSize);var n=t-r;if(0<n)this.isSignature(t,s.CENTRAL_FILE_HEADER)||(this.reader.zero=n);else if(n<0)throw new Error("Corrupted zip: missing "+Math.abs(n)+" bytes.")},prepareReader:function(e){this.reader=n(e)},load:function(e){this.prepareReader(e),this.readEndOfCentral(),this.readCentralDir(),this.readLocalFiles()}},t.exports=h},{"./reader/readerFor":22,"./signature":23,"./support":30,"./utils":32,"./zipEntry":34}],34:[function(e,t,r){"use strict";var n=e("./reader/readerFor"),s=e("./utils"),i=e("./compressedObject"),a=e("./crc32"),o=e("./utf8"),h=e("./compressions"),u=e("./support");function l(e,t){this.options=e,this.loadOptions=t}l.prototype={isEncrypted:function(){return 1==(1&this.bitFlag)},useUTF8:function(){return 2048==(2048&this.bitFlag)},readLocalPart:function(e){var t,r;if(e.skip(22),this.fileNameLength=e.readInt(2),r=e.readInt(2),this.fileName=e.readData(this.fileNameLength),e.skip(r),-1===this.compressedSize||-1===this.uncompressedSize)throw new Error("Bug or corrupted zip : didn't get enough information from the central directory (compressedSize === -1 || uncompressedSize === -1)");if(null===(t=function(e){for(var t in h)if(Object.prototype.hasOwnProperty.call(h,t)&&h[t].magic===e)return h[t];return null}(this.compressionMethod)))throw new Error("Corrupted zip : compression "+s.pretty(this.compressionMethod)+" unknown (inner file : "+s.transformTo("string",this.fileName)+")");this.decompressed=new i(this.compressedSize,this.uncompressedSize,this.crc32,t,e.readData(this.compressedSize))},readCentralPart:function(e){this.versionMadeBy=e.readInt(2),e.skip(2),this.bitFlag=e.readInt(2),this.compressionMethod=e.readString(2),this.date=e.readDate(),this.crc32=e.readInt(4),this.compressedSize=e.readInt(4),this.uncompressedSize=e.readInt(4);var t=e.readInt(2);if(this.extraFieldsLength=e.readInt(2),this.fileCommentLength=e.readInt(2),this.diskNumberStart=e.readInt(2),this.internalFileAttributes=e.readInt(2),this.externalFileAttributes=e.readInt(4),this.localHeaderOffset=e.readInt(4),this.isEncrypted())throw new Error("Encrypted zip are not supported");e.skip(t),this.readExtraFields(e),this.parseZIP64ExtraField(e),this.fileComment=e.readData(this.fileCommentLength)},processAttributes:function(){this.unixPermissions=null,this.dosPermissions=null;var e=this.versionMadeBy>>8;this.dir=!!(16&this.externalFileAttributes),0==e&&(this.dosPermissions=63&this.externalFileAttributes),3==e&&(this.unixPermissions=this.externalFileAttributes>>16&65535),this.dir||"/"!==this.fileNameStr.slice(-1)||(this.dir=!0)},parseZIP64ExtraField:function(){if(this.extraFields[1]){var e=n(this.extraFields[1].value);this.uncompressedSize===s.MAX_VALUE_32BITS&&(this.uncompressedSize=e.readInt(8)),this.compressedSize===s.MAX_VALUE_32BITS&&(this.compressedSize=e.readInt(8)),this.localHeaderOffset===s.MAX_VALUE_32BITS&&(this.localHeaderOffset=e.readInt(8)),this.diskNumberStart===s.MAX_VALUE_32BITS&&(this.diskNumberStart=e.readInt(4))}},readExtraFields:function(e){var t,r,n,i=e.index+this.extraFieldsLength;for(this.extraFields||(this.extraFields={});e.index+4<i;)t=e.readInt(2),r=e.readInt(2),n=e.readData(r),this.extraFields[t]={id:t,length:r,value:n};e.setIndex(i)},handleUTF8:function(){var e=u.uint8array?"uint8array":"array";if(this.useUTF8())this.fileNameStr=o.utf8decode(this.fileName),this.fileCommentStr=o.utf8decode(this.fileComment);else{var t=this.findExtraFieldUnicodePath();if(null!==t)this.fileNameStr=t;else{var r=s.transformTo(e,this.fileName);this.fileNameStr=this.loadOptions.decodeFileName(r)}var n=this.findExtraFieldUnicodeComment();if(null!==n)this.fileCommentStr=n;else{var i=s.transformTo(e,this.fileComment);this.fileCommentStr=this.loadOptions.decodeFileName(i)}}},findExtraFieldUnicodePath:function(){var e=this.extraFields[28789];if(e){var t=n(e.value);return 1!==t.readInt(1)?null:a(this.fileName)!==t.readInt(4)?null:o.utf8decode(t.readData(e.length-5))}return null},findExtraFieldUnicodeComment:function(){var e=this.extraFields[25461];if(e){var t=n(e.value);return 1!==t.readInt(1)?null:a(this.fileComment)!==t.readInt(4)?null:o.utf8decode(t.readData(e.length-5))}return null}},t.exports=l},{"./compressedObject":2,"./compressions":3,"./crc32":4,"./reader/readerFor":22,"./support":30,"./utf8":31,"./utils":32}],35:[function(e,t,r){"use strict";function n(e,t,r){this.name=e,this.dir=r.dir,this.date=r.date,this.comment=r.comment,this.unixPermissions=r.unixPermissions,this.dosPermissions=r.dosPermissions,this._data=t,this._dataBinary=r.binary,this.options={compression:r.compression,compressionOptions:r.compressionOptions}}var s=e("./stream/StreamHelper"),i=e("./stream/DataWorker"),a=e("./utf8"),o=e("./compressedObject"),h=e("./stream/GenericWorker");n.prototype={internalStream:function(e){var t=null,r="string";try{if(!e)throw new Error("No output type specified.");var n="string"===(r=e.toLowerCase())||"text"===r;"binarystring"!==r&&"text"!==r||(r="string"),t=this._decompressWorker();var i=!this._dataBinary;i&&!n&&(t=t.pipe(new a.Utf8EncodeWorker)),!i&&n&&(t=t.pipe(new a.Utf8DecodeWorker))}catch(e){(t=new h("error")).error(e)}return new s(t,r,"")},async:function(e,t){return this.internalStream(e).accumulate(t)},nodeStream:function(e,t){return this.internalStream(e||"nodebuffer").toNodejsStream(t)},_compressWorker:function(e,t){if(this._data instanceof o&&this._data.compression.magic===e.magic)return this._data.getCompressedWorker();var r=this._decompressWorker();return this._dataBinary||(r=r.pipe(new a.Utf8EncodeWorker)),o.createWorkerFrom(r,e,t)},_decompressWorker:function(){return this._data instanceof o?this._data.getContentWorker():this._data instanceof h?this._data:new i(this._data)}};for(var u=["asText","asBinary","asNodeBuffer","asUint8Array","asArrayBuffer"],l=function(){throw new Error("This method has been removed in JSZip 3.0, please check the upgrade guide.")},f=0;f<u.length;f++)n.prototype[u[f]]=l;t.exports=n},{"./compressedObject":2,"./stream/DataWorker":27,"./stream/GenericWorker":28,"./stream/StreamHelper":29,"./utf8":31}],36:[function(e,l,t){(function(t){"use strict";var r,n,e=t.MutationObserver||t.WebKitMutationObserver;if(e){var i=0,s=new e(u),a=t.document.createTextNode("");s.observe(a,{characterData:!0}),r=function(){a.data=i=++i%2}}else if(t.setImmediate||void 0===t.MessageChannel)r="document"in t&&"onreadystatechange"in t.document.createElement("script")?function(){var e=t.document.createElement("script");e.onreadystatechange=function(){u(),e.onreadystatechange=null,e.parentNode.removeChild(e),e=null},t.document.documentElement.appendChild(e)}:function(){setTimeout(u,0)};else{var o=new t.MessageChannel;o.port1.onmessage=u,r=function(){o.port2.postMessage(0)}}var h=[];function u(){var e,t;n=!0;for(var r=h.length;r;){for(t=h,h=[],e=-1;++e<r;)t[e]();r=h.length}n=!1}l.exports=function(e){1!==h.push(e)||n||r()}}).call(this,"undefined"!=typeof global?global:"undefined"!=typeof self?self:"undefined"!=typeof window?window:{})},{}],37:[function(e,t,r){"use strict";var i=e("immediate");function u(){}var l={},s=["REJECTED"],a=["FULFILLED"],n=["PENDING"];function o(e){if("function"!=typeof e)throw new TypeError("resolver must be a function");this.state=n,this.queue=[],this.outcome=void 0,e!==u&&d(this,e)}function h(e,t,r){this.promise=e,"function"==typeof t&&(this.onFulfilled=t,this.callFulfilled=this.otherCallFulfilled),"function"==typeof r&&(this.onRejected=r,this.callRejected=this.otherCallRejected)}function f(t,r,n){i(function(){var e;try{e=r(n)}catch(e){return l.reject(t,e)}e===t?l.reject(t,new TypeError("Cannot resolve promise with itself")):l.resolve(t,e)})}function c(e){var t=e&&e.then;if(e&&("object"==typeof e||"function"==typeof e)&&"function"==typeof t)return function(){t.apply(e,arguments)}}function d(t,e){var r=!1;function n(e){r||(r=!0,l.reject(t,e))}function i(e){r||(r=!0,l.resolve(t,e))}var s=p(function(){e(i,n)});"error"===s.status&&n(s.value)}function p(e,t){var r={};try{r.value=e(t),r.status="success"}catch(e){r.status="error",r.value=e}return r}(t.exports=o).prototype.finally=function(t){if("function"!=typeof t)return this;var r=this.constructor;return this.then(function(e){return r.resolve(t()).then(function(){return e})},function(e){return r.resolve(t()).then(function(){throw e})})},o.prototype.catch=function(e){return this.then(null,e)},o.prototype.then=function(e,t){if("function"!=typeof e&&this.state===a||"function"!=typeof t&&this.state===s)return this;var r=new this.constructor(u);this.state!==n?f(r,this.state===a?e:t,this.outcome):this.queue.push(new h(r,e,t));return r},h.prototype.callFulfilled=function(e){l.resolve(this.promise,e)},h.prototype.otherCallFulfilled=function(e){f(this.promise,this.onFulfilled,e)},h.prototype.callRejected=function(e){l.reject(this.promise,e)},h.prototype.otherCallRejected=function(e){f(this.promise,this.onRejected,e)},l.resolve=function(e,t){var r=p(c,t);if("error"===r.status)return l.reject(e,r.value);var n=r.value;if(n)d(e,n);else{e.state=a,e.outcome=t;for(var i=-1,s=e.queue.length;++i<s;)e.queue[i].callFulfilled(t)}return e},l.reject=function(e,t){e.state=s,e.outcome=t;for(var r=-1,n=e.queue.length;++r<n;)e.queue[r].callRejected(t);return e},o.resolve=function(e){if(e instanceof this)return e;return l.resolve(new this(u),e)},o.reject=function(e){var t=new this(u);return l.reject(t,e)},o.all=function(e){var r=this;if("[object Array]"!==Object.prototype.toString.call(e))return this.reject(new TypeError("must be an array"));var n=e.length,i=!1;if(!n)return this.resolve([]);var s=new Array(n),a=0,t=-1,o=new this(u);for(;++t<n;)h(e[t],t);return o;function h(e,t){r.resolve(e).then(function(e){s[t]=e,++a!==n||i||(i=!0,l.resolve(o,s))},function(e){i||(i=!0,l.reject(o,e))})}},o.race=function(e){var t=this;if("[object Array]"!==Object.prototype.toString.call(e))return this.reject(new TypeError("must be an array"));var r=e.length,n=!1;if(!r)return this.resolve([]);var i=-1,s=new this(u);for(;++i<r;)a=e[i],t.resolve(a).then(function(e){n||(n=!0,l.resolve(s,e))},function(e){n||(n=!0,l.reject(s,e))});var a;return s}},{immediate:36}],38:[function(e,t,r){"use strict";var n={};(0,e("./lib/utils/common").assign)(n,e("./lib/deflate"),e("./lib/inflate"),e("./lib/zlib/constants")),t.exports=n},{"./lib/deflate":39,"./lib/inflate":40,"./lib/utils/common":41,"./lib/zlib/constants":44}],39:[function(e,t,r){"use strict";var a=e("./zlib/deflate"),o=e("./utils/common"),h=e("./utils/strings"),i=e("./zlib/messages"),s=e("./zlib/zstream"),u=Object.prototype.toString,l=0,f=-1,c=0,d=8;function p(e){if(!(this instanceof p))return new p(e);this.options=o.assign({level:f,method:d,chunkSize:16384,windowBits:15,memLevel:8,strategy:c,to:""},e||{});var t=this.options;t.raw&&0<t.windowBits?t.windowBits=-t.windowBits:t.gzip&&0<t.windowBits&&t.windowBits<16&&(t.windowBits+=16),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new s,this.strm.avail_out=0;var r=a.deflateInit2(this.strm,t.level,t.method,t.windowBits,t.memLevel,t.strategy);if(r!==l)throw new Error(i[r]);if(t.header&&a.deflateSetHeader(this.strm,t.header),t.dictionary){var n;if(n="string"==typeof t.dictionary?h.string2buf(t.dictionary):"[object ArrayBuffer]"===u.call(t.dictionary)?new Uint8Array(t.dictionary):t.dictionary,(r=a.deflateSetDictionary(this.strm,n))!==l)throw new Error(i[r]);this._dict_set=!0}}function n(e,t){var r=new p(t);if(r.push(e,!0),r.err)throw r.msg||i[r.err];return r.result}p.prototype.push=function(e,t){var r,n,i=this.strm,s=this.options.chunkSize;if(this.ended)return!1;n=t===~~t?t:!0===t?4:0,"string"==typeof e?i.input=h.string2buf(e):"[object ArrayBuffer]"===u.call(e)?i.input=new Uint8Array(e):i.input=e,i.next_in=0,i.avail_in=i.input.length;do{if(0===i.avail_out&&(i.output=new o.Buf8(s),i.next_out=0,i.avail_out=s),1!==(r=a.deflate(i,n))&&r!==l)return this.onEnd(r),!(this.ended=!0);0!==i.avail_out&&(0!==i.avail_in||4!==n&&2!==n)||("string"===this.options.to?this.onData(h.buf2binstring(o.shrinkBuf(i.output,i.next_out))):this.onData(o.shrinkBuf(i.output,i.next_out)))}while((0<i.avail_in||0===i.avail_out)&&1!==r);return 4===n?(r=a.deflateEnd(this.strm),this.onEnd(r),this.ended=!0,r===l):2!==n||(this.onEnd(l),!(i.avail_out=0))},p.prototype.onData=function(e){this.chunks.push(e)},p.prototype.onEnd=function(e){e===l&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=o.flattenChunks(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg},r.Deflate=p,r.deflate=n,r.deflateRaw=function(e,t){return(t=t||{}).raw=!0,n(e,t)},r.gzip=function(e,t){return(t=t||{}).gzip=!0,n(e,t)}},{"./utils/common":41,"./utils/strings":42,"./zlib/deflate":46,"./zlib/messages":51,"./zlib/zstream":53}],40:[function(e,t,r){"use strict";var c=e("./zlib/inflate"),d=e("./utils/common"),p=e("./utils/strings"),m=e("./zlib/constants"),n=e("./zlib/messages"),i=e("./zlib/zstream"),s=e("./zlib/gzheader"),_=Object.prototype.toString;function a(e){if(!(this instanceof a))return new a(e);this.options=d.assign({chunkSize:16384,windowBits:0,to:""},e||{});var t=this.options;t.raw&&0<=t.windowBits&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(0<=t.windowBits&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),15<t.windowBits&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new i,this.strm.avail_out=0;var r=c.inflateInit2(this.strm,t.windowBits);if(r!==m.Z_OK)throw new Error(n[r]);this.header=new s,c.inflateGetHeader(this.strm,this.header)}function o(e,t){var r=new a(t);if(r.push(e,!0),r.err)throw r.msg||n[r.err];return r.result}a.prototype.push=function(e,t){var r,n,i,s,a,o,h=this.strm,u=this.options.chunkSize,l=this.options.dictionary,f=!1;if(this.ended)return!1;n=t===~~t?t:!0===t?m.Z_FINISH:m.Z_NO_FLUSH,"string"==typeof e?h.input=p.binstring2buf(e):"[object ArrayBuffer]"===_.call(e)?h.input=new Uint8Array(e):h.input=e,h.next_in=0,h.avail_in=h.input.length;do{if(0===h.avail_out&&(h.output=new d.Buf8(u),h.next_out=0,h.avail_out=u),(r=c.inflate(h,m.Z_NO_FLUSH))===m.Z_NEED_DICT&&l&&(o="string"==typeof l?p.string2buf(l):"[object ArrayBuffer]"===_.call(l)?new Uint8Array(l):l,r=c.inflateSetDictionary(this.strm,o)),r===m.Z_BUF_ERROR&&!0===f&&(r=m.Z_OK,f=!1),r!==m.Z_STREAM_END&&r!==m.Z_OK)return this.onEnd(r),!(this.ended=!0);h.next_out&&(0!==h.avail_out&&r!==m.Z_STREAM_END&&(0!==h.avail_in||n!==m.Z_FINISH&&n!==m.Z_SYNC_FLUSH)||("string"===this.options.to?(i=p.utf8border(h.output,h.next_out),s=h.next_out-i,a=p.buf2string(h.output,i),h.next_out=s,h.avail_out=u-s,s&&d.arraySet(h.output,h.output,i,s,0),this.onData(a)):this.onData(d.shrinkBuf(h.output,h.next_out)))),0===h.avail_in&&0===h.avail_out&&(f=!0)}while((0<h.avail_in||0===h.avail_out)&&r!==m.Z_STREAM_END);return r===m.Z_STREAM_END&&(n=m.Z_FINISH),n===m.Z_FINISH?(r=c.inflateEnd(this.strm),this.onEnd(r),this.ended=!0,r===m.Z_OK):n!==m.Z_SYNC_FLUSH||(this.onEnd(m.Z_OK),!(h.avail_out=0))},a.prototype.onData=function(e){this.chunks.push(e)},a.prototype.onEnd=function(e){e===m.Z_OK&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=d.flattenChunks(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg},r.Inflate=a,r.inflate=o,r.inflateRaw=function(e,t){return(t=t||{}).raw=!0,o(e,t)},r.ungzip=o},{"./utils/common":41,"./utils/strings":42,"./zlib/constants":44,"./zlib/gzheader":47,"./zlib/inflate":49,"./zlib/messages":51,"./zlib/zstream":53}],41:[function(e,t,r){"use strict";var n="undefined"!=typeof Uint8Array&&"undefined"!=typeof Uint16Array&&"undefined"!=typeof Int32Array;r.assign=function(e){for(var t=Array.prototype.slice.call(arguments,1);t.length;){var r=t.shift();if(r){if("object"!=typeof r)throw new TypeError(r+"must be non-object");for(var n in r)r.hasOwnProperty(n)&&(e[n]=r[n])}}return e},r.shrinkBuf=function(e,t){return e.length===t?e:e.subarray?e.subarray(0,t):(e.length=t,e)};var i={arraySet:function(e,t,r,n,i){if(t.subarray&&e.subarray)e.set(t.subarray(r,r+n),i);else for(var s=0;s<n;s++)e[i+s]=t[r+s]},flattenChunks:function(e){var t,r,n,i,s,a;for(t=n=0,r=e.length;t<r;t++)n+=e[t].length;for(a=new Uint8Array(n),t=i=0,r=e.length;t<r;t++)s=e[t],a.set(s,i),i+=s.length;return a}},s={arraySet:function(e,t,r,n,i){for(var s=0;s<n;s++)e[i+s]=t[r+s]},flattenChunks:function(e){return[].concat.apply([],e)}};r.setTyped=function(e){e?(r.Buf8=Uint8Array,r.Buf16=Uint16Array,r.Buf32=Int32Array,r.assign(r,i)):(r.Buf8=Array,r.Buf16=Array,r.Buf32=Array,r.assign(r,s))},r.setTyped(n)},{}],42:[function(e,t,r){"use strict";var h=e("./common"),i=!0,s=!0;try{String.fromCharCode.apply(null,[0])}catch(e){i=!1}try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){s=!1}for(var u=new h.Buf8(256),n=0;n<256;n++)u[n]=252<=n?6:248<=n?5:240<=n?4:224<=n?3:192<=n?2:1;function l(e,t){if(t<65537&&(e.subarray&&s||!e.subarray&&i))return String.fromCharCode.apply(null,h.shrinkBuf(e,t));for(var r="",n=0;n<t;n++)r+=String.fromCharCode(e[n]);return r}u[254]=u[254]=1,r.string2buf=function(e){var t,r,n,i,s,a=e.length,o=0;for(i=0;i<a;i++)55296==(64512&(r=e.charCodeAt(i)))&&i+1<a&&56320==(64512&(n=e.charCodeAt(i+1)))&&(r=65536+(r-55296<<10)+(n-56320),i++),o+=r<128?1:r<2048?2:r<65536?3:4;for(t=new h.Buf8(o),i=s=0;s<o;i++)55296==(64512&(r=e.charCodeAt(i)))&&i+1<a&&56320==(64512&(n=e.charCodeAt(i+1)))&&(r=65536+(r-55296<<10)+(n-56320),i++),r<128?t[s++]=r:(r<2048?t[s++]=192|r>>>6:(r<65536?t[s++]=224|r>>>12:(t[s++]=240|r>>>18,t[s++]=128|r>>>12&63),t[s++]=128|r>>>6&63),t[s++]=128|63&r);return t},r.buf2binstring=function(e){return l(e,e.length)},r.binstring2buf=function(e){for(var t=new h.Buf8(e.length),r=0,n=t.length;r<n;r++)t[r]=e.charCodeAt(r);return t},r.buf2string=function(e,t){var r,n,i,s,a=t||e.length,o=new Array(2*a);for(r=n=0;r<a;)if((i=e[r++])<128)o[n++]=i;else if(4<(s=u[i]))o[n++]=65533,r+=s-1;else{for(i&=2===s?31:3===s?15:7;1<s&&r<a;)i=i<<6|63&e[r++],s--;1<s?o[n++]=65533:i<65536?o[n++]=i:(i-=65536,o[n++]=55296|i>>10&1023,o[n++]=56320|1023&i)}return l(o,n)},r.utf8border=function(e,t){var r;for((t=t||e.length)>e.length&&(t=e.length),r=t-1;0<=r&&128==(192&e[r]);)r--;return r<0?t:0===r?t:r+u[e[r]]>t?r:t}},{"./common":41}],43:[function(e,t,r){"use strict";t.exports=function(e,t,r,n){for(var i=65535&e|0,s=e>>>16&65535|0,a=0;0!==r;){for(r-=a=2e3<r?2e3:r;s=s+(i=i+t[n++]|0)|0,--a;);i%=65521,s%=65521}return i|s<<16|0}},{}],44:[function(e,t,r){"use strict";t.exports={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8}},{}],45:[function(e,t,r){"use strict";var o=function(){for(var e,t=[],r=0;r<256;r++){e=r;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[r]=e}return t}();t.exports=function(e,t,r,n){var i=o,s=n+r;e^=-1;for(var a=n;a<s;a++)e=e>>>8^i[255&(e^t[a])];return-1^e}},{}],46:[function(e,t,r){"use strict";var h,c=e("../utils/common"),u=e("./trees"),d=e("./adler32"),p=e("./crc32"),n=e("./messages"),l=0,f=4,m=0,_=-2,g=-1,b=4,i=2,v=8,y=9,s=286,a=30,o=19,w=2*s+1,k=15,x=3,S=258,z=S+x+1,C=42,E=113,A=1,I=2,O=3,B=4;function R(e,t){return e.msg=n[t],t}function T(e){return(e<<1)-(4<e?9:0)}function D(e){for(var t=e.length;0<=--t;)e[t]=0}function F(e){var t=e.state,r=t.pending;r>e.avail_out&&(r=e.avail_out),0!==r&&(c.arraySet(e.output,t.pending_buf,t.pending_out,r,e.next_out),e.next_out+=r,t.pending_out+=r,e.total_out+=r,e.avail_out-=r,t.pending-=r,0===t.pending&&(t.pending_out=0))}function N(e,t){u._tr_flush_block(e,0<=e.block_start?e.block_start:-1,e.strstart-e.block_start,t),e.block_start=e.strstart,F(e.strm)}function U(e,t){e.pending_buf[e.pending++]=t}function P(e,t){e.pending_buf[e.pending++]=t>>>8&255,e.pending_buf[e.pending++]=255&t}function L(e,t){var r,n,i=e.max_chain_length,s=e.strstart,a=e.prev_length,o=e.nice_match,h=e.strstart>e.w_size-z?e.strstart-(e.w_size-z):0,u=e.window,l=e.w_mask,f=e.prev,c=e.strstart+S,d=u[s+a-1],p=u[s+a];e.prev_length>=e.good_match&&(i>>=2),o>e.lookahead&&(o=e.lookahead);do{if(u[(r=t)+a]===p&&u[r+a-1]===d&&u[r]===u[s]&&u[++r]===u[s+1]){s+=2,r++;do{}while(u[++s]===u[++r]&&u[++s]===u[++r]&&u[++s]===u[++r]&&u[++s]===u[++r]&&u[++s]===u[++r]&&u[++s]===u[++r]&&u[++s]===u[++r]&&u[++s]===u[++r]&&s<c);if(n=S-(c-s),s=c-S,a<n){if(e.match_start=t,o<=(a=n))break;d=u[s+a-1],p=u[s+a]}}}while((t=f[t&l])>h&&0!=--i);return a<=e.lookahead?a:e.lookahead}function j(e){var t,r,n,i,s,a,o,h,u,l,f=e.w_size;do{if(i=e.window_size-e.lookahead-e.strstart,e.strstart>=f+(f-z)){for(c.arraySet(e.window,e.window,f,f,0),e.match_start-=f,e.strstart-=f,e.block_start-=f,t=r=e.hash_size;n=e.head[--t],e.head[t]=f<=n?n-f:0,--r;);for(t=r=f;n=e.prev[--t],e.prev[t]=f<=n?n-f:0,--r;);i+=f}if(0===e.strm.avail_in)break;if(a=e.strm,o=e.window,h=e.strstart+e.lookahead,u=i,l=void 0,l=a.avail_in,u<l&&(l=u),r=0===l?0:(a.avail_in-=l,c.arraySet(o,a.input,a.next_in,l,h),1===a.state.wrap?a.adler=d(a.adler,o,l,h):2===a.state.wrap&&(a.adler=p(a.adler,o,l,h)),a.next_in+=l,a.total_in+=l,l),e.lookahead+=r,e.lookahead+e.insert>=x)for(s=e.strstart-e.insert,e.ins_h=e.window[s],e.ins_h=(e.ins_h<<e.hash_shift^e.window[s+1])&e.hash_mask;e.insert&&(e.ins_h=(e.ins_h<<e.hash_shift^e.window[s+x-1])&e.hash_mask,e.prev[s&e.w_mask]=e.head[e.ins_h],e.head[e.ins_h]=s,s++,e.insert--,!(e.lookahead+e.insert<x)););}while(e.lookahead<z&&0!==e.strm.avail_in)}function Z(e,t){for(var r,n;;){if(e.lookahead<z){if(j(e),e.lookahead<z&&t===l)return A;if(0===e.lookahead)break}if(r=0,e.lookahead>=x&&(e.ins_h=(e.ins_h<<e.hash_shift^e.window[e.strstart+x-1])&e.hash_mask,r=e.prev[e.strstart&e.w_mask]=e.head[e.ins_h],e.head[e.ins_h]=e.strstart),0!==r&&e.strstart-r<=e.w_size-z&&(e.match_length=L(e,r)),e.match_length>=x)if(n=u._tr_tally(e,e.strstart-e.match_start,e.match_length-x),e.lookahead-=e.match_length,e.match_length<=e.max_lazy_match&&e.lookahead>=x){for(e.match_length--;e.strstart++,e.ins_h=(e.ins_h<<e.hash_shift^e.window[e.strstart+x-1])&e.hash_mask,r=e.prev[e.strstart&e.w_mask]=e.head[e.ins_h],e.head[e.ins_h]=e.strstart,0!=--e.match_length;);e.strstart++}else e.strstart+=e.match_length,e.match_length=0,e.ins_h=e.window[e.strstart],e.ins_h=(e.ins_h<<e.hash_shift^e.window[e.strstart+1])&e.hash_mask;else n=u._tr_tally(e,0,e.window[e.strstart]),e.lookahead--,e.strstart++;if(n&&(N(e,!1),0===e.strm.avail_out))return A}return e.insert=e.strstart<x-1?e.strstart:x-1,t===f?(N(e,!0),0===e.strm.avail_out?O:B):e.last_lit&&(N(e,!1),0===e.strm.avail_out)?A:I}function W(e,t){for(var r,n,i;;){if(e.lookahead<z){if(j(e),e.lookahead<z&&t===l)return A;if(0===e.lookahead)break}if(r=0,e.lookahead>=x&&(e.ins_h=(e.ins_h<<e.hash_shift^e.window[e.strstart+x-1])&e.hash_mask,r=e.prev[e.strstart&e.w_mask]=e.head[e.ins_h],e.head[e.ins_h]=e.strstart),e.prev_length=e.match_length,e.prev_match=e.match_start,e.match_length=x-1,0!==r&&e.prev_length<e.max_lazy_match&&e.strstart-r<=e.w_size-z&&(e.match_length=L(e,r),e.match_length<=5&&(1===e.strategy||e.match_length===x&&4096<e.strstart-e.match_start)&&(e.match_length=x-1)),e.prev_length>=x&&e.match_length<=e.prev_length){for(i=e.strstart+e.lookahead-x,n=u._tr_tally(e,e.strstart-1-e.prev_match,e.prev_length-x),e.lookahead-=e.prev_length-1,e.prev_length-=2;++e.strstart<=i&&(e.ins_h=(e.ins_h<<e.hash_shift^e.window[e.strstart+x-1])&e.hash_mask,r=e.prev[e.strstart&e.w_mask]=e.head[e.ins_h],e.head[e.ins_h]=e.strstart),0!=--e.prev_length;);if(e.match_available=0,e.match_length=x-1,e.strstart++,n&&(N(e,!1),0===e.strm.avail_out))return A}else if(e.match_available){if((n=u._tr_tally(e,0,e.window[e.strstart-1]))&&N(e,!1),e.strstart++,e.lookahead--,0===e.strm.avail_out)return A}else e.match_available=1,e.strstart++,e.lookahead--}return e.match_available&&(n=u._tr_tally(e,0,e.window[e.strstart-1]),e.match_available=0),e.insert=e.strstart<x-1?e.strstart:x-1,t===f?(N(e,!0),0===e.strm.avail_out?O:B):e.last_lit&&(N(e,!1),0===e.strm.avail_out)?A:I}function M(e,t,r,n,i){this.good_length=e,this.max_lazy=t,this.nice_length=r,this.max_chain=n,this.func=i}function H(){this.strm=null,this.status=0,this.pending_buf=null,this.pending_buf_size=0,this.pending_out=0,this.pending=0,this.wrap=0,this.gzhead=null,this.gzindex=0,this.method=v,this.last_flush=-1,this.w_size=0,this.w_bits=0,this.w_mask=0,this.window=null,this.window_size=0,this.prev=null,this.head=null,this.ins_h=0,this.hash_size=0,this.hash_bits=0,this.hash_mask=0,this.hash_shift=0,this.block_start=0,this.match_length=0,this.prev_match=0,this.match_available=0,this.strstart=0,this.match_start=0,this.lookahead=0,this.prev_length=0,this.max_chain_length=0,this.max_lazy_match=0,this.level=0,this.strategy=0,this.good_match=0,this.nice_match=0,this.dyn_ltree=new c.Buf16(2*w),this.dyn_dtree=new c.Buf16(2*(2*a+1)),this.bl_tree=new c.Buf16(2*(2*o+1)),D(this.dyn_ltree),D(this.dyn_dtree),D(this.bl_tree),this.l_desc=null,this.d_desc=null,this.bl_desc=null,this.bl_count=new c.Buf16(k+1),this.heap=new c.Buf16(2*s+1),D(this.heap),this.heap_len=0,this.heap_max=0,this.depth=new c.Buf16(2*s+1),D(this.depth),this.l_buf=0,this.lit_bufsize=0,this.last_lit=0,this.d_buf=0,this.opt_len=0,this.static_len=0,this.matches=0,this.insert=0,this.bi_buf=0,this.bi_valid=0}function G(e){var t;return e&&e.state?(e.total_in=e.total_out=0,e.data_type=i,(t=e.state).pending=0,t.pending_out=0,t.wrap<0&&(t.wrap=-t.wrap),t.status=t.wrap?C:E,e.adler=2===t.wrap?0:1,t.last_flush=l,u._tr_init(t),m):R(e,_)}function K(e){var t=G(e);return t===m&&function(e){e.window_size=2*e.w_size,D(e.head),e.max_lazy_match=h[e.level].max_lazy,e.good_match=h[e.level].good_length,e.nice_match=h[e.level].nice_length,e.max_chain_length=h[e.level].max_chain,e.strstart=0,e.block_start=0,e.lookahead=0,e.insert=0,e.match_length=e.prev_length=x-1,e.match_available=0,e.ins_h=0}(e.state),t}function Y(e,t,r,n,i,s){if(!e)return _;var a=1;if(t===g&&(t=6),n<0?(a=0,n=-n):15<n&&(a=2,n-=16),i<1||y<i||r!==v||n<8||15<n||t<0||9<t||s<0||b<s)return R(e,_);8===n&&(n=9);var o=new H;return(e.state=o).strm=e,o.wrap=a,o.gzhead=null,o.w_bits=n,o.w_size=1<<o.w_bits,o.w_mask=o.w_size-1,o.hash_bits=i+7,o.hash_size=1<<o.hash_bits,o.hash_mask=o.hash_size-1,o.hash_shift=~~((o.hash_bits+x-1)/x),o.window=new c.Buf8(2*o.w_size),o.head=new c.Buf16(o.hash_size),o.prev=new c.Buf16(o.w_size),o.lit_bufsize=1<<i+6,o.pending_buf_size=4*o.lit_bufsize,o.pending_buf=new c.Buf8(o.pending_buf_size),o.d_buf=1*o.lit_bufsize,o.l_buf=3*o.lit_bufsize,o.level=t,o.strategy=s,o.method=r,K(e)}h=[new M(0,0,0,0,function(e,t){var r=65535;for(r>e.pending_buf_size-5&&(r=e.pending_buf_size-5);;){if(e.lookahead<=1){if(j(e),0===e.lookahead&&t===l)return A;if(0===e.lookahead)break}e.strstart+=e.lookahead,e.lookahead=0;var n=e.block_start+r;if((0===e.strstart||e.strstart>=n)&&(e.lookahead=e.strstart-n,e.strstart=n,N(e,!1),0===e.strm.avail_out))return A;if(e.strstart-e.block_start>=e.w_size-z&&(N(e,!1),0===e.strm.avail_out))return A}return e.insert=0,t===f?(N(e,!0),0===e.strm.avail_out?O:B):(e.strstart>e.block_start&&(N(e,!1),e.strm.avail_out),A)}),new M(4,4,8,4,Z),new M(4,5,16,8,Z),new M(4,6,32,32,Z),new M(4,4,16,16,W),new M(8,16,32,32,W),new M(8,16,128,128,W),new M(8,32,128,256,W),new M(32,128,258,1024,W),new M(32,258,258,4096,W)],r.deflateInit=function(e,t){return Y(e,t,v,15,8,0)},r.deflateInit2=Y,r.deflateReset=K,r.deflateResetKeep=G,r.deflateSetHeader=function(e,t){return e&&e.state?2!==e.state.wrap?_:(e.state.gzhead=t,m):_},r.deflate=function(e,t){var r,n,i,s;if(!e||!e.state||5<t||t<0)return e?R(e,_):_;if(n=e.state,!e.output||!e.input&&0!==e.avail_in||666===n.status&&t!==f)return R(e,0===e.avail_out?-5:_);if(n.strm=e,r=n.last_flush,n.last_flush=t,n.status===C)if(2===n.wrap)e.adler=0,U(n,31),U(n,139),U(n,8),n.gzhead?(U(n,(n.gzhead.text?1:0)+(n.gzhead.hcrc?2:0)+(n.gzhead.extra?4:0)+(n.gzhead.name?8:0)+(n.gzhead.comment?16:0)),U(n,255&n.gzhead.time),U(n,n.gzhead.time>>8&255),U(n,n.gzhead.time>>16&255),U(n,n.gzhead.time>>24&255),U(n,9===n.level?2:2<=n.strategy||n.level<2?4:0),U(n,255&n.gzhead.os),n.gzhead.extra&&n.gzhead.extra.length&&(U(n,255&n.gzhead.extra.length),U(n,n.gzhead.extra.length>>8&255)),n.gzhead.hcrc&&(e.adler=p(e.adler,n.pending_buf,n.pending,0)),n.gzindex=0,n.status=69):(U(n,0),U(n,0),U(n,0),U(n,0),U(n,0),U(n,9===n.level?2:2<=n.strategy||n.level<2?4:0),U(n,3),n.status=E);else{var a=v+(n.w_bits-8<<4)<<8;a|=(2<=n.strategy||n.level<2?0:n.level<6?1:6===n.level?2:3)<<6,0!==n.strstart&&(a|=32),a+=31-a%31,n.status=E,P(n,a),0!==n.strstart&&(P(n,e.adler>>>16),P(n,65535&e.adler)),e.adler=1}if(69===n.status)if(n.gzhead.extra){for(i=n.pending;n.gzindex<(65535&n.gzhead.extra.length)&&(n.pending!==n.pending_buf_size||(n.gzhead.hcrc&&n.pending>i&&(e.adler=p(e.adler,n.pending_buf,n.pending-i,i)),F(e),i=n.pending,n.pending!==n.pending_buf_size));)U(n,255&n.gzhead.extra[n.gzindex]),n.gzindex++;n.gzhead.hcrc&&n.pending>i&&(e.adler=p(e.adler,n.pending_buf,n.pending-i,i)),n.gzindex===n.gzhead.extra.length&&(n.gzindex=0,n.status=73)}else n.status=73;if(73===n.status)if(n.gzhead.name){i=n.pending;do{if(n.pending===n.pending_buf_size&&(n.gzhead.hcrc&&n.pending>i&&(e.adler=p(e.adler,n.pending_buf,n.pending-i,i)),F(e),i=n.pending,n.pending===n.pending_buf_size)){s=1;break}s=n.gzindex<n.gzhead.name.length?255&n.gzhead.name.charCodeAt(n.gzindex++):0,U(n,s)}while(0!==s);n.gzhead.hcrc&&n.pending>i&&(e.adler=p(e.adler,n.pending_buf,n.pending-i,i)),0===s&&(n.gzindex=0,n.status=91)}else n.status=91;if(91===n.status)if(n.gzhead.comment){i=n.pending;do{if(n.pending===n.pending_buf_size&&(n.gzhead.hcrc&&n.pending>i&&(e.adler=p(e.adler,n.pending_buf,n.pending-i,i)),F(e),i=n.pending,n.pending===n.pending_buf_size)){s=1;break}s=n.gzindex<n.gzhead.comment.length?255&n.gzhead.comment.charCodeAt(n.gzindex++):0,U(n,s)}while(0!==s);n.gzhead.hcrc&&n.pending>i&&(e.adler=p(e.adler,n.pending_buf,n.pending-i,i)),0===s&&(n.status=103)}else n.status=103;if(103===n.status&&(n.gzhead.hcrc?(n.pending+2>n.pending_buf_size&&F(e),n.pending+2<=n.pending_buf_size&&(U(n,255&e.adler),U(n,e.adler>>8&255),e.adler=0,n.status=E)):n.status=E),0!==n.pending){if(F(e),0===e.avail_out)return n.last_flush=-1,m}else if(0===e.avail_in&&T(t)<=T(r)&&t!==f)return R(e,-5);if(666===n.status&&0!==e.avail_in)return R(e,-5);if(0!==e.avail_in||0!==n.lookahead||t!==l&&666!==n.status){var o=2===n.strategy?function(e,t){for(var r;;){if(0===e.lookahead&&(j(e),0===e.lookahead)){if(t===l)return A;break}if(e.match_length=0,r=u._tr_tally(e,0,e.window[e.strstart]),e.lookahead--,e.strstart++,r&&(N(e,!1),0===e.strm.avail_out))return A}return e.insert=0,t===f?(N(e,!0),0===e.strm.avail_out?O:B):e.last_lit&&(N(e,!1),0===e.strm.avail_out)?A:I}(n,t):3===n.strategy?function(e,t){for(var r,n,i,s,a=e.window;;){if(e.lookahead<=S){if(j(e),e.lookahead<=S&&t===l)return A;if(0===e.lookahead)break}if(e.match_length=0,e.lookahead>=x&&0<e.strstart&&(n=a[i=e.strstart-1])===a[++i]&&n===a[++i]&&n===a[++i]){s=e.strstart+S;do{}while(n===a[++i]&&n===a[++i]&&n===a[++i]&&n===a[++i]&&n===a[++i]&&n===a[++i]&&n===a[++i]&&n===a[++i]&&i<s);e.match_length=S-(s-i),e.match_length>e.lookahead&&(e.match_length=e.lookahead)}if(e.match_length>=x?(r=u._tr_tally(e,1,e.match_length-x),e.lookahead-=e.match_length,e.strstart+=e.match_length,e.match_length=0):(r=u._tr_tally(e,0,e.window[e.strstart]),e.lookahead--,e.strstart++),r&&(N(e,!1),0===e.strm.avail_out))return A}return e.insert=0,t===f?(N(e,!0),0===e.strm.avail_out?O:B):e.last_lit&&(N(e,!1),0===e.strm.avail_out)?A:I}(n,t):h[n.level].func(n,t);if(o!==O&&o!==B||(n.status=666),o===A||o===O)return 0===e.avail_out&&(n.last_flush=-1),m;if(o===I&&(1===t?u._tr_align(n):5!==t&&(u._tr_stored_block(n,0,0,!1),3===t&&(D(n.head),0===n.lookahead&&(n.strstart=0,n.block_start=0,n.insert=0))),F(e),0===e.avail_out))return n.last_flush=-1,m}return t!==f?m:n.wrap<=0?1:(2===n.wrap?(U(n,255&e.adler),U(n,e.adler>>8&255),U(n,e.adler>>16&255),U(n,e.adler>>24&255),U(n,255&e.total_in),U(n,e.total_in>>8&255),U(n,e.total_in>>16&255),U(n,e.total_in>>24&255)):(P(n,e.adler>>>16),P(n,65535&e.adler)),F(e),0<n.wrap&&(n.wrap=-n.wrap),0!==n.pending?m:1)},r.deflateEnd=function(e){var t;return e&&e.state?(t=e.state.status)!==C&&69!==t&&73!==t&&91!==t&&103!==t&&t!==E&&666!==t?R(e,_):(e.state=null,t===E?R(e,-3):m):_},r.deflateSetDictionary=function(e,t){var r,n,i,s,a,o,h,u,l=t.length;if(!e||!e.state)return _;if(2===(s=(r=e.state).wrap)||1===s&&r.status!==C||r.lookahead)return _;for(1===s&&(e.adler=d(e.adler,t,l,0)),r.wrap=0,l>=r.w_size&&(0===s&&(D(r.head),r.strstart=0,r.block_start=0,r.insert=0),u=new c.Buf8(r.w_size),c.arraySet(u,t,l-r.w_size,r.w_size,0),t=u,l=r.w_size),a=e.avail_in,o=e.next_in,h=e.input,e.avail_in=l,e.next_in=0,e.input=t,j(r);r.lookahead>=x;){for(n=r.strstart,i=r.lookahead-(x-1);r.ins_h=(r.ins_h<<r.hash_shift^r.window[n+x-1])&r.hash_mask,r.prev[n&r.w_mask]=r.head[r.ins_h],r.head[r.ins_h]=n,n++,--i;);r.strstart=n,r.lookahead=x-1,j(r)}return r.strstart+=r.lookahead,r.block_start=r.strstart,r.insert=r.lookahead,r.lookahead=0,r.match_length=r.prev_length=x-1,r.match_available=0,e.next_in=o,e.input=h,e.avail_in=a,r.wrap=s,m},r.deflateInfo="pako deflate (from Nodeca project)"},{"../utils/common":41,"./adler32":43,"./crc32":45,"./messages":51,"./trees":52}],47:[function(e,t,r){"use strict";t.exports=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1}},{}],48:[function(e,t,r){"use strict";t.exports=function(e,t){var r,n,i,s,a,o,h,u,l,f,c,d,p,m,_,g,b,v,y,w,k,x,S,z,C;r=e.state,n=e.next_in,z=e.input,i=n+(e.avail_in-5),s=e.next_out,C=e.output,a=s-(t-e.avail_out),o=s+(e.avail_out-257),h=r.dmax,u=r.wsize,l=r.whave,f=r.wnext,c=r.window,d=r.hold,p=r.bits,m=r.lencode,_=r.distcode,g=(1<<r.lenbits)-1,b=(1<<r.distbits)-1;e:do{p<15&&(d+=z[n++]<<p,p+=8,d+=z[n++]<<p,p+=8),v=m[d&g];t:for(;;){if(d>>>=y=v>>>24,p-=y,0===(y=v>>>16&255))C[s++]=65535&v;else{if(!(16&y)){if(0==(64&y)){v=m[(65535&v)+(d&(1<<y)-1)];continue t}if(32&y){r.mode=12;break e}e.msg="invalid literal/length code",r.mode=30;break e}w=65535&v,(y&=15)&&(p<y&&(d+=z[n++]<<p,p+=8),w+=d&(1<<y)-1,d>>>=y,p-=y),p<15&&(d+=z[n++]<<p,p+=8,d+=z[n++]<<p,p+=8),v=_[d&b];r:for(;;){if(d>>>=y=v>>>24,p-=y,!(16&(y=v>>>16&255))){if(0==(64&y)){v=_[(65535&v)+(d&(1<<y)-1)];continue r}e.msg="invalid distance code",r.mode=30;break e}if(k=65535&v,p<(y&=15)&&(d+=z[n++]<<p,(p+=8)<y&&(d+=z[n++]<<p,p+=8)),h<(k+=d&(1<<y)-1)){e.msg="invalid distance too far back",r.mode=30;break e}if(d>>>=y,p-=y,(y=s-a)<k){if(l<(y=k-y)&&r.sane){e.msg="invalid distance too far back",r.mode=30;break e}if(S=c,(x=0)===f){if(x+=u-y,y<w){for(w-=y;C[s++]=c[x++],--y;);x=s-k,S=C}}else if(f<y){if(x+=u+f-y,(y-=f)<w){for(w-=y;C[s++]=c[x++],--y;);if(x=0,f<w){for(w-=y=f;C[s++]=c[x++],--y;);x=s-k,S=C}}}else if(x+=f-y,y<w){for(w-=y;C[s++]=c[x++],--y;);x=s-k,S=C}for(;2<w;)C[s++]=S[x++],C[s++]=S[x++],C[s++]=S[x++],w-=3;w&&(C[s++]=S[x++],1<w&&(C[s++]=S[x++]))}else{for(x=s-k;C[s++]=C[x++],C[s++]=C[x++],C[s++]=C[x++],2<(w-=3););w&&(C[s++]=C[x++],1<w&&(C[s++]=C[x++]))}break}}break}}while(n<i&&s<o);n-=w=p>>3,d&=(1<<(p-=w<<3))-1,e.next_in=n,e.next_out=s,e.avail_in=n<i?i-n+5:5-(n-i),e.avail_out=s<o?o-s+257:257-(s-o),r.hold=d,r.bits=p}},{}],49:[function(e,t,r){"use strict";var I=e("../utils/common"),O=e("./adler32"),B=e("./crc32"),R=e("./inffast"),T=e("./inftrees"),D=1,F=2,N=0,U=-2,P=1,n=852,i=592;function L(e){return(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24)}function s(){this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new I.Buf16(320),this.work=new I.Buf16(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}function a(e){var t;return e&&e.state?(t=e.state,e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=P,t.last=0,t.havedict=0,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new I.Buf32(n),t.distcode=t.distdyn=new I.Buf32(i),t.sane=1,t.back=-1,N):U}function o(e){var t;return e&&e.state?((t=e.state).wsize=0,t.whave=0,t.wnext=0,a(e)):U}function h(e,t){var r,n;return e&&e.state?(n=e.state,t<0?(r=0,t=-t):(r=1+(t>>4),t<48&&(t&=15)),t&&(t<8||15<t)?U:(null!==n.window&&n.wbits!==t&&(n.window=null),n.wrap=r,n.wbits=t,o(e))):U}function u(e,t){var r,n;return e?(n=new s,(e.state=n).window=null,(r=h(e,t))!==N&&(e.state=null),r):U}var l,f,c=!0;function j(e){if(c){var t;for(l=new I.Buf32(512),f=new I.Buf32(32),t=0;t<144;)e.lens[t++]=8;for(;t<256;)e.lens[t++]=9;for(;t<280;)e.lens[t++]=7;for(;t<288;)e.lens[t++]=8;for(T(D,e.lens,0,288,l,0,e.work,{bits:9}),t=0;t<32;)e.lens[t++]=5;T(F,e.lens,0,32,f,0,e.work,{bits:5}),c=!1}e.lencode=l,e.lenbits=9,e.distcode=f,e.distbits=5}function Z(e,t,r,n){var i,s=e.state;return null===s.window&&(s.wsize=1<<s.wbits,s.wnext=0,s.whave=0,s.window=new I.Buf8(s.wsize)),n>=s.wsize?(I.arraySet(s.window,t,r-s.wsize,s.wsize,0),s.wnext=0,s.whave=s.wsize):(n<(i=s.wsize-s.wnext)&&(i=n),I.arraySet(s.window,t,r-n,i,s.wnext),(n-=i)?(I.arraySet(s.window,t,r-n,n,0),s.wnext=n,s.whave=s.wsize):(s.wnext+=i,s.wnext===s.wsize&&(s.wnext=0),s.whave<s.wsize&&(s.whave+=i))),0}r.inflateReset=o,r.inflateReset2=h,r.inflateResetKeep=a,r.inflateInit=function(e){return u(e,15)},r.inflateInit2=u,r.inflate=function(e,t){var r,n,i,s,a,o,h,u,l,f,c,d,p,m,_,g,b,v,y,w,k,x,S,z,C=0,E=new I.Buf8(4),A=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];if(!e||!e.state||!e.output||!e.input&&0!==e.avail_in)return U;12===(r=e.state).mode&&(r.mode=13),a=e.next_out,i=e.output,h=e.avail_out,s=e.next_in,n=e.input,o=e.avail_in,u=r.hold,l=r.bits,f=o,c=h,x=N;e:for(;;)switch(r.mode){case P:if(0===r.wrap){r.mode=13;break}for(;l<16;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(2&r.wrap&&35615===u){E[r.check=0]=255&u,E[1]=u>>>8&255,r.check=B(r.check,E,2,0),l=u=0,r.mode=2;break}if(r.flags=0,r.head&&(r.head.done=!1),!(1&r.wrap)||(((255&u)<<8)+(u>>8))%31){e.msg="incorrect header check",r.mode=30;break}if(8!=(15&u)){e.msg="unknown compression method",r.mode=30;break}if(l-=4,k=8+(15&(u>>>=4)),0===r.wbits)r.wbits=k;else if(k>r.wbits){e.msg="invalid window size",r.mode=30;break}r.dmax=1<<k,e.adler=r.check=1,r.mode=512&u?10:12,l=u=0;break;case 2:for(;l<16;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(r.flags=u,8!=(255&r.flags)){e.msg="unknown compression method",r.mode=30;break}if(57344&r.flags){e.msg="unknown header flags set",r.mode=30;break}r.head&&(r.head.text=u>>8&1),512&r.flags&&(E[0]=255&u,E[1]=u>>>8&255,r.check=B(r.check,E,2,0)),l=u=0,r.mode=3;case 3:for(;l<32;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}r.head&&(r.head.time=u),512&r.flags&&(E[0]=255&u,E[1]=u>>>8&255,E[2]=u>>>16&255,E[3]=u>>>24&255,r.check=B(r.check,E,4,0)),l=u=0,r.mode=4;case 4:for(;l<16;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}r.head&&(r.head.xflags=255&u,r.head.os=u>>8),512&r.flags&&(E[0]=255&u,E[1]=u>>>8&255,r.check=B(r.check,E,2,0)),l=u=0,r.mode=5;case 5:if(1024&r.flags){for(;l<16;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}r.length=u,r.head&&(r.head.extra_len=u),512&r.flags&&(E[0]=255&u,E[1]=u>>>8&255,r.check=B(r.check,E,2,0)),l=u=0}else r.head&&(r.head.extra=null);r.mode=6;case 6:if(1024&r.flags&&(o<(d=r.length)&&(d=o),d&&(r.head&&(k=r.head.extra_len-r.length,r.head.extra||(r.head.extra=new Array(r.head.extra_len)),I.arraySet(r.head.extra,n,s,d,k)),512&r.flags&&(r.check=B(r.check,n,d,s)),o-=d,s+=d,r.length-=d),r.length))break e;r.length=0,r.mode=7;case 7:if(2048&r.flags){if(0===o)break e;for(d=0;k=n[s+d++],r.head&&k&&r.length<65536&&(r.head.name+=String.fromCharCode(k)),k&&d<o;);if(512&r.flags&&(r.check=B(r.check,n,d,s)),o-=d,s+=d,k)break e}else r.head&&(r.head.name=null);r.length=0,r.mode=8;case 8:if(4096&r.flags){if(0===o)break e;for(d=0;k=n[s+d++],r.head&&k&&r.length<65536&&(r.head.comment+=String.fromCharCode(k)),k&&d<o;);if(512&r.flags&&(r.check=B(r.check,n,d,s)),o-=d,s+=d,k)break e}else r.head&&(r.head.comment=null);r.mode=9;case 9:if(512&r.flags){for(;l<16;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(u!==(65535&r.check)){e.msg="header crc mismatch",r.mode=30;break}l=u=0}r.head&&(r.head.hcrc=r.flags>>9&1,r.head.done=!0),e.adler=r.check=0,r.mode=12;break;case 10:for(;l<32;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}e.adler=r.check=L(u),l=u=0,r.mode=11;case 11:if(0===r.havedict)return e.next_out=a,e.avail_out=h,e.next_in=s,e.avail_in=o,r.hold=u,r.bits=l,2;e.adler=r.check=1,r.mode=12;case 12:if(5===t||6===t)break e;case 13:if(r.last){u>>>=7&l,l-=7&l,r.mode=27;break}for(;l<3;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}switch(r.last=1&u,l-=1,3&(u>>>=1)){case 0:r.mode=14;break;case 1:if(j(r),r.mode=20,6!==t)break;u>>>=2,l-=2;break e;case 2:r.mode=17;break;case 3:e.msg="invalid block type",r.mode=30}u>>>=2,l-=2;break;case 14:for(u>>>=7&l,l-=7&l;l<32;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if((65535&u)!=(u>>>16^65535)){e.msg="invalid stored block lengths",r.mode=30;break}if(r.length=65535&u,l=u=0,r.mode=15,6===t)break e;case 15:r.mode=16;case 16:if(d=r.length){if(o<d&&(d=o),h<d&&(d=h),0===d)break e;I.arraySet(i,n,s,d,a),o-=d,s+=d,h-=d,a+=d,r.length-=d;break}r.mode=12;break;case 17:for(;l<14;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(r.nlen=257+(31&u),u>>>=5,l-=5,r.ndist=1+(31&u),u>>>=5,l-=5,r.ncode=4+(15&u),u>>>=4,l-=4,286<r.nlen||30<r.ndist){e.msg="too many length or distance symbols",r.mode=30;break}r.have=0,r.mode=18;case 18:for(;r.have<r.ncode;){for(;l<3;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}r.lens[A[r.have++]]=7&u,u>>>=3,l-=3}for(;r.have<19;)r.lens[A[r.have++]]=0;if(r.lencode=r.lendyn,r.lenbits=7,S={bits:r.lenbits},x=T(0,r.lens,0,19,r.lencode,0,r.work,S),r.lenbits=S.bits,x){e.msg="invalid code lengths set",r.mode=30;break}r.have=0,r.mode=19;case 19:for(;r.have<r.nlen+r.ndist;){for(;g=(C=r.lencode[u&(1<<r.lenbits)-1])>>>16&255,b=65535&C,!((_=C>>>24)<=l);){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(b<16)u>>>=_,l-=_,r.lens[r.have++]=b;else{if(16===b){for(z=_+2;l<z;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(u>>>=_,l-=_,0===r.have){e.msg="invalid bit length repeat",r.mode=30;break}k=r.lens[r.have-1],d=3+(3&u),u>>>=2,l-=2}else if(17===b){for(z=_+3;l<z;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}l-=_,k=0,d=3+(7&(u>>>=_)),u>>>=3,l-=3}else{for(z=_+7;l<z;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}l-=_,k=0,d=11+(127&(u>>>=_)),u>>>=7,l-=7}if(r.have+d>r.nlen+r.ndist){e.msg="invalid bit length repeat",r.mode=30;break}for(;d--;)r.lens[r.have++]=k}}if(30===r.mode)break;if(0===r.lens[256]){e.msg="invalid code -- missing end-of-block",r.mode=30;break}if(r.lenbits=9,S={bits:r.lenbits},x=T(D,r.lens,0,r.nlen,r.lencode,0,r.work,S),r.lenbits=S.bits,x){e.msg="invalid literal/lengths set",r.mode=30;break}if(r.distbits=6,r.distcode=r.distdyn,S={bits:r.distbits},x=T(F,r.lens,r.nlen,r.ndist,r.distcode,0,r.work,S),r.distbits=S.bits,x){e.msg="invalid distances set",r.mode=30;break}if(r.mode=20,6===t)break e;case 20:r.mode=21;case 21:if(6<=o&&258<=h){e.next_out=a,e.avail_out=h,e.next_in=s,e.avail_in=o,r.hold=u,r.bits=l,R(e,c),a=e.next_out,i=e.output,h=e.avail_out,s=e.next_in,n=e.input,o=e.avail_in,u=r.hold,l=r.bits,12===r.mode&&(r.back=-1);break}for(r.back=0;g=(C=r.lencode[u&(1<<r.lenbits)-1])>>>16&255,b=65535&C,!((_=C>>>24)<=l);){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(g&&0==(240&g)){for(v=_,y=g,w=b;g=(C=r.lencode[w+((u&(1<<v+y)-1)>>v)])>>>16&255,b=65535&C,!(v+(_=C>>>24)<=l);){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}u>>>=v,l-=v,r.back+=v}if(u>>>=_,l-=_,r.back+=_,r.length=b,0===g){r.mode=26;break}if(32&g){r.back=-1,r.mode=12;break}if(64&g){e.msg="invalid literal/length code",r.mode=30;break}r.extra=15&g,r.mode=22;case 22:if(r.extra){for(z=r.extra;l<z;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}r.length+=u&(1<<r.extra)-1,u>>>=r.extra,l-=r.extra,r.back+=r.extra}r.was=r.length,r.mode=23;case 23:for(;g=(C=r.distcode[u&(1<<r.distbits)-1])>>>16&255,b=65535&C,!((_=C>>>24)<=l);){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(0==(240&g)){for(v=_,y=g,w=b;g=(C=r.distcode[w+((u&(1<<v+y)-1)>>v)])>>>16&255,b=65535&C,!(v+(_=C>>>24)<=l);){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}u>>>=v,l-=v,r.back+=v}if(u>>>=_,l-=_,r.back+=_,64&g){e.msg="invalid distance code",r.mode=30;break}r.offset=b,r.extra=15&g,r.mode=24;case 24:if(r.extra){for(z=r.extra;l<z;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}r.offset+=u&(1<<r.extra)-1,u>>>=r.extra,l-=r.extra,r.back+=r.extra}if(r.offset>r.dmax){e.msg="invalid distance too far back",r.mode=30;break}r.mode=25;case 25:if(0===h)break e;if(d=c-h,r.offset>d){if((d=r.offset-d)>r.whave&&r.sane){e.msg="invalid distance too far back",r.mode=30;break}p=d>r.wnext?(d-=r.wnext,r.wsize-d):r.wnext-d,d>r.length&&(d=r.length),m=r.window}else m=i,p=a-r.offset,d=r.length;for(h<d&&(d=h),h-=d,r.length-=d;i[a++]=m[p++],--d;);0===r.length&&(r.mode=21);break;case 26:if(0===h)break e;i[a++]=r.length,h--,r.mode=21;break;case 27:if(r.wrap){for(;l<32;){if(0===o)break e;o--,u|=n[s++]<<l,l+=8}if(c-=h,e.total_out+=c,r.total+=c,c&&(e.adler=r.check=r.flags?B(r.check,i,c,a-c):O(r.check,i,c,a-c)),c=h,(r.flags?u:L(u))!==r.check){e.msg="incorrect data check",r.mode=30;break}l=u=0}r.mode=28;case 28:if(r.wrap&&r.flags){for(;l<32;){if(0===o)break e;o--,u+=n[s++]<<l,l+=8}if(u!==(4294967295&r.total)){e.msg="incorrect length check",r.mode=30;break}l=u=0}r.mode=29;case 29:x=1;break e;case 30:x=-3;break e;case 31:return-4;case 32:default:return U}return e.next_out=a,e.avail_out=h,e.next_in=s,e.avail_in=o,r.hold=u,r.bits=l,(r.wsize||c!==e.avail_out&&r.mode<30&&(r.mode<27||4!==t))&&Z(e,e.output,e.next_out,c-e.avail_out)?(r.mode=31,-4):(f-=e.avail_in,c-=e.avail_out,e.total_in+=f,e.total_out+=c,r.total+=c,r.wrap&&c&&(e.adler=r.check=r.flags?B(r.check,i,c,e.next_out-c):O(r.check,i,c,e.next_out-c)),e.data_type=r.bits+(r.last?64:0)+(12===r.mode?128:0)+(20===r.mode||15===r.mode?256:0),(0==f&&0===c||4===t)&&x===N&&(x=-5),x)},r.inflateEnd=function(e){if(!e||!e.state)return U;var t=e.state;return t.window&&(t.window=null),e.state=null,N},r.inflateGetHeader=function(e,t){var r;return e&&e.state?0==(2&(r=e.state).wrap)?U:((r.head=t).done=!1,N):U},r.inflateSetDictionary=function(e,t){var r,n=t.length;return e&&e.state?0!==(r=e.state).wrap&&11!==r.mode?U:11===r.mode&&O(1,t,n,0)!==r.check?-3:Z(e,t,n,n)?(r.mode=31,-4):(r.havedict=1,N):U},r.inflateInfo="pako inflate (from Nodeca project)"},{"../utils/common":41,"./adler32":43,"./crc32":45,"./inffast":48,"./inftrees":50}],50:[function(e,t,r){"use strict";var D=e("../utils/common"),F=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0],N=[16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78],U=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0],P=[16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64];t.exports=function(e,t,r,n,i,s,a,o){var h,u,l,f,c,d,p,m,_,g=o.bits,b=0,v=0,y=0,w=0,k=0,x=0,S=0,z=0,C=0,E=0,A=null,I=0,O=new D.Buf16(16),B=new D.Buf16(16),R=null,T=0;for(b=0;b<=15;b++)O[b]=0;for(v=0;v<n;v++)O[t[r+v]]++;for(k=g,w=15;1<=w&&0===O[w];w--);if(w<k&&(k=w),0===w)return i[s++]=20971520,i[s++]=20971520,o.bits=1,0;for(y=1;y<w&&0===O[y];y++);for(k<y&&(k=y),b=z=1;b<=15;b++)if(z<<=1,(z-=O[b])<0)return-1;if(0<z&&(0===e||1!==w))return-1;for(B[1]=0,b=1;b<15;b++)B[b+1]=B[b]+O[b];for(v=0;v<n;v++)0!==t[r+v]&&(a[B[t[r+v]]++]=v);if(d=0===e?(A=R=a,19):1===e?(A=F,I-=257,R=N,T-=257,256):(A=U,R=P,-1),b=y,c=s,S=v=E=0,l=-1,f=(C=1<<(x=k))-1,1===e&&852<C||2===e&&592<C)return 1;for(;;){for(p=b-S,_=a[v]<d?(m=0,a[v]):a[v]>d?(m=R[T+a[v]],A[I+a[v]]):(m=96,0),h=1<<b-S,y=u=1<<x;i[c+(E>>S)+(u-=h)]=p<<24|m<<16|_|0,0!==u;);for(h=1<<b-1;E&h;)h>>=1;if(0!==h?(E&=h-1,E+=h):E=0,v++,0==--O[b]){if(b===w)break;b=t[r+a[v]]}if(k<b&&(E&f)!==l){for(0===S&&(S=k),c+=y,z=1<<(x=b-S);x+S<w&&!((z-=O[x+S])<=0);)x++,z<<=1;if(C+=1<<x,1===e&&852<C||2===e&&592<C)return 1;i[l=E&f]=k<<24|x<<16|c-s|0}}return 0!==E&&(i[c+E]=b-S<<24|64<<16|0),o.bits=k,0}},{"../utils/common":41}],51:[function(e,t,r){"use strict";t.exports={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"}},{}],52:[function(e,t,r){"use strict";var i=e("../utils/common"),o=0,h=1;function n(e){for(var t=e.length;0<=--t;)e[t]=0}var s=0,a=29,u=256,l=u+1+a,f=30,c=19,_=2*l+1,g=15,d=16,p=7,m=256,b=16,v=17,y=18,w=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],k=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],x=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,7],S=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],z=new Array(2*(l+2));n(z);var C=new Array(2*f);n(C);var E=new Array(512);n(E);var A=new Array(256);n(A);var I=new Array(a);n(I);var O,B,R,T=new Array(f);function D(e,t,r,n,i){this.static_tree=e,this.extra_bits=t,this.extra_base=r,this.elems=n,this.max_length=i,this.has_stree=e&&e.length}function F(e,t){this.dyn_tree=e,this.max_code=0,this.stat_desc=t}function N(e){return e<256?E[e]:E[256+(e>>>7)]}function U(e,t){e.pending_buf[e.pending++]=255&t,e.pending_buf[e.pending++]=t>>>8&255}function P(e,t,r){e.bi_valid>d-r?(e.bi_buf|=t<<e.bi_valid&65535,U(e,e.bi_buf),e.bi_buf=t>>d-e.bi_valid,e.bi_valid+=r-d):(e.bi_buf|=t<<e.bi_valid&65535,e.bi_valid+=r)}function L(e,t,r){P(e,r[2*t],r[2*t+1])}function j(e,t){for(var r=0;r|=1&e,e>>>=1,r<<=1,0<--t;);return r>>>1}function Z(e,t,r){var n,i,s=new Array(g+1),a=0;for(n=1;n<=g;n++)s[n]=a=a+r[n-1]<<1;for(i=0;i<=t;i++){var o=e[2*i+1];0!==o&&(e[2*i]=j(s[o]++,o))}}function W(e){var t;for(t=0;t<l;t++)e.dyn_ltree[2*t]=0;for(t=0;t<f;t++)e.dyn_dtree[2*t]=0;for(t=0;t<c;t++)e.bl_tree[2*t]=0;e.dyn_ltree[2*m]=1,e.opt_len=e.static_len=0,e.last_lit=e.matches=0}function M(e){8<e.bi_valid?U(e,e.bi_buf):0<e.bi_valid&&(e.pending_buf[e.pending++]=e.bi_buf),e.bi_buf=0,e.bi_valid=0}function H(e,t,r,n){var i=2*t,s=2*r;return e[i]<e[s]||e[i]===e[s]&&n[t]<=n[r]}function G(e,t,r){for(var n=e.heap[r],i=r<<1;i<=e.heap_len&&(i<e.heap_len&&H(t,e.heap[i+1],e.heap[i],e.depth)&&i++,!H(t,n,e.heap[i],e.depth));)e.heap[r]=e.heap[i],r=i,i<<=1;e.heap[r]=n}function K(e,t,r){var n,i,s,a,o=0;if(0!==e.last_lit)for(;n=e.pending_buf[e.d_buf+2*o]<<8|e.pending_buf[e.d_buf+2*o+1],i=e.pending_buf[e.l_buf+o],o++,0===n?L(e,i,t):(L(e,(s=A[i])+u+1,t),0!==(a=w[s])&&P(e,i-=I[s],a),L(e,s=N(--n),r),0!==(a=k[s])&&P(e,n-=T[s],a)),o<e.last_lit;);L(e,m,t)}function Y(e,t){var r,n,i,s=t.dyn_tree,a=t.stat_desc.static_tree,o=t.stat_desc.has_stree,h=t.stat_desc.elems,u=-1;for(e.heap_len=0,e.heap_max=_,r=0;r<h;r++)0!==s[2*r]?(e.heap[++e.heap_len]=u=r,e.depth[r]=0):s[2*r+1]=0;for(;e.heap_len<2;)s[2*(i=e.heap[++e.heap_len]=u<2?++u:0)]=1,e.depth[i]=0,e.opt_len--,o&&(e.static_len-=a[2*i+1]);for(t.max_code=u,r=e.heap_len>>1;1<=r;r--)G(e,s,r);for(i=h;r=e.heap[1],e.heap[1]=e.heap[e.heap_len--],G(e,s,1),n=e.heap[1],e.heap[--e.heap_max]=r,e.heap[--e.heap_max]=n,s[2*i]=s[2*r]+s[2*n],e.depth[i]=(e.depth[r]>=e.depth[n]?e.depth[r]:e.depth[n])+1,s[2*r+1]=s[2*n+1]=i,e.heap[1]=i++,G(e,s,1),2<=e.heap_len;);e.heap[--e.heap_max]=e.heap[1],function(e,t){var r,n,i,s,a,o,h=t.dyn_tree,u=t.max_code,l=t.stat_desc.static_tree,f=t.stat_desc.has_stree,c=t.stat_desc.extra_bits,d=t.stat_desc.extra_base,p=t.stat_desc.max_length,m=0;for(s=0;s<=g;s++)e.bl_count[s]=0;for(h[2*e.heap[e.heap_max]+1]=0,r=e.heap_max+1;r<_;r++)p<(s=h[2*h[2*(n=e.heap[r])+1]+1]+1)&&(s=p,m++),h[2*n+1]=s,u<n||(e.bl_count[s]++,a=0,d<=n&&(a=c[n-d]),o=h[2*n],e.opt_len+=o*(s+a),f&&(e.static_len+=o*(l[2*n+1]+a)));if(0!==m){do{for(s=p-1;0===e.bl_count[s];)s--;e.bl_count[s]--,e.bl_count[s+1]+=2,e.bl_count[p]--,m-=2}while(0<m);for(s=p;0!==s;s--)for(n=e.bl_count[s];0!==n;)u<(i=e.heap[--r])||(h[2*i+1]!==s&&(e.opt_len+=(s-h[2*i+1])*h[2*i],h[2*i+1]=s),n--)}}(e,t),Z(s,u,e.bl_count)}function X(e,t,r){var n,i,s=-1,a=t[1],o=0,h=7,u=4;for(0===a&&(h=138,u=3),t[2*(r+1)+1]=65535,n=0;n<=r;n++)i=a,a=t[2*(n+1)+1],++o<h&&i===a||(o<u?e.bl_tree[2*i]+=o:0!==i?(i!==s&&e.bl_tree[2*i]++,e.bl_tree[2*b]++):o<=10?e.bl_tree[2*v]++:e.bl_tree[2*y]++,s=i,u=(o=0)===a?(h=138,3):i===a?(h=6,3):(h=7,4))}function V(e,t,r){var n,i,s=-1,a=t[1],o=0,h=7,u=4;for(0===a&&(h=138,u=3),n=0;n<=r;n++)if(i=a,a=t[2*(n+1)+1],!(++o<h&&i===a)){if(o<u)for(;L(e,i,e.bl_tree),0!=--o;);else 0!==i?(i!==s&&(L(e,i,e.bl_tree),o--),L(e,b,e.bl_tree),P(e,o-3,2)):o<=10?(L(e,v,e.bl_tree),P(e,o-3,3)):(L(e,y,e.bl_tree),P(e,o-11,7));s=i,u=(o=0)===a?(h=138,3):i===a?(h=6,3):(h=7,4)}}n(T);var q=!1;function J(e,t,r,n){P(e,(s<<1)+(n?1:0),3),function(e,t,r,n){M(e),n&&(U(e,r),U(e,~r)),i.arraySet(e.pending_buf,e.window,t,r,e.pending),e.pending+=r}(e,t,r,!0)}r._tr_init=function(e){q||(function(){var e,t,r,n,i,s=new Array(g+1);for(n=r=0;n<a-1;n++)for(I[n]=r,e=0;e<1<<w[n];e++)A[r++]=n;for(A[r-1]=n,n=i=0;n<16;n++)for(T[n]=i,e=0;e<1<<k[n];e++)E[i++]=n;for(i>>=7;n<f;n++)for(T[n]=i<<7,e=0;e<1<<k[n]-7;e++)E[256+i++]=n;for(t=0;t<=g;t++)s[t]=0;for(e=0;e<=143;)z[2*e+1]=8,e++,s[8]++;for(;e<=255;)z[2*e+1]=9,e++,s[9]++;for(;e<=279;)z[2*e+1]=7,e++,s[7]++;for(;e<=287;)z[2*e+1]=8,e++,s[8]++;for(Z(z,l+1,s),e=0;e<f;e++)C[2*e+1]=5,C[2*e]=j(e,5);O=new D(z,w,u+1,l,g),B=new D(C,k,0,f,g),R=new D(new Array(0),x,0,c,p)}(),q=!0),e.l_desc=new F(e.dyn_ltree,O),e.d_desc=new F(e.dyn_dtree,B),e.bl_desc=new F(e.bl_tree,R),e.bi_buf=0,e.bi_valid=0,W(e)},r._tr_stored_block=J,r._tr_flush_block=function(e,t,r,n){var i,s,a=0;0<e.level?(2===e.strm.data_type&&(e.strm.data_type=function(e){var t,r=4093624447;for(t=0;t<=31;t++,r>>>=1)if(1&r&&0!==e.dyn_ltree[2*t])return o;if(0!==e.dyn_ltree[18]||0!==e.dyn_ltree[20]||0!==e.dyn_ltree[26])return h;for(t=32;t<u;t++)if(0!==e.dyn_ltree[2*t])return h;return o}(e)),Y(e,e.l_desc),Y(e,e.d_desc),a=function(e){var t;for(X(e,e.dyn_ltree,e.l_desc.max_code),X(e,e.dyn_dtree,e.d_desc.max_code),Y(e,e.bl_desc),t=c-1;3<=t&&0===e.bl_tree[2*S[t]+1];t--);return e.opt_len+=3*(t+1)+5+5+4,t}(e),i=e.opt_len+3+7>>>3,(s=e.static_len+3+7>>>3)<=i&&(i=s)):i=s=r+5,r+4<=i&&-1!==t?J(e,t,r,n):4===e.strategy||s===i?(P(e,2+(n?1:0),3),K(e,z,C)):(P(e,4+(n?1:0),3),function(e,t,r,n){var i;for(P(e,t-257,5),P(e,r-1,5),P(e,n-4,4),i=0;i<n;i++)P(e,e.bl_tree[2*S[i]+1],3);V(e,e.dyn_ltree,t-1),V(e,e.dyn_dtree,r-1)}(e,e.l_desc.max_code+1,e.d_desc.max_code+1,a+1),K(e,e.dyn_ltree,e.dyn_dtree)),W(e),n&&M(e)},r._tr_tally=function(e,t,r){return e.pending_buf[e.d_buf+2*e.last_lit]=t>>>8&255,e.pending_buf[e.d_buf+2*e.last_lit+1]=255&t,e.pending_buf[e.l_buf+e.last_lit]=255&r,e.last_lit++,0===t?e.dyn_ltree[2*r]++:(e.matches++,t--,e.dyn_ltree[2*(A[r]+u+1)]++,e.dyn_dtree[2*N(t)]++),e.last_lit===e.lit_bufsize-1},r._tr_align=function(e){P(e,2,3),L(e,m,z),function(e){16===e.bi_valid?(U(e,e.bi_buf),e.bi_buf=0,e.bi_valid=0):8<=e.bi_valid&&(e.pending_buf[e.pending++]=255&e.bi_buf,e.bi_buf>>=8,e.bi_valid-=8)}(e)}},{"../utils/common":41}],53:[function(e,t,r){"use strict";t.exports=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0}},{}],54:[function(e,t,r){(function(e){!function(r,n){"use strict";if(!r.setImmediate){var i,s,t,a,o=1,h={},u=!1,l=r.document,e=Object.getPrototypeOf&&Object.getPrototypeOf(r);e=e&&e.setTimeout?e:r,i="[object process]"==={}.toString.call(r.process)?function(e){process.nextTick(function(){c(e)})}:function(){if(r.postMessage&&!r.importScripts){var e=!0,t=r.onmessage;return r.onmessage=function(){e=!1},r.postMessage("","*"),r.onmessage=t,e}}()?(a="setImmediate$"+Math.random()+"$",r.addEventListener?r.addEventListener("message",d,!1):r.attachEvent("onmessage",d),function(e){r.postMessage(a+e,"*")}):r.MessageChannel?((t=new MessageChannel).port1.onmessage=function(e){c(e.data)},function(e){t.port2.postMessage(e)}):l&&"onreadystatechange"in l.createElement("script")?(s=l.documentElement,function(e){var t=l.createElement("script");t.onreadystatechange=function(){c(e),t.onreadystatechange=null,s.removeChild(t),t=null},s.appendChild(t)}):function(e){setTimeout(c,0,e)},e.setImmediate=function(e){"function"!=typeof e&&(e=new Function(""+e));for(var t=new Array(arguments.length-1),r=0;r<t.length;r++)t[r]=arguments[r+1];var n={callback:e,args:t};return h[o]=n,i(o),o++},e.clearImmediate=f}function f(e){delete h[e]}function c(e){if(u)setTimeout(c,0,e);else{var t=h[e];if(t){u=!0;try{!function(e){var t=e.callback,r=e.args;switch(r.length){case 0:t();break;case 1:t(r[0]);break;case 2:t(r[0],r[1]);break;case 3:t(r[0],r[1],r[2]);break;default:t.apply(n,r)}}(t)}finally{f(e),u=!1}}}}function d(e){e.source===r&&"string"==typeof e.data&&0===e.data.indexOf(a)&&c(+e.data.slice(a.length))}}("undefined"==typeof self?void 0===e?this:e:self)}).call(this,"undefined"!=typeof global?global:"undefined"!=typeof self?self:"undefined"!=typeof window?window:{})},{}]},{},[10])(10)});
+
 </script>
 <script>
+'use strict';
+const $ = (s, root=document)=>root.querySelector(s);
+const app = $('#app');
+const toastEl = $('#toast');
+const DELAYS = [-200,0,200,400,600,800,1000,1500];
+const DELAY_SET = DELAYS;
+const FAST_ITEM_SECONDS = 5;
+const RAPID_INTERVAL_MS = 300;
+const SAME_PATTERN_RUN = 3;
+const FIXED_SCORE_RATIO = 0.90;
 
-// Excel import/export for this experiment. No external services or CDNs.
-const xesc = value => String(value??'').replace(/[<>&"']/g, c=>({
-  '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'
-})[c]);
-const decodeXML = text => {
-  const box=document.createElement('textarea');
-  box.innerHTML=text;
-  return box.value;
-};
-function colNum(ref){
-  let n=0;
-  for(const c of ref.toUpperCase()){if(c<'A'||c>'Z')break;n=n*26+c.charCodeAt(0)-64;}
-  return n-1;
-}
-function colName(n){
-  let s='';
-  for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;
-  return s;
-}
-async function readExcelRows(buffer){
-  const zip=await window.JSZip.loadAsync(buffer);
-  const sfile=zip.file('xl/sharedStrings.xml');
-  const shared=[];
-  if(sfile){
-    const xml=await sfile.async('string');
-    const doc=new DOMParser().parseFromString(xml,'application/xml');
-    for(const node of doc.getElementsByTagName('si')) shared.push(node.textContent||'');
-  }
-  const sheets=Object.keys(zip.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort();
-  if(!sheets.length)throw new Error('Excel 中找不到工作表。');
-  // Some supplied workbooks style all 1,048,576 rows. Parse only the header and
-  // 42 actual data rows instead of creating a million-row spreadsheet in memory.
-  const xml=await zip.file(sheets[0]).async('string');
-  const rowRE=/<row\b[^>]*>([\s\S]*?)<\/row>/g;
-  const extracted=[];
-  let rowMatch;
-  while((rowMatch=rowRE.exec(xml))!==null && extracted.length<1000){
-    const row={};
-    const cellRE=/<c\b([^>]*?)>([\s\S]*?)<\/c>/g;
-    let c;
-    while((c=cellRE.exec(rowMatch[1]))!==null){
-      const ref=(c[1].match(/\br="([A-Z]+)\d+"/)||[])[1];
-      if(!ref)continue;
-      const type=(c[1].match(/\bt="([^"]+)"/)||[])[1]||'n';
-      const raw=(c[2].match(/<v>([\s\S]*?)<\/v>/)||[])[1];
-      let val='';
-      if(type==='s' && raw!==undefined)val=shared[Number(raw)]??'';
-      else if(type==='inlineStr'){
-        const parts=[...c[2].matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)];
-        val=parts.map(m=>decodeXML(m[1])).join('');
-      }else if(raw!==undefined){
-        val=(type==='n' && raw.trim()!=='' && Number.isFinite(Number(raw)))?Number(raw):decodeXML(raw);
-      }
-      row[colNum(ref)]=val;
-    }
-    if(Object.keys(row).length===0)continue;
-    extracted.push(row);
-    if(extracted.length>=43)break;
-  }
-  if(extracted.length<43)throw new Error(`Excel 数据不足：只读取到 ${Math.max(0,extracted.length-1)} 道题。`);
-  const headers=Array.from({length:Math.max(...Object.keys(extracted[0]).map(Number))+1},(_,i)=>String(extracted[0][i]||''));
-  if(!headers.includes('顺序')||!headers.includes('题号'))
-    throw new Error('Excel 缺少「顺序」或「题号」列。');
-  const rows=extracted.slice(1).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??''])));
-  return {headers,rows};
-}
-function worksheetXML(headers,rows){
-  const xmlRows=[];
-  for(const [ri,row] of [headers,...rows].entries()){
-    const cells=[];
-    for(let ci=0;ci<headers.length;ci++){
-      const val=ri===0?headers[ci]:row[headers[ci]];
-      if(val===undefined||val===null||val==='')continue;
-      const ref=colName(ci)+(ri+1);
-      if(typeof val==='number' && Number.isFinite(val))
-        cells.push(`<c r="${ref}"><v>${val}</v></c>`);
-      else cells.push(`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xesc(val)}</t></is></c>`);
-    }
-    xmlRows.push(`<row r="${ri+1}">${cells.join('')}</row>`);
-  }
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
-    `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`+
-    `<dimension ref="A1:${colName(headers.length-1)}${rows.length+1}"/>`+
-    `<sheetViews><sheetView workbookViewId="0"/></sheetViews>`+
-    `<sheetFormatPr defaultRowHeight="15"/><sheetData>${xmlRows.join('')}</sheetData>`+
-    `</worksheet>`;
-}
-async function downloadExcel(sheets, filename){
-  const z=new window.JSZip();
-  const sheetNames=sheets.map(s=>s.name);
-  z.file('[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8"?>`+
-    `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">`+
-    `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>`+
-    `<Default Extension="xml" ContentType="application/xml"/>`+
-    `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>`+
-    sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+
-    `</Types>`);
-  z.file('_rels/.rels',`<?xml version="1.0" encoding="UTF-8"?>`+
-    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`+
-    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>`+
-    `</Relationships>`);
-  z.file('xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8"?>`+
-    `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`+
-    `<sheets>${sheetNames.map((n,i)=>`<sheet name="${xesc(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`);
-  z.file('xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8"?>`+
-    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`+
-    sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+
-    `</Relationships>`);
-  for(const [i,s] of sheets.entries())z.file(`xl/worksheets/sheet${i+1}.xml`,worksheetXML(s.headers,s.rows));
-  const blob=await z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
-}
-
-const JSZip = window.JSZip;
-
-const app = document.querySelector('#app');
-const toastEl = document.querySelector('#toast');
-const SUBJECT_RE = /^JG-(0[1-9]|[12][0-9]|3[0-3])$/;
 const SCALE = [
-  { key:'R1', title:'AI 开始回应的时机有多合适？', labels:['非常不合适','比较不合适','稍微不合适','一般','比较合适','很合适','非常合适'] },
-  { key:'R2', title:'在整个交流过程中，理解 AI 回复内容的难易程度？', labels:['非常轻松','比较轻松','稍微轻松','一般','稍微费力','比较费力','非常费力'] },
-  { key:'R3', title:'你认为整个交流过程是否顺畅（例如，是否存在明显的等待、停顿或中断）？', labels:['非常不顺畅','比较不顺畅','稍微不顺畅','一般','比较顺畅','很顺畅','非常顺畅'] },
-  { key:'R4', title:'你对 AI 回复内容的整体满意度如何？', labels:['非常不满意','比较不满意','稍微不满意','一般','比较满意','很满意','非常满意'] },
-  { key:'R7', title:'你认为 AI 生成回复或执行该任务需要的努力程度？', labels:['非常轻松','比较轻松','稍微轻松','一般','稍微费力','比较费力','非常费力'] },
-  { key:'R8', title:'愉悦度（回想这件事情时，你感到有多愉快或不愉快？）', labels:['非常不愉快','比较不愉快','稍微不愉快','中性','稍微愉快','比较愉快','非常愉快'] },
-  { key:'R9', title:'唤醒度（回想这件事情时，你感到有多平静或兴奋？）', labels:['非常平静','比较平静','稍微平静','中等','稍微兴奋','比较兴奋','非常兴奋'] },
-  { key:'R10', title:'支配度（回想这件事情时，你感到自己是受控制、受影响、被引导的，还是能够掌控、具有影响力和自主性的？）', labels:['完全受控制','比较受控制','稍微受控制','中等','稍微能够掌控','比较能够掌控','完全能够掌控'] }
+ {key:'R12',title:'AI 做反馈性回应的时机有多合适？',labels:['非常不合适','比较不合适','稍微不合适','一般','比较合适','很合适','非常合适'],left:'非常不合适',mid:'一般',right:'非常合适'},
+ {key:'R5',title:'在你表达过程中，AI 的反馈性回应对你的表达的干扰程度如何？',labels:['非常不干扰','比较不干扰','稍微不干扰','一般','稍微干扰','比较干扰','非常干扰'],left:'非常不干扰',mid:'一般',right:'非常干扰'},
+ {key:'R3',title:'整个交流过程是否顺畅？',labels:['非常不顺畅','比较不顺畅','稍微不顺畅','一般','比较顺畅','很顺畅','非常顺畅'],left:'非常不顺畅',mid:'一般',right:'非常顺畅'},
+ {key:'R8',title:'愉悦度（回想这件事情时，你感到有多愉快或不愉快？）',labels:['非常不愉快','比较不愉快','稍微不愉快','中性','稍微愉快','比较愉快','非常愉快'],left:'非常不愉快',mid:'中性',right:'非常愉快'},
+ {key:'R9',title:'唤醒度（回想这件事情时，你感到有多平静或兴奋？）',labels:['非常平静','比较平静','稍微平静','中等','稍微兴奋','比较兴奋','非常兴奋'],left:'非常平静',mid:'中等',right:'非常兴奋'},
+ {key:'R10',title:'支配度（回想这件事情时，你感到自己是受控制、受影响、被引导的，还是能够掌控、具有影响力和自主性的？）',labels:['完全受控制','比较受控制','稍微受控制','中等','稍微能够掌控','比较能够掌控','完全能够掌控'],left:'完全受控制',mid:'中等',right:'完全能够掌控'}
 ];
-const INSTRUCTIONS = [
-  { title:'欢迎参加本次实验', html:`<p>感谢您参加本次人机交互体验研究。接下来，您将依次听取 <b>42 段录音</b>，并对每段交流体验完成 8 项评分。</p><div class="callout red"><b>请认真听取每一段录音，并独立完成评分。</b><br>请根据每段录音的实际体验作答，不要为了快速完成而随意选择分值。</div><p>每道题都需要完成全部 8 项评分，才能进入下一题。</p>` },
-  { title:'关于接下来听到的录音', html:`<p>您接下来听到的录音，均来自您第一次实验时的录音，并根据音量进行了自动截取。</p><div class="callout"><b>关于对话轮次与 AI 回复速度：</b>同一道题目中，可能包含一轮或两轮人机对话（即一来一回或两来两回）。设置不同的对话轮次，是为了让您更充分地体验 AI 的回应时机。<b>请注意：同一道题目中，AI 每次回复的速度设置保持一致。</b></div><div class="callout"><b>关于语句完整性：</b>个别录音片段可能存在语句开头或结尾不完整的情况。请您忽略自动截取造成的影响，按照原本交流内容是完整的情境来理解和评价。</div><div class="callout"><b>关于录音卡顿：</b>部分录音可能出现卡顿、停顿或不连续，这是第一次实验时网络状况造成的技术现象。请忽略这类录音技术问题，不要因此影响您对交流体验本身的判断。</div><div class="callout red"><b>注意：可能会出现重复录音。</b>重复录音用于检查作答是否认真。遇到重复内容时，请仍然完整听取，并根据本次听到的内容独立评分，不要直接照搬之前的答案。</div>` },
-  { title:'播放方式与设备建议', html:`<p>录音为<b>双声道</b>，左右声道可能分别包含不同说话人的声音。</p><div class="callout"><b>建议佩戴双耳耳机</b>，以便完整听取左右声道的内容。若使用电脑或手机外放，请确保处于安静环境，并确认左右声道都能正常播放。</div><p>请认真听取每段录音的完整内容。播放过程中不能拖动进度或快进；如有需要，可以重新播放。评分开放后，您可以开始选择分数，但请继续听完本题录音。</p>` },
-  { title:'重点：R1 回应时机合适度', html:`<div class="callout red"><b>R1 是本研究特别关注的评分项目，请仔细阅读。</b></div><p>R1 评价的是：<b>AI 开始回应的时机有多合适？</b></p><p>请重点体验并判断：<b>从人的声音结束（该被试的声音消失）到 AI 声音开始出现</b>，这一时间间隔是否合适。</p><p>请评价回应出现的时机本身，而不是 AI 回复内容是否正确、是否满意，也不要把录音文件中的网络卡顿当作 AI 实际回应时机。</p><p>1 分代表“非常不合适”，4 分代表“一般”，7 分代表“非常合适”。</p>` },
-  { title:'其余评分项目如何理解', html:`<ul class="guide-list"><li><b>R2 理解难易：</b>理解 AI 回复内容有多轻松或费力。</li><li><b>R3 交流顺畅度：</b>整个交流过程是否顺畅，是否存在明显等待、停顿或中断。</li><li><b>R4 整体满意度：</b>您对 AI 回复内容的总体满意程度。</li><li><b>R7 AI 努力程度：</b>您认为 AI 生成回复或执行任务需要付出多大努力。</li><li><b>R8 愉悦度：</b>回想这件事情时，您感到愉快还是不愉快。</li><li><b>R9 唤醒度：</b>回想这件事情时，您感到平静还是兴奋。</li><li><b>R10 支配度：</b>回想这件事情时，您感到受控制，还是能够掌控、具有影响力和自主性。</li></ul><p>每项评分都请根据该项目的含义独立判断，不要让某一项的分数自动决定其他项目的分数。</p>` },
-  { title:'评分前的最后确认', html:`<div class="callout red"><b>请务必认真完成每一题的 8 项评分。</b></div><p>每项均采用 1–7 分量表。页面会在每个分值下方标注对应含义，请先阅读项目，再选择最符合您真实体验的分数。</p><p>4 分通常代表中间水平（具体含义以各题标注为准）。没有标准答案，请勿猜测研究者期待的结果，也不必刻意避开中间分值。</p><p>系统可能在部分评分后显示简短提醒。提醒仅用于提示您再次确认，不代表您的答案一定错误，也不要求您为了消除提醒而修改真实感受。</p><p><b>完成全部 42 题后，请点击下载按钮导出 Excel，并将文件发送给实验人员。</b></p>` }
-];
+const CORE_KEYS = ['R12','R5','R3'];
+const PAD_KEYS = ['R8','R9','R10'];
 
+const INSTRUCTIONS = [
+ {title:'欢迎参加本次实验',html:`
+  <p>感谢您参加本次人机交互体验研究。本实验主要考察 AI 在人类表达过程中提供<strong>反馈性回应（Backchannel，简称 BC）</strong>的时机体验。</p>
+  <p>接下来，您将听取一系列语音录音，并根据实际听到的内容和个人感受完成评分。</p>
+  <div class="callout red"><b>请认真听取每一段录音，并独立完成评分。</b><br>请根据真实体验作答，不要为了快速完成而随意选择分值。未按照实验要求认真完成任务、导致数据不符合研究要求的情况，可能影响被试费的发放。</div>
+  <p>请逐页阅读以下说明，了解播放方式和各项评分的含义。</p>`},
+ {title:'关于 BC 反馈性回应',html:`
+  <p>在日常交流中，人们有时会通过简短的语音反馈表示自己正在关注、倾听或跟随对方的表达。AI 也可以在说话者表达过程中提供类似的反馈性回应。</p>
+  <div class="callout">一段录音中可能包含一次或两次 BC 反馈性回应。这样的安排是为了让您更充分地体验反馈性回应出现的时机。<b>同一段录音中，AI 各次反馈性回应的时延设置保持一致。</b></div>
+  <p>请重点关注反馈性回应出现的时间是否自然、恰当，以及它对表达过程产生的影响。</p>`},
+ {title:'录音播放方式',html:`
+  <p>每道题的录音将<strong>自动播放</strong>，无需手动点击播放。</p>
+  <div class="callout red"><b>请完整听完本题录音后再进行评分。</b>录音播放结束后，评分项目才会开放。播放过程中不能提前评分或进入下一题。</div>
+  <p>如果没有听清楚，可以点击「重复播放」按钮再次收听。评分开放后仍可重复播放。</p>
+  <div class="callout">录音为双声道，左右声道可能分别包含不同说话人的声音。建议佩戴双耳耳机，并在安静的环境中完成实验。</div>`},
+ {title:'R12、R5 与 R3：反馈时机和交流体验',html:`
+  <ul>
+   <li><b>R12｜反馈性回应时机合适度：</b>AI 做反馈性回应的时机有多合适？请重点体验从人的声音结束到 AI 反馈性回应开始出现之间的时间间隔。1 分代表「非常不合适」，4 分代表「一般」，7 分代表「非常合适」。</li>
+   <li><b>R5｜反馈性回应干扰程度：</b>在你表达过程中，AI 的反馈性回应对你的表达的干扰程度如何？1 分代表「非常不干扰」，4 分代表「一般」，7 分代表「非常干扰」。</li>
+   <li><b>R3｜交流顺畅度：</b>整个交流过程是否顺畅？1 分代表「非常不顺畅」，4 分代表「一般」，7 分代表「非常顺畅」。</li>
+  </ul>
+  <div class="callout red"><b>请注意 R5 与 R12 的评分方向不同：</b>R12 分数越高代表时机越合适；R5 分数越高代表干扰程度越强。</div>`},
+ {title:'R8、R9 与 R10：情绪体验',html:`
+  <p>部分题目还会出现三项情绪体验评分。请结合该段录音所表达的事件内容和您的实际感受进行判断。</p>
+  <ul>
+   <li><b>R8｜愉悦度：</b>回想这件事情时，您感到有多愉快或不愉快？1 分代表「非常不愉快」，4 分代表「中性」，7 分代表「非常愉快」。</li>
+   <li><b>R9｜唤醒度：</b>回想这件事情时，您感到有多平静或兴奋？1 分代表「非常平静」，4 分代表「中等」，7 分代表「非常兴奋」。</li>
+   <li><b>R10｜支配度：</b>回想这件事情时，您感到自己是受控制、受影响、被引导的，还是能够掌控、具有影响力和自主性的？1 分代表「完全受控制」，4 分代表「中等」，7 分代表「完全能够掌控」。</li>
+  </ul>
+  <div class="callout">同一内容只需完成一次 R8、R9、R10 评分，不会要求您对相同内容的不同版本重复评价情绪体验。其余题目仍需完成 R12、R5 和 R3。</div>`},
+ {title:'请认真完成每一道题',html:`
+  <div class="callout red"><b>重要提醒：请勿跳过录音、随意选择分数或机械地重复同一评分。</b></div>
+  <p>系统会记录录音是否完整播放、单题评分时间、评分选择间隔及评分模式，用于检查实验完成情况。质检提示仅供研究人员复核，不代表某个答案一定错误。</p>
+  <p>如果中途需要暂停，请使用页面中的「备份进度」保存记录。再次参加时，重新上传同一份实验 ZIP 和备份文件，即可从未完成的题目继续。</p>
+  <p>完成所有题目后，请下载最终 Excel 结果，并按实验人员要求提交。</p>`}
+];
 
 let uploadedZip = null;
-function subjectFilenameMatch(filename, subject) {
-  return filename.toLowerCase().endsWith('.xlsx') &&
-    filename.replace(/\\/g,'/').split('/').pop().toUpperCase() === `${subject}.XLSX`;
+let state = {
+ subject:null, manifest:null, attempt:null, instructionPage:0, screen:'login',
+ audio:null, audioUrl:null, blobCache:new Map(), loading:false,
+ currentAnswers:{}, currentSelectionEvents:[], playedToEnd:false, playCount:0,
+ firstPlayStartedAt:'', firstPlayEndedAt:'', ratingOpenedAt:'', ratingStartMs:null,
+ nextAudioReady:false, droppedZip:null, droppedBackup:null
+};
+
+function esc(v=''){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(message,kind='info',duration=2400){
+ toastEl.className=`toast show ${kind}`;toastEl.textContent=message;
+ clearTimeout(toastEl._timer);toastEl._timer=setTimeout(()=>toastEl.className='toast',duration);
 }
-async function loadLocalPackage(file, subject) {
-  if (!file || !/\.zip$/i.test(file.name)) throw new Error('请选择 ZIP 格式的实验材料包。');
-  // JSZip loads compressed ZIP in memory; decode each WAV individually while reading guidance.
-  const zip = await JSZip.loadAsync(file, { checkCRC32:false });
-  const files = Object.values(zip.files).filter(x=>!x.dir && !x.name.startsWith('__MACOSX/'));
-  let excel = files.find(x=>subjectFilenameMatch(x.name,subject));
-  if (!excel) throw new Error(`压缩包中没有找到 ${subject}.xlsx；请把该被试 Excel 和 merged 文件夹一起压缩。`);
-  const excelData = await excel.async('uint8array');
-  const {headers,rows:rawRows}=await readExcelRows(excelData);
-  const rows=rawRows.filter(row=>String(row['顺序']).trim()!=='' && String(row['题号']).trim()!=='');
-  if(rows.length!==42)throw new Error(`Excel 应有 42 题，实际找到 ${rows.length} 题。`);
-  const ordered=rows.map(row=>({...row,顺序:Number(row['顺序']),题号:Number(row['题号'])}))
-    .sort((a,b)=>a.顺序-b.顺序);
-  if(ordered.some((x,i)=>x.顺序!==i+1 || !Number.isFinite(x.题号)))
-    throw new Error('Excel 第一列「顺序」必须是完整的 1–42，且题号必须为数字。');
-  const wavFiles=files.filter(x=>/\.wav$/i.test(x.name) && /_merged\.wav$/i.test(x.name));
-  const audioById=new Map();
-  for(const f of wavFiles){
-    const match=f.name.replace(/\\/g,'/').split('/').pop().match(/^题号(\d+)-/);
-    if(!match)continue;
-    const id=Number(match[1]);
-    if(audioById.has(id))throw new Error(`发现重复题号录音：${id}，请检查压缩包。`);
-    audioById.set(id,f);
+function decodeXML(s){const t=document.createElement('textarea');t.innerHTML=s;return t.value;}
+function colNum(ref){let n=0;for(const c of ref.toUpperCase()){if(c<'A'||c>'Z')break;n=n*26+c.charCodeAt(0)-64;}return n-1;}
+function colName(n){let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s;}
+function delayValue(v){
+ if(typeof v==='number')return v;
+ const m=String(v??'').match(/-?\d+(?:\.\d+)?/);return m?Number(m[0]):NaN;
+}
+function baseName(path){return String(path||'').replace(/\\/g,'/').split('/').pop();}
+function contentGroupKey(filename){return baseName(filename).replace(/_(?:[+-]?\d+)ms(?=\.wav$)/i,'').toLowerCase();}
+function hashText(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
+
+async function readExcelRows(buffer){
+ const xzip=await JSZip.loadAsync(buffer);
+ const parser=new DOMParser();
+ const shared=[];
+ const sharedFile=xzip.file('xl/sharedStrings.xml');
+ if(sharedFile){
+  const doc=parser.parseFromString(await sharedFile.async('string'),'application/xml');
+  for(const si of doc.getElementsByTagName('si'))shared.push(si.textContent||'');
+ }
+ let sheetPath='xl/worksheets/sheet1.xml';
+ const wbFile=xzip.file('xl/workbook.xml'), relFile=xzip.file('xl/_rels/workbook.xml.rels');
+ if(wbFile&&relFile){
+  const wbDoc=parser.parseFromString(await wbFile.async('string'),'application/xml');
+  const relDoc=parser.parseFromString(await relFile.async('string'),'application/xml');
+  const sheets=[...wbDoc.getElementsByTagName('sheet')];
+  const chosen=sheets.find(x=>x.getAttribute('name')==='呈现顺序')||sheets[0];
+  if(chosen){
+   const rid=chosen.getAttribute('r:id')||chosen.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+   const rel=[...relDoc.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid);
+   if(rel){
+    let target=rel.getAttribute('Target');
+    if(target.startsWith('/'))sheetPath=target.slice(1);
+    else if(target.startsWith('xl/'))sheetPath=target;
+    else sheetPath='xl/'+target.replace(/^\.?\//,'');
+   }
   }
-  if(audioById.size!==42)throw new Error(`需要42段 merged WAV，压缩包里找到 ${audioById.size} 段。`);
-  const items=ordered.map(row=>{
-    const f=audioById.get(row.题号);
-    if(!f)throw new Error(`Excel 题号 ${row.题号} 找不到对应 WAV。`);
-    return {...row,audioFilename:f.name.replace(/\\/g,'/').split('/').pop()};
-  });
-  uploadedZip={filesById:new Map([...audioById].map(([id,f])=>[id,f])),fileName:file.name};
-  return { subject, items, headers };
+ }
+ const sf=xzip.file(sheetPath);
+ if(!sf)throw new Error('Excel 中找不到「呈现顺序」工作表。');
+ const doc=parser.parseFromString(await sf.async('string'),'application/xml');
+ const xmlError=doc.getElementsByTagName('parsererror')[0];
+ if(xmlError)throw new Error('Excel 工作表读取失败，请检查文件是否损坏。');
+ const rowNodes=[...doc.getElementsByTagName('row')];
+ const matrix=[];
+ for(const rowNode of rowNodes){
+  const cells={};
+  for(const cell of rowNode.getElementsByTagName('c')){
+   const ref=cell.getAttribute('r')||'';const col=colNum(ref);if(col<0)continue;
+   const type=cell.getAttribute('t');let value='';
+   if(type==='inlineStr'){const is=cell.getElementsByTagName('is')[0];value=is?is.textContent:'';}
+   else{
+    const v=cell.getElementsByTagName('v')[0];const raw=v?v.textContent:'';
+    if(type==='s')value=shared[Number(raw)]??'';
+    else if(type==='b')value=raw==='1';
+    else if(raw!==''&&raw!==null&&raw!==undefined&&type!=='str'&&Number.isFinite(Number(raw)))value=Number(raw);
+    else value=raw;
+   }
+   cells[col]=value;
+  }
+  matrix.push(cells);
+ }
+ const headerRow=matrix.findIndex(r=>Object.values(r).some(v=>String(v).trim()==='顺序'));
+ if(headerRow<0)throw new Error('Excel 中找不到「顺序」表头。');
+ const headerCells=matrix[headerRow];
+ const maxCol=Math.max(...Object.keys(headerCells).map(Number));
+ const headers=Array.from({length:maxCol+1},(_,i)=>String(headerCells[i]??'').trim());
+ if(!headers.includes('播放文件')||!headers.includes('时延水平'))throw new Error('Excel 缺少「播放文件」或「时延水平」列。');
+ const rows=[];
+ for(const cells of matrix.slice(headerRow+1)){
+  const obj={};headers.forEach((h,i)=>{if(h)obj[h]=cells[i]??'';});
+  if(String(obj['顺序']??'').trim()!==''&&String(obj['播放文件']??'').trim()!=='')rows.push(obj);
+ }
+ return {headers,rows};
 }
 
-let state = { subject:null, manifest:null, attempt:null, instructionPage:0, loaded:0, loading:false, loadError:null, screen:'login', audio:null, audioUrl:null, audioBlobCache:new Map(), audioBlobPromises:new Map(), nextAudioReady:false, played:false, ratingStart:null, currentAnswers:{}, firedRules:new Set(), toastQueue:[], toastBusy:false };
-function esc(s=''){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function toast(message,kind='info'){ state.toastQueue.push({message,kind,duration:1000}); runToast(); }
-function runToast(){ if(state.toastBusy||!state.toastQueue.length)return; state.toastBusy=true; const t=state.toastQueue.shift(); toastEl.className=`toast show ${t.kind}`; toastEl.textContent=t.message; setTimeout(()=>{toastEl.className='toast';state.toastBusy=false;runToast();},t.duration); }
-function saveAttempt(){try{if(state.attempt)localStorage.setItem(`humanai-active-${state.subject}`,JSON.stringify(state.attempt));}catch(e){/* storage may be blocked in private or file preview */}}
-function newAttempt(){ return { id:`${state.subject}-${Date.now()}`, subject:state.subject, startedAt:new Date().toISOString(), currentIndex:0, responses:[], qualityLog:[], completed:false }; }
+async function loadLocalPackage(file,subject){
+ if(!file||!/\.zip$/i.test(file.name))throw new Error('请选择 ZIP 格式的实验材料包。');
+ const zip=await JSZip.loadAsync(file,{checkCRC32:false});
+ const entries=Object.values(zip.files).filter(f=>!f.dir&&!f.name.startsWith('__MACOSX/'));
+ const excelEntries=entries.filter(f=>/\.xlsx$/i.test(f.name));
+ let excel=excelEntries.find(f=>/呈现顺序/i.test(baseName(f.name)));
+ if(!excel&&excelEntries.length===1)excel=excelEntries[0];
+ if(!excel)throw new Error('压缩包中未能唯一识别呈现顺序 Excel。请确认 ZIP 中包含呈现顺序工作簿。');
+ const {headers,rows}=await readExcelRows(await excel.async('uint8array'));
+ if(!rows.length)throw new Error('Excel 中没有读取到有效试次。');
+ const ordered=rows.map(r=>({...r,顺序:Number(r['顺序']),时延水平:delayValue(r['时延水平']),播放文件:baseName(r['播放文件'])}))
+  .sort((a,b)=>a.顺序-b.顺序);
+ if(ordered.some((r,i)=>!Number.isFinite(r.顺序)||r.顺序!==i+1))throw new Error('Excel「顺序」必须从 1 开始连续编号，且不能缺题。');
+ if(ordered.some(r=>!DELAY_SET.includes(r.时延水平)))throw new Error('发现不属于八档时延的试次，请检查 Excel「时延水平」。');
 
+ const wavEntries=entries.filter(f=>/\.wav$/i.test(f.name));
+ const byName=new Map();
+ for(const f of wavEntries){
+  const b=baseName(f.name).toLowerCase();
+  if(byName.has(b))throw new Error(`压缩包中出现同名 WAV：${baseName(f.name)}，请检查文件夹内容。`);
+  byName.set(b,f);
+ }
+ const items=ordered.map(r=>{
+  const f=byName.get(r['播放文件'].toLowerCase());
+  if(!f)throw new Error(`第 ${r.顺序} 题找不到对应音频：${r['播放文件']}`);
+  return {...r,audioEntryName:f.name,groupKey:contentGroupKey(r['播放文件']),isPAD:r['时延水平']===-200};
+ });
+ const groups=new Map();
+ for(const item of items){if(!groups.has(item.groupKey))groups.set(item.groupKey,[]);groups.get(item.groupKey).push(item);}
+ const expected=DELAY_SET.slice().sort((a,b)=>a-b).join(',');
+ const badGroups=[];
+ for(const [key,group] of groups){
+  const actual=group.map(x=>x['时延水平']).sort((a,b)=>a-b).join(',');
+  if(group.length!==8||actual!==expected)badGroups.push({key,delays:group.map(x=>x['时延水平'])});
+ }
+ if(badGroups.length)throw new Error(`同一内容的八档时延配对检查未通过（${badGroups.length} 组）。请先核对材料，不建议开始实验。`);
+ const padCount=items.filter(x=>x.isPAD).length;
+ if(padCount!==groups.size)throw new Error(`PAD 试次数应与内容组数一致，但目前 ${padCount} 题 / ${groups.size} 组。`);
+ const signature=hashText(items.map(x=>`${x.顺序}|${x.播放文件}|${x.时延水平}`).join('\n'));
+ uploadedZip={zip,byName,fileName:file.name};
+ return {subject,items,headers,excelName:excel.name,packageName:file.name,groupCount:groups.size,padCount,signature};
+}
+
+function newAttempt(){
+ return {id:`${state.subject}-${Date.now()}`,subject:state.subject,packageSignature:state.manifest.signature,
+  packageName:state.manifest.packageName,startedAt:new Date().toISOString(),currentIndex:0,
+  responses:[],selectionEvents:[],qualityLog:[],draftAnswers:{},draftSelectionEvents:[],
+  completed:false,consentAt:'',lastSavedAt:new Date().toISOString()};
+}
+function saveAttempt(){
+ try{if(state.attempt){state.attempt.lastSavedAt=new Date().toISOString();localStorage.setItem(`bc-active-${state.subject}`,JSON.stringify(state.attempt));}}
+ catch(e){/* local storage may be unavailable; manual backup remains available */}
+}
+function clearAudioURL(){if(state.audio){state.audio.pause();state.audio.removeAttribute('src');state.audio.load();}if(state.audioUrl){URL.revokeObjectURL(state.audioUrl);state.audioUrl=null;}}
+async function getBlob(index){
+ if(state.blobCache.has(index))return state.blobCache.get(index);
+ const item=state.manifest.items[index];if(!item)throw new Error('试次索引超出范围。');
+ const entry=uploadedZip?.zip.file(item.audioEntryName);if(!entry)throw new Error(`找不到录音文件：${item.audioEntryName}`);
+ const bytes=await entry.async('uint8array');
+ if(bytes.length<44||String.fromCharCode(...bytes.slice(0,4))!=='RIFF')throw new Error(`音频文件损坏：${item['播放文件']}`);
+ const blob=new Blob([bytes],{type:'audio/wav'});state.blobCache.set(index,blob);return blob;
+}
+async function preloadIndex(index){
+ if(index>=state.manifest.items.length)return;
+ await getBlob(index);
+ if(index===state.attempt.currentIndex)state.nextAudioReady=true;
+}
 function renderLogin(error=''){
-  state.screen='login';
-  app.innerHTML=`<div class="shell narrow"><div class="brand"><div class="brand-mark">芽</div><div><div class="brand-title">人机交互体验实验</div><div class="brand-sub">Human–AI Interaction Study</div></div></div>
+ state.screen='login';state.droppedZip=null;state.droppedBackup=null;
+ app.innerHTML=`<div class="shell narrow">
+  <div class="brand"><div class="brand-mark">BC</div><div><div class="brand-title">BC 反馈性回应时机体验实验</div><div class="brand-sub">BACKCHANNEL STUDY</div></div></div>
   <section class="panel login-panel">
-    <div class="eyebrow">实验参与入口</div><h1>欢迎参加实验</h1>
-    <p class="muted">请输入您第一次实验的被试编号，并导入实验人员发送给您的录音 ZIP 压缩包。<b>材料仅在本设备浏览器中处理，不上传到网站。</b></p>
-    <form id="loginForm">
-      <label class="field-label" for="subject">被试编号</label>
-      <input id="subject" class="subject-input" placeholder="例如：JG-01" maxlength="5" autocomplete="off" autocapitalize="characters" required>
-      <div class="hint">JG-01 ～ JG-32（JG-33 为测试编号）</div>
-      <label class="field-label" for="zipFile">选择实验材料 ZIP 压缩包</label>
-      <div id="dropZone" class="zip-drop" tabindex="0" role="button">
-        <div style="font-size:28px">📁</div>
-        <b>点击选择 ZIP 文件</b>
-        <div class="hint">电脑也可以直接将 ZIP 文件拖到这里；不需要提前解压</div>
-        <div id="pickedName" class="hint"></div>
-      </div>
-      <input id="zipFile" type="file" accept=".zip,application/zip" style="display:none">
-      <div class="error-line">${esc(error)}</div>
-      <button class="btn primary full" type="submit">确认编号并读取压缩包</button>
-    </form>
-  </section><p class="footnote">建议在安静、网络稳定的环境中一次完成实验。</p></div>`;
-  const subjectInput=document.querySelector('#subject'), fileInput=document.querySelector('#zipFile'), drop=document.querySelector('#dropZone');
-  subjectInput.addEventListener('input',()=>{subjectInput.value=subjectInput.value.toUpperCase();});
-  let droppedFile=null;
-  drop.onclick=()=>fileInput.click();
-  drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}};
-  drop.ondragover=e=>{e.preventDefault();drop.classList.add('dragover');};
-  drop.ondragleave=()=>drop.classList.remove('dragover');
-  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('dragover');if(e.dataTransfer.files.length){droppedFile=e.dataTransfer.files[0];document.querySelector('#pickedName').textContent=droppedFile.name;}};
-  fileInput.onchange=()=>{droppedFile=null;document.querySelector('#pickedName').textContent=fileInput.files[0]?.name||'';};
-  document.querySelector('#loginForm').addEventListener('submit',async e=>{
-    e.preventDefault();
-    const subject=subjectInput.value.trim().toUpperCase();
-    if(!SUBJECT_RE.test(subject)){renderLogin('请输入 JG-01 至 JG-33 的有效编号。');return;}
-    const file=droppedFile||fileInput.files[0];
-    if(!file){renderLogin('请选择 ZIP 录音压缩包。');return;}
-    await beginLoad(subject,file);
-  });
+   <div class="eyebrow">实验参与入口</div><h1>欢迎参加实验</h1>
+   <p class="muted">请输入您的被试编号，并上传实验人员提供的 ZIP 材料包。网页会在本设备浏览器中读取录音和 Excel，<b>不会将 ZIP 或评分自动上传到网站。</b></p>
+   <form id="loginForm">
+    <label class="field-label" for="subject">被试编号</label>
+    <input id="subject" class="subject-input" placeholder="例如：BC-01" maxlength="12" autocomplete="off" autocapitalize="characters" required>
+    <div class="hint">编号格式：BC-01、BC-02……</div>
+    <label class="field-label">实验材料 ZIP</label>
+    <div id="dropZone" class="zip-drop" tabindex="0" role="button"><div style="font-size:28px">📦</div><b>点击选择或拖入 ZIP 压缩包</b><span class="hint">不需要提前解压；压缩包文件名不作限制</span><div id="pickedName" class="hint"></div></div>
+    <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
+    <label class="field-label" for="backupFile">如需继续上次进度，可选上传备份文件</label>
+    <input id="backupFile" type="file" accept=".json,application/json">
+    <div class="hint">如果仍在原设备和浏览器中，也会自动检查是否有未完成记录。</div>
+    <label class="field-label" for="startQuestion">恢复时从第几题开始（可选）</label>
+    <input id="startQuestion" class="subject-input" type="number" min="1" step="1" placeholder="留空则自动从备份进度继续">
+    <div class="hint">上传备份文件后，可填写备份中显示的下一题题号；留空则自动恢复。</div>
+    <div class="error-line">${esc(error)}</div>
+    <button class="btn primary full" type="submit">读取实验材料</button>
+   </form>
+  </section><p class="footnote">请在安静的环境中完成实验。建议使用双耳耳机。</p>
+ </div>`;
+ const subjectInput=$('#subject'),fileInput=$('#zipFile'),drop=$('#dropZone'),backupInput=$('#backupFile');
+ subjectInput.addEventListener('input',()=>subjectInput.value=subjectInput.value.toUpperCase());
+ drop.onclick=()=>fileInput.click();
+ drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}};
+ drop.ondragover=e=>{e.preventDefault();drop.classList.add('dragover');};
+ drop.ondragleave=()=>drop.classList.remove('dragover');
+ drop.ondrop=e=>{e.preventDefault();drop.classList.remove('dragover');if(e.dataTransfer.files.length){state.droppedZip=e.dataTransfer.files[0];$('#pickedName').textContent=state.droppedZip.name;}};
+ fileInput.onchange=()=>{state.droppedZip=null;$('#pickedName').textContent=fileInput.files[0]?.name||'';};
+ backupInput.onchange=()=>{state.droppedBackup=backupInput.files[0]||null;};
+ $('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const subject=subjectInput.value.trim().toUpperCase();
+  if(!/^BC-\d{2,}$/i.test(subject)){renderLogin('请输入 BC-01 这样的被试编号。');return;}
+  const zipFile=state.droppedZip||fileInput.files[0];if(!zipFile){renderLogin('请上传实验材料 ZIP。');return;}
+  await beginLoad(subject,zipFile,state.droppedBackup||backupInput.files[0]||null,Number($('#startQuestion').value)||null);
+ });
 }
-async function beginLoad(subject, file){
-  state.screen='loading';state.subject=subject;state.loading=true;state.loaded=0;state.loadError=null;state.instructionPage=0;
-  app.innerHTML=`<div class="shell narrow"><div class="brand"><div class="brand-mark">芽</div><div><div class="brand-title">人机交互体验实验</div><div class="brand-sub">${subject}</div></div></div><section class="panel"><div class="spinner"></div><h2>正在读取实验材料</h2><p class="muted">正在本地检查 Excel 顺序与录音题号，音频不会上传到服务器。</p></section></div>`;
-  try{
-    state.manifest=await loadLocalPackage(file,subject);
-    let existing=null;try{existing=localStorage.getItem(`humanai-active-${subject}`);}catch(e){}
-    if(existing){try{const a=JSON.parse(existing);state.attempt=(!a.completed && a.responses.length<42 && confirm('发现该编号有未完成的本机记录。\\n确定：继续上次进度；取消：重新开始一次实验。'))?a:newAttempt();}catch{state.attempt=newAttempt();}}
-    else state.attempt=newAttempt();
-    renderGuidance();
-    preloadAll();
-  }catch(err){state.loading=false;uploadedZip=null;renderLogin(err.message);}
+async function beginLoad(subject,file,backupFile,startQuestion){
+ state.subject=subject;state.screen='loading';
+ app.innerHTML=`<div class="shell narrow"><div class="brand"><div class="brand-mark">BC</div><div><div class="brand-title">BC 反馈性回应时机体验实验</div><div class="brand-sub">${subject}</div></div></div><section class="panel"><div class="spinner"></div><h2>正在读取实验材料</h2><p class="muted">正在检查呈现顺序、时延配对和录音文件，请稍候。</p></section></div>`;
+ try{
+  state.manifest=await loadLocalPackage(file,subject);
+  let restored=null;
+  if(backupFile){
+   const obj=JSON.parse(await backupFile.text());
+   const a=obj.attempt||obj;
+   if(a.subject!==subject)throw new Error('备份文件中的被试编号与当前输入不一致。');
+   if(a.packageSignature!==state.manifest.signature)throw new Error('备份文件与当前 ZIP 不是同一套材料，无法恢复。');
+   restored=a;
+   if(startQuestion && startQuestion !== (Number(a.currentIndex)||0)+1)
+    throw new Error(`备份记录的下一题是第 ${(Number(a.currentIndex)||0)+1} 题，请填写该题号，或留空自动恢复。`);
+  }else{
+   if(startQuestion)throw new Error('填写开始题号时，请同时上传对应的进度备份文件。');
+   try{
+    const raw=localStorage.getItem(`bc-active-${subject}`);
+    if(raw){
+     const a=JSON.parse(raw);
+     if(a.packageSignature===state.manifest.signature&&!a.completed&&confirm(`发现未完成记录：已完成 ${a.responses?.length||0} / ${state.manifest.items.length} 题。\\n确定继续上次进度吗？`))restored=a;
+    }
+   }catch(e){}
+  }
+  state.attempt=restored||newAttempt();
+  state.attempt.subject=subject;state.attempt.packageSignature=state.manifest.signature;
+  if(!Array.isArray(state.attempt.responses))state.attempt.responses=[];
+  if(!Array.isArray(state.attempt.selectionEvents))state.attempt.selectionEvents=[];
+  if(!Array.isArray(state.attempt.qualityLog))state.attempt.qualityLog=[];
+  state.attempt.currentIndex=Math.min(Math.max(0,Number(state.attempt.currentIndex)||0),state.manifest.items.length);
+  state.attempt.draftAnswers=state.attempt.draftAnswers||{};
+  state.instructionPage=0;
+  await preloadIndex(state.attempt.currentIndex);
+  await preloadIndex(state.attempt.currentIndex+1);
+  renderGuidance();
+ }catch(err){uploadedZip=null;renderLogin(err.message);}
 }
 function renderGuidance(){
-  state.screen='guidance';
-  const g=INSTRUCTIONS[state.instructionPage];
-  app.innerHTML=`<div class="shell"><header class="topbar"><div class="brand compact"><div class="brand-mark">芽</div><div><div class="brand-title">人机交互体验实验</div><div class="brand-sub">被试编号：${state.subject}</div></div></div><div class="load-pill"><span class="pulse"></span><span>录音材料检查</span><b>${state.loaded}/42</b></div></header><section class="progress-card"><div class="progress-head"><span>正在检查 42 段录音的文件匹配</span><b>${Math.round(state.loaded/42*100)}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${state.loaded/42*100}%"></div></div><div class="progress-foot"><span>已匹配 ${state.loaded} / 42 段录音</span><span>${state.loading?'后台加载中':'加载完成'}</span></div></section><section class="guide-layout"><aside class="guide-side"><div class="eyebrow">实验指导语</div><div class="guide-count">${state.instructionPage+1}<small> / 6</small></div><div class="guide-dots">${INSTRUCTIONS.map((_,i)=>`<span class="${i<=state.instructionPage?'active':''}"></span>`).join('')}</div><p class="muted tiny">请逐页阅读，了解评分要求。</p></aside><article class="panel guide-panel"><div class="eyebrow">第 ${state.instructionPage+1} 页 · 共 6 页</div><h1>${g.title}</h1><div class="guide-copy">${g.html}</div><div class="guide-actions">${state.instructionPage>0?'<button class="btn secondary" id="prevGuide">上一页</button>':'<span></span>'}<button class="btn primary" id="nextGuide">${state.instructionPage===5?'阅读完成':'下一页'}</button></div></article></section><div class="privacy-note">请勿关闭页面。录音文件已经在您选择的 ZIP 中，网页会在播放时自动读取，无需额外下载。</div></div>`;
-  document.querySelector('#prevGuide')?.addEventListener('click',()=>{state.instructionPage--;renderGuidance();});
-  document.querySelector('#nextGuide').addEventListener('click',()=>{if(state.instructionPage<5){state.instructionPage++;renderGuidance();}else renderReady();});
+ state.screen='guidance';const g=INSTRUCTIONS[state.instructionPage];const n=state.manifest.items.length;
+ app.innerHTML=`<div class="shell">
+  <header class="topbar"><div class="brand compact"><div class="brand-mark">BC</div><div><div class="brand-title">BC 反馈性回应时机体验实验</div><div class="brand-sub">被试编号：${esc(state.subject)}</div></div></div><div class="subject-pill">${n} 道录音 · ${state.manifest.padCount} 道情绪体验评分</div></header>
+  <section class="progress-card"><div class="progress-head"><span>实验材料检查完成</span><b>${n} / ${n}</b></div><div class="progress-track"><div class="progress-fill" style="width:100%"></div></div><div class="progress-foot"><span>已匹配全部 ${n} 段录音</span><span>八档时延配对通过</span></div></section>
+  <section class="guide-layout"><aside class="guide-side"><div><div class="eyebrow">实验指导语</div><div class="guide-count">${state.instructionPage+1}<small> / ${INSTRUCTIONS.length}</small></div></div><div class="guide-dots">${INSTRUCTIONS.map((_,i)=>`<span class="${i<=state.instructionPage?'active':''}"></span>`).join('')}</div><p class="muted tiny">请逐页阅读。</p></aside>
+   <article class="panel guide-panel"><div class="eyebrow">第 ${state.instructionPage+1} 页 · 共 ${INSTRUCTIONS.length} 页</div><h1>${g.title}</h1><div class="guide-copy">${g.html}</div>
+    <div class="guide-actions">${state.instructionPage>0?'<button class="btn secondary" id="prevGuide">上一页</button>':'<span></span>'}<button class="btn primary" id="nextGuide">${state.instructionPage===INSTRUCTIONS.length-1?'阅读完成':'下一页'}</button></div>
+   </article></section><div class="privacy-note">实验材料仅在当前设备浏览器中读取；请勿关闭页面或清理浏览器数据。</div>
+ </div>`;
+ $('#prevGuide')?.addEventListener('click',()=>{state.instructionPage--;renderGuidance();});
+ $('#nextGuide').addEventListener('click',()=>{if(state.instructionPage<INSTRUCTIONS.length-1){state.instructionPage++;renderGuidance();}else renderConsent();});
 }
-
-async function preloadAll(){
-  state.loading=true;state.loaded=0;state.loadError=null;
-  renderGuidance();
-  try{
-    if(!uploadedZip)throw new Error('尚未选择实验材料 ZIP。');
-    for(const item of state.manifest.items){
-      if(!uploadedZip.filesById.has(item.题号))throw new Error(`题号 ${item.题号} 缺少录音`);
-      state.loaded++;
-      updatePreloadProgress();
-    }
-    await getAudioBlob(state.manifest.items[state.attempt.currentIndex]);
-    state.loading=false;
-    if(state.screen==='ready')renderReady();
-    else updatePreloadProgress();
-  }catch(err){
-    state.loading=false;state.loadError=err.message;
-    updatePreloadProgress();toast(err.message,'error');
-  }
-}
-function updatePreloadProgress(){
-  const pct=Math.round(state.loaded/42*100);
-  const fill=document.querySelector('.progress-fill');
-  const bold=document.querySelector('.progress-head b');
-  const foot=document.querySelector('.progress-foot');
-  if(fill) fill.style.width=`${pct}%`;
-  if(bold) bold.textContent=`${pct}%`;
-  if(foot) foot.innerHTML=`<span>已匹配 ${state.loaded} / 42 段录音</span><span>${state.loading?'后台加载中':state.loadError?'加载失败':'加载完成'}</span>`;
-  const pill=document.querySelector('.load-pill b'); if(pill) pill.textContent=`${state.loaded}/42`;
-  const pill2=document.querySelector('.load-pill'); if(pill2 && state.loadError) pill2.title=state.loadError;
-  if(state.screen==='ready') renderReady();
+function renderConsent(){
+ state.screen='consent';
+ app.innerHTML=`<div class="shell narrow"><div class="brand"><div class="brand-mark">BC</div><div><div class="brand-title">BC 反馈性回应时机体验实验</div><div class="brand-sub">知情同意</div></div></div>
+ <section class="panel"><div class="eyebrow">参与确认</div><h1>知情同意说明</h1>
+  <p>本研究旨在了解人们对 AI 反馈性回应时机及相关体验的评价。参与任务包括收听语音录音，并根据指导语完成相应评分。</p>
+  <ul class="consent-list">
+   <li><b>自愿参与：</b>您自愿决定是否参加，也可以在实验过程中停止参与。</li>
+   <li><b>数据记录：</b>系统将记录您的评分、作答时间及必要的播放行为信息，并以被试编号进行标记。</li>
+   <li><b>数据用途：</b>实验数据用于本研究的统计分析与学术研究。请勿在结果文件中填写姓名等身份信息。</li>
+   <li><b>本地处理：</b>本网页在您的设备浏览器中读取 ZIP 材料并暂存进度；评分结果需由您下载 Excel 后交给实验人员。</li>
+  </ul>
+  <div class="callout red"><b>请认真按照指导语完成实验。</b>未按要求认真完成任务、导致数据不符合研究要求的情况，可能影响被试费的发放。</div>
+  <p class="muted">如对实验内容或参与事宜有疑问，请联系邀请您参加实验的研究人员。</p>
+  <label class="consent-check"><input id="consentCheck" type="checkbox"><span>我已阅读并理解上述说明，了解实验任务、数据记录方式及相关要求，并自愿参加本次实验。</span></label>
+  <button id="consentContinue" class="btn primary full" disabled>确认并继续</button>
+ </section></div>`;
+ $('#consentCheck').addEventListener('change',e=>$('#consentContinue').disabled=!e.target.checked);
+ $('#consentContinue').addEventListener('click',()=>{state.attempt.consentAt=new Date().toISOString();saveAttempt();renderReady();});
 }
 function renderReady(){
-  state.screen='ready';
-  const ready=state.loaded===42&&!state.loading&&!state.loadError;
-  app.innerHTML=`<div class="shell narrow"><div class="brand compact"><div class="brand-mark">芽</div><div><div class="brand-title">人机交互体验实验</div><div class="brand-sub">${state.subject}</div></div></div><section class="panel ready-panel"><div class="ready-icon">${ready?'✓':'…'}</div><h1>${ready?'实验材料已全部加载完成':'正在等待录音加载'}</h1><p class="muted">${ready?'您已完成指导语阅读，42 段录音已全部匹配，播放时会自动解压对应文件。':'请稍候，页面正在后台准备剩余录音。'}</p><div class="progress-track"><div class="progress-fill" style="width:${state.loaded/42*100}%"></div></div><p class="progress-foot">${state.loaded}/42 段录音已加载</p>${state.loadError?`<div class="callout red">${esc(state.loadError)}<br>请确认 ZIP 完整、设备空间充足后重新导入。</div>`:''}${state.loadError?'<button id="retryLoad" class="btn secondary full">重新尝试加载</button>':''}<div class="callout red exit-risk"><b>关于中途退出：</b>本实验建议一次性完成全部 42 道题。中途关闭网页、退出微信或切换设备，可能导致已完成的评分或实验进度丢失。系统会尝试自动保存，但不保证退出后一定能够恢复；如果无法恢复，您可能需要重新作答。</div><label class="risk-check"><input id="exitRisk" type="checkbox"><span>我已了解中途退出的风险，并准备开始实验。</span></label><button id="startExperiment" class="btn primary full" disabled>开始正式实验</button></section></div>`;
-  const riskCheck = document.querySelector('#exitRisk');
-  const startButton = document.querySelector('#startExperiment');
-  riskCheck.addEventListener('change',()=>{startButton.disabled=!(ready && riskCheck.checked);});
-  startButton.addEventListener('click',()=>{if(ready && riskCheck.checked)renderQuestion();});
-  document.querySelector('#retryLoad')?.addEventListener('click',()=>{state.loadError=null;preloadAll();});
+ state.screen='ready';const n=state.manifest.items.length,done=state.attempt.responses.length;
+ const resumeText=done?`已保存 ${done} 题，将从第 ${state.attempt.currentIndex+1} 题继续。`:`共 ${n} 题，材料和录音已检查完成。`;
+ app.innerHTML=`<div class="shell narrow"><div class="brand"><div class="brand-mark">BC</div><div><div class="brand-title">BC 反馈性回应时机体验实验</div><div class="brand-sub">${state.subject}</div></div></div>
+ <section class="panel"><div class="ready-icon">✓</div><h1>实验材料已准备完成</h1><p class="muted">${resumeText}每题录音会自动播放，完整播放结束后开放评分。</p>
+ <div class="summary-stats"><div><b>${n}</b><span>总题数</span></div><div><b>${state.manifest.padCount}</b><span>情绪体验评分题</span></div><div><b>${state.manifest.groupCount}</b><span>内容组</span></div></div>
+ <div class="callout green">Excel 与音频匹配成功；每组录音版本已完成配对检查。</div>
+ <button id="startExperiment" class="btn primary full">${done?'继续实验':'开始正式实验'}</button>
+ <p class="hint" style="margin-top:12px">开始后第一题将自动播放。如浏览器阻止自动播放，请点击「重新播放」。</p></section></div>`;
+ $('#startExperiment').addEventListener('click',()=>renderQuestion(true));
 }
 function currentItem(){return state.manifest.items[state.attempt.currentIndex];}
-async function getAudioBlob(item){
-  const id=item.题号;
-  if(state.audioBlobCache.has(id))return state.audioBlobCache.get(id);
-  if(state.audioBlobPromises.has(id))return state.audioBlobPromises.get(id);
-  const task=(async()=>{
-    const f=uploadedZip?.filesById.get(id);
-    if(!f)throw new Error('找不到这道题的录音，请重新导入 ZIP。');
-    const bytes=await f.async('uint8array');
-    if(bytes.length<44 || String.fromCharCode(...bytes.slice(0,4))!=='RIFF')
-      throw new Error('音频文件损坏或不是 WAV 格式。');
-    const blob=new Blob([bytes],{type:'audio/wav'});
-    state.audioBlobCache.set(id,blob);
-    return blob;
-  })();
-  state.audioBlobPromises.set(id,task);
-  try{return await task;}finally{state.audioBlobPromises.delete(id);}
+function isPadItem(item){return item.isPAD;}
+function requiredScales(item){return item.isPAD?SCALE:SCALE.filter(q=>CORE_KEYS.includes(q.key));}
+function renderQuestion(userGesture=false){
+ const index=state.attempt.currentIndex,n=state.manifest.items.length;
+ if(index>=n){finishAttempt();return;}
+ state.currentAnswers={...(state.attempt.draftAnswers||{})};
+ state.currentSelectionEvents=[...(state.attempt.draftSelectionEvents||[])];
+ state.playedToEnd=false;state.playCount=0;state.firstPlayStartedAt='';state.firstPlayEndedAt='';
+ state.ratingOpenedAt='';state.ratingStartMs=null;state.nextAudioReady=(index+1>=n)||state.blobCache.has(index+1);
+ const item=currentItem(),needed=requiredScales(item);
+ const padHint=item.isPAD?'<span class="subject-pill">本题含情绪体验评分</span>':'';
+ app.innerHTML=`<div class="shell">
+  <header class="topbar"><div class="brand compact"><div class="brand-mark">BC</div><div><div class="brand-title">BC 反馈性回应时机体验实验</div><div class="brand-sub">${state.subject}</div></div></div><div class="question-progress">第 <b>${index+1}</b> / ${n} 题</div></header>
+  <section class="panel audio-panel">
+   <div class="audio-head"><div><div class="eyebrow">请完整听取本题录音</div><h2>第 ${index+1} 题</h2><div class="muted">请留意 BC 反馈性回应出现的时机和对表达的影响。</div></div><div class="audio-controls"><button id="replayAudio" class="btn secondary small" disabled>重复播放</button>${padHint}</div></div>
+   <div class="audio-progress"><div class="progress-track"><div id="audioProgress" class="progress-fill" style="width:0%"></div></div><div class="progress-foot"><span id="audioStatus">正在准备录音…</span><span id="audioClock">--:--</span></div></div>
+   <audio id="audioElement" preload="auto"></audio>
+  </section>
+  <div class="rating-head"><div><div class="eyebrow">本题评分</div><h2>请根据实际体验进行评价</h2></div><div id="ratingLock" class="lock-note">请先完整听完录音，评分随后开放</div></div>
+  <section id="ratings" class="ratings-grid">${needed.map((q,i)=>ratingCard(q,i)).join('')}</section>
+  <div class="bottom-actions"><span class="tiny muted">已完成 <b id="answeredCount">0</b> / ${needed.length} 项</span><div class="action-group"><button id="backupProgress" class="btn ghost small" type="button">备份进度</button><button id="exportPartial" class="btn ghost small" type="button">导出本阶段结果</button><button id="nextQuestion" class="btn primary" disabled>${index===n-1?'完成实验':'提交并进入下一题'}</button></div></div>
+ </div>`;
+ const audio=$('#audioElement');state.audio=audio;
+ const blob=state.blobCache.get(index);
+ if(blob){
+  state.audioUrl=URL.createObjectURL(blob);audio.src=state.audioUrl;audio.load();
+ }else{
+  $('#audioStatus').textContent='正在准备录音…';
+  getBlob(index).then(b=>{
+   if(state.attempt.currentIndex!==index)return;
+   state.audioUrl=URL.createObjectURL(b);audio.src=state.audioUrl;audio.load();
+   if(userGesture)return audio.play();
+  }).then(()=>{
+   if(state.attempt.currentIndex===index){$('#audioStatus').textContent='正在自动播放';$('#replayAudio').disabled=false;}
+  }).catch(e=>toast(`录音读取失败：${e.message}`,'error',5000));
+ }
+ // Preload the next trial while this recording plays and is rated.
+ if(index+1<n){
+  preloadIndex(index+1).then(()=>{if(state.attempt.currentIndex===index){state.nextAudioReady=true;updateNextButton();}})
+   .catch(e=>toast(`下一题录音准备失败：${e.message}`,'error',5000));
+ }
+ audio.addEventListener('play',()=>{
+  state.playCount++;
+  if(!state.firstPlayStartedAt)state.firstPlayStartedAt=new Date().toISOString();
+  saveDraftState();
+  $('#audioStatus').textContent=state.playedToEnd?'正在重复播放':'正在播放';
+  $('#replayAudio').disabled=false;
+ });
+ audio.addEventListener('timeupdate',()=>{
+  if(audio.duration){
+   $('#audioProgress').style.width=`${Math.min(100,audio.currentTime/audio.duration*100)}%`;
+   $('#audioClock').textContent=`${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+  }
+ });
+ audio.addEventListener('ended',()=>{
+  if(!state.playedToEnd){
+   state.playedToEnd=true;state.firstPlayEndedAt=new Date().toISOString();
+   state.ratingOpenedAt=new Date().toISOString();state.ratingStartMs=Date.now();
+   $('#ratingLock').textContent='录音完整播放结束，可以开始评分';
+   $('#ratingLock').classList.add('unlocked');
+   document.querySelectorAll('.rating-input').forEach(x=>{x.disabled=false;x.checked=Number(state.currentAnswers[x.name])===Number(x.value);});
+   $('#audioStatus').textContent='播放完成';$('#replayAudio').disabled=false;
+   $('#answeredCount').textContent=Object.keys(state.currentAnswers).length;
+   updateNextButton();saveDraftState();
+  }else $('#audioStatus').textContent='重复播放结束';
+ });
+ $('#replayAudio').addEventListener('click',async()=>{
+  try{audio.currentTime=0;await audio.play();}catch(e){toast(`重复播放失败：${e.message}`,'error');}
+ });
+ if(blob && userGesture){
+  const p=audio.play();
+  if(p&&p.then)p.then(()=>{$('#audioStatus').textContent='正在自动播放';}).catch(()=>{
+   $('#audioStatus').textContent='自动播放未启动，请点击「重复播放」';$('#replayAudio').disabled=false;
+  });
+ }
+ $('#backupProgress').addEventListener('click',downloadProgressBackup);
+ $('#exportPartial').addEventListener('click',()=>downloadResultsExcel(true));
+ $('#nextQuestion').addEventListener('click',submitQuestion);
+ document.querySelectorAll('.rating-input').forEach(input=>input.addEventListener('change',onRatingChange));
+ updateAnsweredCount();updateNextButton();
+}
+function ratingCard(q,index){
+ return `<article class="rating-card"><div class="rating-title"><span class="rating-code">${q.key}</span><b>${q.title}</b></div>
+  <div class="scale-anchors"><span>1　${q.left}</span><span>4　${q.mid}</span><span>7　${q.right}</span></div>
+  <div class="scale-row">${q.labels.map((label,i)=>`<label class="scale-option"><input class="rating-input" type="radio" name="${q.key}" value="${i+1}" disabled><span class="scale-number">${i+1}</span><span class="scale-label">${label}</span></label>`).join('')}</div></article>`;
+}
+function updateAnsweredCount(){
+ const needed=requiredScales(currentItem());const count=needed.filter(q=>state.currentAnswers[q.key]!==undefined&&state.currentAnswers[q.key]!==null&&state.currentAnswers[q.key]!=='').length;
+ const el=$('#answeredCount');if(el)el.textContent=count;
 }
 function updateNextButton(){
-  const next=document.querySelector('#nextQuestion');
-  if(next)next.disabled=Object.keys(state.currentAnswers).length!==8 || !state.nextAudioReady;
+ const next=$('#nextQuestion');if(!next)return;
+ const needed=requiredScales(currentItem());
+ const done=needed.every(q=>Number.isFinite(Number(state.currentAnswers[q.key])));
+ next.disabled=!state.playedToEnd||!done||!state.nextAudioReady;
 }
-function renderQuestion(){
-  if(state.attempt.currentIndex>=42){finishAttempt();return;}
-  state.currentAnswers={...(state.attempt.draftAnswers||{})};state.firedRules=new Set();state.played=false;state.ratingStart=null;
-  const item=currentItem();
-  app.innerHTML=`<div class="shell"><header class="topbar"><div class="brand compact"><div class="brand-mark">芽</div><div><div class="brand-title">人机交互体验实验</div><div class="brand-sub">${state.subject}</div></div></div><div class="question-progress">第 <b>${state.attempt.currentIndex+1}</b> / 42 题</div></header><section class="panel audio-panel"><div><div class="eyebrow">请认真体验本题的人机交流</div><h2>第 ${state.attempt.currentIndex+1} 题</h2><p class="muted">请认真听取完整录音。评分开放后，您可以开始选择分数；评分时也请继续听完本题内容。</p></div><div class="audio-controls"><button id="replayAudio" class="btn secondary small" disabled>重新播放</button></div><div class="audio-progress"><div class="progress-track"><div id="audioProgress" class="progress-fill"></div></div><div class="progress-foot"><span id="audioStatus">尚未播放</span><span id="audioClock">--:--</span></div></div><audio id="audioElement" preload="auto"></audio></section><section class="rating-head"><div><div class="eyebrow">请根据刚才的交流体验完成评分</div><h2>请根据刚才的交流体验评分</h2></div><div id="ratingLock" class="lock-note">请先听取录音，稍后即可开始评分</div></section><section id="ratings" class="ratings-grid">${SCALE.map((q,i)=>ratingCard(q,i)).join('')}</section><div class="bottom-actions"><span class="muted tiny">已完成 <b id="answeredCount">0</b> / 8 项</span><div class="action-group"><button id="backupResults" class="btn secondary small" type="button">备份</button><button id="nextQuestion" class="btn primary" disabled>${state.attempt.currentIndex===41?'完成实验':'提交并进入下一题'}</button></div></div></div>`;
-  const audio=document.querySelector('#audioElement');state.audio=audio;
-  function unlockRatings(message='可以开始评分，请继续认真听完本题录音'){
-    const lock=document.querySelector('#ratingLock');
-    if(!lock || state.played)return;
-    state.played=true;
-    state.ratingStart=Date.now();
-    lock.textContent=message;
-    lock.classList.add('unlocked');
-    document.querySelectorAll('.rating-input').forEach(x=>{
-      x.disabled=false;
-      x.checked=Number(state.currentAnswers[x.name])===Number(x.value);
-    });
-    const count=document.querySelector('#answeredCount');
-    if(count)count.textContent=Object.keys(state.currentAnswers).length;
-    updateNextButton();
-    const replay=document.querySelector('#replayAudio');
-    if(replay)replay.disabled=false;
-  }
-  audio.addEventListener('timeupdate',()=>{
-    if(audio.duration){
-      const progress=document.querySelector('#audioProgress');
-      const clock=document.querySelector('#audioClock');
-      if(progress)progress.style.width=`${audio.currentTime/audio.duration*100}%`;
-      if(clock)clock.textContent=`${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
-      if(!state.played && audio.currentTime>=audio.duration*0.5)unlockRatings();
-    }
-  });
-  audio.addEventListener('ended',()=>{
-    unlockRatings('录音播放结束，可以开始评分');
-    const status=document.querySelector('#audioStatus');
-    if(status)status.textContent='播放完成';
-  });
-  // Prepare the next WAV in the background while this question is being played/rated.
-  const thisIndex=state.attempt.currentIndex;
-  const nextIndex=thisIndex+1;
-  state.nextAudioReady=nextIndex>=state.manifest.items.length;
-  if(nextIndex<state.manifest.items.length){
-    getAudioBlob(state.manifest.items[nextIndex]).then(()=>{
-      if(state.attempt.currentIndex===thisIndex){
-        state.nextAudioReady=true;
-        updateNextButton();
-      }
-    }).catch(e=>{
-      if(state.attempt.currentIndex===thisIndex)toast(`下一题录音准备失败：${e.message}`,'error');
-    });
-  }
-
-  // Current audio is already prepared before the Start/Next button click.
-  // Calling play() synchronously here preserves the browser's user-activation permission.
-  const currentBlob=state.audioBlobCache.get(item.题号);
-  if(currentBlob){
-    state.audioUrl=URL.createObjectURL(currentBlob);
-    audio.src=state.audioUrl;
-    audio.load();
-    const playPromise=audio.play();
-    document.querySelector('#replayAudio').disabled=false;
-    if(playPromise && typeof playPromise.then==='function'){
-      playPromise.then(()=>{
-        const status=document.querySelector('#audioStatus');
-        if(status)status.textContent='正在自动播放';
-      }).catch(()=>{
-        const status=document.querySelector('#audioStatus');
-        if(status)status.textContent='自动播放未启动，请点击「重新播放」';
-      });
-    }
-  }else{
-    const status=document.querySelector('#audioStatus');
-    if(status)status.textContent='正在准备录音…';
-    getAudioBlob(item).then(blob=>{
-      if(state.attempt.currentIndex!==thisIndex)return;
-      state.audioUrl=URL.createObjectURL(blob);
-      audio.src=state.audioUrl;
-      audio.load();
-      return audio.play();
-    }).then(()=>{
-      const status=document.querySelector('#audioStatus');
-      if(status)status.textContent='正在自动播放';
-      document.querySelector('#replayAudio').disabled=false;
-    }).catch(e=>toast(`录音无法自动播放：${e.message}`,'error'));
-  }
-
-  document.querySelector('#replayAudio').addEventListener('click',async()=>{
-    try{
-      if(!audio.src && state.audioUrl)audio.src=state.audioUrl;
-      audio.currentTime=0;
-      await audio.play();
-      const status=document.querySelector('#audioStatus');
-      if(status)status.textContent='正在重新播放';
-    }catch(e){toast(`重新播放失败：${e.message}`,'error');}
-  });
-  document.querySelector('#backupResults').addEventListener('click',()=>downloadResults('backup'));
-  document.querySelector('#nextQuestion').addEventListener('click',submitQuestion);
-  document.querySelectorAll('.rating-input').forEach(input=>input.addEventListener('change',onRatingChange));
+function saveDraftState(){
+ if(!state.attempt)return;
+ state.attempt.draftAnswers={...state.currentAnswers};
+ state.attempt.draftSelectionEvents=[...state.currentSelectionEvents];
+ state.attempt.currentPlayback={playedToEnd:state.playedToEnd,playCount:state.playCount,firstPlayStartedAt:state.firstPlayStartedAt,firstPlayEndedAt:state.firstPlayEndedAt,ratingOpenedAt:state.ratingOpenedAt};
+ saveAttempt();
 }
-function ratingCard(q,index){return `<article class="rating-card"><div class="rating-title"><span class="rating-code">${q.key}</span><b>${q.title}</b></div><div class="scale-row">${q.labels.map((label,i)=>`<label class="scale-option"><input class="rating-input" type="radio" name="${q.key}" value="${i+1}" disabled><span class="scale-number">${i+1}</span><span class="scale-label">${label}</span></label>`).join('')}</div></article>`;}
 function onRatingChange(e){
-  const key=e.target.name, value=Number(e.target.value);state.currentAnswers[key]=value;
-  state.attempt.draftAnswers={...state.currentAnswers};saveAttempt();
-  const count=Object.keys(state.currentAnswers).length;document.querySelector('#answeredCount').textContent=count;
-  updateNextButton();
-  const item=currentItem();
-  if(key==='R1' && Number(item.时延水平)===-600 && value>=4 && !state.firedRules.has('R1')){state.firedRules.add('R1');recordQuality('R1_时延提醒',`时延为 -600 ms，R1=${value}`);toast('请重新回想 AI 开始回应的时间，认真判断回应时机是否合适。','warning',2000);}
-  const emotionScene=String(item.场景类型||'');
-  if(key==='R8' && emotionScene.includes('快乐') && value<=4 && !state.firedRules.has('R8_HAPPY')){state.firedRules.add('R8_HAPPY');recordQuality('R8_快乐场景提醒',`快乐场景，R8=${value}（预期为愉悦方向，提醒复核）`);toast('这是快乐场景，请结合刚才的交流内容和真实感受，确认愉悦度评分。','warning',2000);}
-  const negativeEmotion=['悲伤','愤怒','恐惧','厌恶'].find(label=>emotionScene.includes(label));
-  if(key==='R8' && negativeEmotion && value>=5 && !state.firedRules.has('R8_NEGATIVE')){state.firedRules.add('R8_NEGATIVE');recordQuality(`R8_${negativeEmotion}场景提醒`,`${negativeEmotion}场景，R8=${value}（预期为不愉快方向，提醒复核）`);toast(`这是${negativeEmotion}场景，请结合刚才的交流内容和真实感受，确认愉悦度评分。`,'warning',2000);}
+ const key=e.target.name,value=Number(e.target.value),now=Date.now();
+ const prev=state.currentSelectionEvents.length?state.currentSelectionEvents[state.currentSelectionEvents.length-1]:null;
+ const interval=prev?now-prev.timestampMs:null;
+ const ev={subject:state.subject,order:state.attempt.currentIndex+1,scale:key,value,timestamp:new Date(now).toISOString(),timestampMs:now,intervalMs:interval};
+ state.currentSelectionEvents.push(ev);
+ state.currentAnswers[key]=value;
+ saveDraftState();updateAnsweredCount();updateNextButton();
 }
-function recordQuality(rule,detail){state.attempt.qualityLog.push({题序:state.attempt.currentIndex+1,题号:currentItem().题号,规则:rule,详情:detail,时间:new Date().toISOString()});saveAttempt();}
 function submitQuestion(){
-  const item=currentItem();const scores={...state.currentAnswers};const elapsed=state.ratingStart?((Date.now()-state.ratingStart)/1000):null;
-  const vals=SCALE.map(q=>scores[q.key]);
-  if(elapsed!==null&&elapsed<7){recordQuality('作答过快',`评分开放后 ${elapsed.toFixed(2)} 秒完成评分`);toast('评分过快，请认真填写！','warning',2300);}
-  if(vals.every(v=>v===vals[0])){recordQuality('单题八项评分完全相同',`八项评分均为 ${vals[0]} 分`);toast('请检查您的评分：本题所有评分项目选择了相同分值，请确认是否符合真实体验。','warning',3000);}
-  const previous=state.attempt.responses.slice(-2);
-  if(previous.length===2 && previous.every(r=>SCALE.every(q=>r[q.key]===scores[q.key]))){recordQuality('连续三题评分模式完全相同','连续三题的八项评分组合完全一致');toast('请注意：您连续多题选择了完全相同的评分组合。请根据每段录音的实际体验独立评分。','error',4200);}
-  state.attempt.responses.push({...item,...scores,作答秒数:elapsed===null?'':Number(elapsed.toFixed(2)),录音文件:item.audioFilename,完成时间:new Date().toISOString()});
-  state.attempt.draftAnswers={};
-  state.attempt.currentIndex++;saveAttempt();state.audio?.pause();if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioUrl=null;state.audioBlobCache.delete(item.题号);
-  renderQuestion();
+ const item=currentItem(),needed=requiredScales(item);
+ if(!state.playedToEnd||!needed.every(q=>Number.isFinite(Number(state.currentAnswers[q.key]))))return;
+ const now=Date.now(),elapsed=state.ratingStartMs?(now-state.ratingStartMs)/1000:null;
+ const scores={};needed.forEach(q=>scores[q.key]=Number(state.currentAnswers[q.key]));
+ const intervals=state.currentSelectionEvents.map(e=>e.intervalMs).filter(v=>Number.isFinite(v));
+ const rapidCount=intervals.filter(v=>v<RAPID_INTERVAL_MS).length;
+ const corePattern=CORE_KEYS.map(k=>scores[k]).join('-');
+ const previous=state.attempt.responses.slice(-1)[0];
+ const sameRun=previous&&previous.corePattern===corePattern?(previous.sameCoreRun||1)+1:1;
+ const flags=[];
+ if(elapsed!==null&&elapsed<FAST_ITEM_SECONDS){flags.push('单题评分时间过短');state.attempt.qualityLog.push({order:item.顺序,indicator:'单题评分时间',detail:`${elapsed.toFixed(2)} 秒（阈值 < ${FAST_ITEM_SECONDS} 秒）`});}
+ if(rapidCount){flags.push('存在快速连续点击');state.attempt.qualityLog.push({order:item.顺序,indicator:'单项选择间隔',detail:`${rapidCount} 次间隔小于 ${RAPID_INTERVAL_MS} ms`});}
+ if(sameRun>=SAME_PATTERN_RUN&&sameRun===SAME_PATTERN_RUN){flags.push('连续相同评分组合');state.attempt.qualityLog.push({order:item.顺序,indicator:'连续相同评分组合',detail:`R12/R5/R3 连续 ${sameRun} 题组合相同`});}
+ const response={
+  ...item,...scores,被试编号:state.subject,内容组编号:item.groupKey,
+  是否PAD题:item.isPAD?'是':'否',完整播放:state.playedToEnd?'是':'否',
+  播放次数:state.playCount,首次播放开始时间:state.firstPlayStartedAt,首次播放结束时间:state.firstPlayEndedAt,
+  评分开放时间:state.ratingOpenedAt,评分提交时间:new Date(now).toISOString(),
+  单题评分秒数:elapsed===null?'':Number(elapsed.toFixed(3)),
+  评分选择间隔ms:intervals.join(';'),快速点击次数:rapidCount,
+  corePattern,sameCoreRun:sameRun,质检标记:flags.join('；'),
+  selectionEvents:state.currentSelectionEvents.map(e=>({...e,timestampMs:undefined}))
+ };
+ state.attempt.selectionEvents.push(...state.currentSelectionEvents.map(e=>({...e,timestampMs:undefined})));
+ state.attempt.responses.push(response);
+ state.attempt.currentIndex++;
+ state.attempt.draftAnswers={};state.attempt.draftSelectionEvents=[];delete state.attempt.currentPlayback;
+ saveAttempt();
+ clearAudioURL();
+ state.currentAnswers={};state.currentSelectionEvents=[];state.playedToEnd=false;
+ state.blobCache.delete(state.attempt.currentIndex-1);
+ renderQuestion(true);
 }
-function fmt(s){if(!Number.isFinite(s))return '--:--';return `${Math.floor(s/60).toString().padStart(2,'0')}:${Math.floor(s%60).toString().padStart(2,'0')}`;}
+function fmt(seconds){if(!Number.isFinite(seconds))return '--:--';return `${Math.floor(seconds/60).toString().padStart(2,'0')}:${Math.floor(seconds%60).toString().padStart(2,'0')}`;}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function downloadProgressBackup(){
+ saveDraftState();
+ const payload={format:'BC-experiment-progress-v1',subject:state.subject,packageSignature:state.manifest.signature,packageName:state.manifest.packageName,attempt:state.attempt,exportedAt:new Date().toISOString()};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ downloadBlob(blob,`${state.subject}-progress-backup.json`);
+ toast('进度备份已生成，请妥善保存。','success');
+}
+function dominantScoreStats(){
+ const vals=[];for(const r of state.attempt.responses){for(const k of [...CORE_KEYS,...(r.isPAD?PAD_KEYS:[])])if(Number.isFinite(Number(r[k])))vals.push(Number(r[k]));}
+ if(!vals.length)return {score:'',count:0,ratio:0};
+ const counts=new Map();vals.forEach(v=>counts.set(v,(counts.get(v)||0)+1));
+ const [score,count]=[...counts.entries()].sort((a,b)=>b[1]-a[1])[0];
+ return {score,count,ratio:count/vals.length,total:vals.length};
+}
+function qcSummary(){
+ const responses=state.attempt.responses,n=state.manifest.items.length;
+ const notPlayed=responses.filter(r=>r.完整播放!=='是').length;
+ const fast=responses.filter(r=>Number(r.单题评分秒数)!==0&&Number(r.单题评分秒数)<FAST_ITEM_SECONDS);
+ const rapid=state.attempt.selectionEvents.filter(e=>Number(e.intervalMs)<RAPID_INTERVAL_MS);
+ const repeated=responses.filter(r=>Number(r.sameCoreRun)>=SAME_PATTERN_RUN);
+ const fixed=dominantScoreStats();
+ return [
+  {indicator:'完整播放',threshold:'每题至少完整播放一次',count:notPlayed,detail:notPlayed?`未完整播放 ${notPlayed} 题`:'所有已提交题目均完整播放'},
+  {indicator:'单题评分时间',threshold:`少于 ${FAST_ITEM_SECONDS} 秒标记`,count:fast.length,detail:fast.map(r=>`第${r.顺序}题 ${r.单题评分秒数}s`).join('；')||'无'},
+  {indicator:'单项选择间隔',threshold:`少于 ${RAPID_INTERVAL_MS} ms 标记`,count:rapid.length,detail:rapid.map(e=>`第${e.order}题 ${e.scale} ${Math.round(e.intervalMs)}ms`).join('；')||'无'},
+  {indicator:'连续相同评分组合',threshold:`R12/R5/R3 连续 ${SAME_PATTERN_RUN} 题相同标记`,count:repeated.length,detail:repeated.map(r=>`第${r.顺序}题（连续${r.sameCoreRun}题）`).join('；')||'无'},
+  {indicator:'极端固定作答',threshold:`同一分值占全部评分 ≥ ${Math.round(FIXED_SCORE_RATIO*100)}% 标记`,count:fixed.ratio>=FIXED_SCORE_RATIO?1:0,detail:fixed.total?`最常用分值=${fixed.score}；${fixed.count}/${fixed.total}（${(fixed.ratio*100).toFixed(1)}%）`:'尚无评分数据'}
+ ];
+}
+function xmlEsc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function worksheetXML(headers,rows){
+ const all=[headers,...rows];let xmlRows='';
+ for(let ri=0;ri<all.length;ri++){
+  const row=all[ri]||[];let cells='';
+  for(let ci=0;ci<headers.length;ci++){
+   let val=row[ci];if(val===undefined||val===null||val==='')continue;
+   const ref=colName(ci)+(ri+1);
+   if(typeof val==='number'&&Number.isFinite(val))cells+=`<c r="${ref}"><v>${val}</v></c>`;
+   else cells+=`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(val)}</t></is></c>`;
+  }
+  xmlRows+=`<row r="${ri+1}">${cells}</row>`;
+ }
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${colName(headers.length-1)}${all.length}"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><sheetData>${xmlRows}</sheetData></worksheet>`;
+}
+async function makeXlsx(sheets,filename){
+ const z=new JSZip();
+ z.file('[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`);
+ z.file('_rels/.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
+ z.file('xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xmlEsc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`);
+ z.file('xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}</Relationships>`);
+ sheets.forEach((s,i)=>z.file(`xl/worksheets/sheet${i+1}.xml`,worksheetXML(s.headers,s.rows)));
+ const blob=await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',compression:'DEFLATE',compressionOptions:{level:5}});
+ downloadBlob(blob,filename);
+}
+function buildResultSheets(partial=false){
+ const responses=state.attempt.responses;
+ const trialHeaders=['被试编号','顺序','场景类型','大类场景类型','认知负荷水平','时延水平','播放文件','时长','内容组编号','是否PAD题','完整播放','播放次数','首次播放开始时间','首次播放结束时间','评分开放时间','评分提交时间','单题评分秒数','R12','R5','R3','R8','R9','R10','快速点击次数','连续相同评分组合题数','质检标记'];
+ const trialRows=responses.map(r=>trialHeaders.map(h=>{
+  if(h==='被试编号')return state.subject;
+  if(h==='内容组编号')return r.内容组编号;
+  if(h==='是否PAD题')return r.是否PAD题;
+  if(h==='完整播放')return r.完整播放;
+  if(h==='播放次数')return r.播放次数;
+  if(h==='首次播放开始时间')return r.首次播放开始时间;
+  if(h==='首次播放结束时间')return r.首次播放结束时间;
+  if(h==='评分开放时间')return r.评分开放时间;
+  if(h==='评分提交时间')return r.评分提交时间;
+  if(h==='单题评分秒数')return r.单题评分秒数;
+  if(h==='快速点击次数')return r.快速点击次数;
+  if(h==='连续相同评分组合题数')return r.sameCoreRun;
+  if(h==='质检标记')return r.质检标记;
+  return r[h]??'';
+ }));
+ if(partial&&state.attempt.currentIndex<state.manifest.items.length){
+  const item=currentItem(),draft=state.currentAnswers||{},row={...item,...draft};
+  trialRows.push(trialHeaders.map(h=>h==='被试编号'?state.subject:h==='内容组编号'?item.groupKey:h==='是否PAD题'?(item.isPAD?'是':'否'):h==='完整播放'?(state.playedToEnd?'是':'否'):h==='播放次数'?state.playCount:h==='质检标记'?'当前题未提交':row[h]??''));
+ }
+ const padHeaders=['被试编号','内容组编号','对应试次顺序','场景类型','时延水平','播放文件','R8 愉悦度','R9 唤醒度','R10 支配度'];
+ const padRows=responses.filter(r=>r.是否PAD题==='是').map(r=>[state.subject,r.内容组编号,r.顺序,r.场景类型,r.时延水平,r.播放文件,r.R8??'',r.R9??'',r.R10??'']);
+ const qc=qcSummary();
+ const qcHeaders=['质检指标','判定阈值/规则','标记数量','详情'];
+ const qcRows=qc.map(x=>[x.indicator,x.threshold,x.count,x.detail]);
+ const detailHeaders=['试次顺序','质检指标','详情'];
+ const detailRows=state.attempt.qualityLog.map(x=>[x.order,x.indicator,x.detail]);
+ const selectionHeaders=['被试编号','试次顺序','评分项目','选择分值','选择时间','与上一次选择间隔(ms)','是否快速点击'];
+ const selectionRows=state.attempt.selectionEvents.map(e=>[state.subject,e.order,e.scale,e.value,e.timestamp,e.intervalMs??'',Number(e.intervalMs)<RAPID_INTERVAL_MS?'是':'否']);
+ const infoHeaders=['项目','记录'];
+ const infoRows=[
+  ['被试编号',state.subject],['ZIP 文件名',state.manifest.packageName],['呈现顺序 Excel',state.manifest.excelName],
+  ['开始时间',state.attempt.startedAt],['导出时间',new Date().toISOString()],['完成时间',state.attempt.completedAt||''],
+  ['总试次数',state.manifest.items.length],['内容组数',state.manifest.groupCount],['PAD 评分次数',state.manifest.padCount],
+  ['已提交题数',responses.length],['是否完成',state.attempt.completed?'是':'否'],
+  ['PAD 规则','每组内容仅在 -200 ms 版本评价一次 R8、R9、R10'],
+  ['计分方向','全部按原始方向计分，不进行反向计分'],
+  ['质检说明','质检仅作研究人员复核，不自动删除或判定被试无效']
+ ];
+ return [
+  {name:'Trial_Ratings',headers:trialHeaders,rows:trialRows},
+  {name:'PAD_Ratings',headers:padHeaders,rows:padRows},
+  {name:'Quality_Control',headers:qcHeaders,rows:qcRows},
+  {name:'Quality_Details',headers:detailHeaders,rows:detailRows},
+  {name:'Selection_Intervals',headers:selectionHeaders,rows:selectionRows},
+  {name:'Experiment_Info',headers:infoHeaders,rows:infoRows}
+ ];
+}
+async function downloadResultsExcel(partial=false){
+ try{
+  const sheets=buildResultSheets(partial);
+  const name=partial?`${state.subject}-阶段结果.xlsx`:`${state.subject}-results.xlsx`;
+  await makeXlsx(sheets,name);toast('Excel 已生成，请确认下载完成。','success');
+ }catch(e){toast(`Excel 导出失败：${e.message}`,'error',5000);}
+}
 function finishAttempt(){
-  state.attempt.completed=true;state.attempt.completedAt=new Date().toISOString();saveAttempt();
-  app.innerHTML=`<div class="shell narrow"><div class="brand compact"><div class="brand-mark">芽</div><div><div class="brand-title">人机交互体验实验</div><div class="brand-sub">${state.subject}</div></div></div><section class="panel ready-panel"><div class="ready-icon">✓</div><h1>感谢您完成全部实验！</h1><p class="muted">您已完成 42 道题目。请点击下方按钮导出评分结果，并将 Excel 文件发送给实验人员。</p><div class="summary-stats"><div><b>42</b><span>已完成题目</span></div><div><b>8</b><span>每题评分项</span></div><div><b>${state.attempt.qualityLog.length}</b><span>提醒记录</span></div></div><button id="downloadResults" class="btn primary full">下载 ${state.subject}-results.xlsx</button><p class="hint">请确认文件已成功下载，并妥善保存。</p></section></div>`;
-  document.querySelector('#downloadResults').addEventListener('click',downloadResults);
+ state.attempt.completed=true;state.attempt.completedAt=new Date().toISOString();state.attempt.draftAnswers={};saveAttempt();
+ const n=state.manifest.items.length,done=state.attempt.responses.length,qc=qcSummary(),flags=qc.filter(x=>x.count>0).length;
+ clearAudioURL();
+ app.innerHTML=`<div class="shell narrow"><div class="brand"><div class="brand-mark">BC</div><div><div class="brand-title">BC 反馈性回应时机体验实验</div><div class="brand-sub">${state.subject}</div></div></div>
+ <section class="panel"><div class="ready-icon">✓</div><h1>感谢您完成本次实验！</h1><p class="muted">您已完成全部 ${n} 道题。请下载最终评分结果，并按实验人员要求提交。</p>
+ <div class="summary-stats"><div><b>${done}/${n}</b><span>已完成题目</span></div><div><b>${state.manifest.padCount}</b><span>情绪体验评分组</span></div><div><b>${flags}</b><span>有标记的质检项</span></div></div>
+ <button id="downloadFinal" class="btn primary full">下载 ${state.subject}-results.xlsx</button>
+ <button id="downloadBackupFinal" class="btn secondary full" style="margin-top:9px">下载进度备份 JSON</button>
+ <p class="hint" style="margin-top:12px">请确认 Excel 已成功下载，并妥善保存。</p></section></div>`;
+ $('#downloadFinal').addEventListener('click',()=>downloadResultsExcel(false));
+ $('#downloadBackupFinal').addEventListener('click',downloadProgressBackup);
 }
-async function downloadResults(exportType='final'){
-  try{
-    const isBackup=exportType==='backup';
-    const headers=[...state.manifest.headers];
-    for(const col of ['录音文件','作答秒数','完成时间','作答状态'])if(!headers.includes(col))headers.push(col);
-    const results=state.attempt.responses.map(r=>{
-      const row={};
-      for(const h of headers)row[h]=r[h]??'';
-      row['作答状态']='已提交';
-      return row;
-    });
-    if(isBackup && state.attempt.currentIndex<state.manifest.items.length){
-      const draft=state.currentAnswers||{};
-      if(Object.keys(draft).length>0){
-        const item=currentItem();
-        const row={};
-        for(const h of headers)row[h]=item[h]??'';
-        for(const q of SCALE)row[q.key]=draft[q.key]??'';
-        row['录音文件']=item.audioFilename||'';
-        row['作答秒数']=state.ratingStart?Number(((Date.now()-state.ratingStart)/1000).toFixed(2)):'';
-        row['完成时间']='';
-        row['作答状态']='当前题（未提交）';
-        results.push(row);
-      }
-    }
-    const qualityHeaders=['题序','题号','规则','详情','时间'];
-    const qualityRows=state.attempt.qualityLog.length?state.attempt.qualityLog:[{规则:'本次实验未触发质量提醒'}];
-    const recordHeaders=['被试编号','实验编号','导出类型','开始时间','导出时间','完成时间','已提交题数','当前题序','当前题已选评分项'];
-    const record=[{
-      被试编号:state.subject,
-      实验编号:state.attempt.id,
-      导出类型:isBackup?'中途备份':'最终结果',
-      开始时间:state.attempt.startedAt,
-      导出时间:new Date().toISOString(),
-      完成时间:state.attempt.completedAt||'',
-      已提交题数:state.attempt.responses.length,
-      当前题序:state.attempt.currentIndex<42?state.attempt.currentIndex+1:'',
-      当前题已选评分项:isBackup?Object.keys(state.currentAnswers||{}).length:0
-    }];
-    const stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);
-    const filename=isBackup?`${state.subject}-backup-${stamp}.xlsx`:`${state.subject}-results.xlsx`;
-    await downloadExcel([
-      {name:'评分结果',headers,rows:results},
-      {name:'Quality_Log',headers:qualityHeaders,rows:qualityRows},
-      {name:'实验记录',headers:recordHeaders,rows:record}
-    ],filename);
-  }catch(e){toast(`导出失败：${e.message}`,'error');}
-}
+function renderQuestionFallback(){renderLogin('页面状态已重置，请重新上传 ZIP 和备份文件继续。');}
 renderLogin();
-
 </script>
 </body>
 </html>
